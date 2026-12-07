@@ -1,0 +1,1051 @@
+/* =====================================================================
+   Jhore Jole Jongole — Redesign layer (Phase 1: home page banner only)
+   Loaded after style.css / custom.css. Visual only: no content changes.
+   Palette is the site's existing one (forest greens, gold, cream).
+   The rest of the site keeps its original styling for now.
+   ===================================================================== */
+
+:root {
+  --jj-forest: #105248;
+  --jj-forest-2: #0e5147;
+  --jj-deep: #084c44;
+  --jj-night: #233633;
+  --jj-ink-green: #0b2f2b;
+  --jj-teal: #147c6d;
+  --jj-teal-2: #126d5f;
+  --jj-mint: #38d2ba;
+  --jj-gold: #cd8d03;
+  --jj-amber: #efa80e;
+  --jj-honey: #f3c46f;
+  --jj-cream: #fffff2;
+  --jj-cream-2: #f7f5e4;
+  --jj-ink: #1f1f1f;
+  --jj-text: #3c3c3c;
+  --jj-muted: #687270;
+
+  --jj-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --jj-sans: "Poppins", "poppinsregular", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --jj-bangla: "Noto Serif Bengali", "Playfair Display", serif;
+
+  --jj-radius: 22px;
+  --jj-radius-sm: 14px;
+  --jj-shadow: 0 18px 50px -22px rgba(8, 40, 35, 0.45);
+  --jj-shadow-soft: 0 10px 30px -18px rgba(8, 40, 35, 0.35);
+  --jj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --jj-section-y: clamp(64px, 5vw + 32px, 120px);
+}
+
+/* Bootstrap turns on smooth scrolling; it breaks ScrollTrigger's pin measurements */
+:root,
+html {
+  scroll-behavior: auto !important;
+}
+
+/* ---------------------------------------------------------------------
+   HERO — cinematic Sundarban scene
+   --------------------------------------------------------------------- */
+.jjj-hero {
+  /* Scene sizes follow the width, but never outgrow the banner's height:
+     on wide, short laptop screens the trees and the tiger stay below the title. */
+  --hh: clamp(540px, 100vh, 1400px);   /* banner height */
+  --hz: 58%;               /* horizon line */
+  --sun-x: 63%;
+  --sun-w: clamp(60px, min(6.2vw, calc(var(--hh) * 0.099)), 128px);
+  --far-h: max(80px, min(10.5vw, calc(var(--hh) * 0.168)));
+  --mid-h: max(140px, min(16.5vw, calc(var(--hh) * 0.264)));
+  --bank-w: clamp(470px, min(52vw, calc(var(--hh) * 0.832)), 1180px);
+  --bank-x: -1.5vw;
+  --bank-wl: 67.5%;        /* waterline of the near bank */
+  --fg-w: clamp(240px, min(33vw, calc(var(--hh) * 0.528)), 720px);
+  --boat-w: clamp(120px, min(13vw, calc(var(--hh) * 0.208)), 280px);
+
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  max-height: 1400px;
+  overflow: hidden;
+  background: var(--jj-ink-green);
+  isolation: isolate;
+}
+
+.jh-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.jh-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+.jh-layer img {
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Sky */
+.jh-sky {
+  inset: -4% -3% 0 -3%;
+  background:
+    linear-gradient(180deg,
+      #08251f 0%,
+      #0d3a33 16%,
+      #1f564b 33%,
+      #557463 50%,
+      #a88f59 68%,
+      #e2b265 84%,
+      #f6d491 95%,
+      #fbe4ad 100%) 0 0 / 100% calc(var(--hz) + 6%) no-repeat;
+}
+
+.jh-sky__glow {
+  position: absolute;
+  inset: 0 0 calc(100% - var(--hz) - 6%) 0;
+  background:
+    radial-gradient(56% 44% at var(--sun-x) 100%, rgba(255, 222, 150, 0.85) 0%, rgba(245, 180, 90, 0.36) 30%, rgba(245, 180, 90, 0) 70%),
+    radial-gradient(28% 22% at var(--sun-x) 100%, rgba(255, 240, 200, 0.8) 0%, rgba(255, 240, 200, 0) 70%);
+  will-change: opacity;
+}
+
+.jh-sun {
+  position: absolute;
+  left: var(--sun-x);
+  top: calc(var(--hz) + 4%);
+  width: var(--sun-w);
+  aspect-ratio: 1;
+  translate: -50% -88%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fffbea 0%, #ffeec2 38%, #ffd47e 70%, rgba(255, 196, 102, 0.85) 100%);
+  /* glow scales with the sun, so it never floods the title on short screens */
+  font-size: var(--sun-w);
+  box-shadow:
+    0 0 0.34em 0.15em rgba(255, 214, 140, 0.55),
+    0 0 0.95em 0.48em rgba(255, 190, 100, 0.3),
+    0 0 1.9em 1em rgba(255, 170, 80, 0.15);
+  will-change: transform;
+}
+
+.jh-rays {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--hz);
+  width: 150vmax;
+  height: 150vmax;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(255, 228, 170, 0) 0deg 5deg,
+      rgba(255, 232, 180, 0.12) 6.5deg 8deg,
+      rgba(255, 228, 170, 0) 9.5deg 16deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0, 0, 0, 0.5) 14%, transparent 34%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0, 0, 0, 0.5) 14%, transparent 34%);
+  clip-path: inset(0 0 50% 0);
+  opacity: 0.6;
+  will-change: opacity;
+}
+
+.jh-cloud {
+  position: absolute;
+  border-radius: 50%;
+  /* soft haze bands: wide falloff instead of a blur filter */
+  background: radial-gradient(closest-side, rgba(255, 226, 178, 0.32), rgba(255, 214, 160, 0.14) 45%, rgba(255, 210, 150, 0.04) 75%, rgba(255, 210, 150, 0));
+  will-change: transform;
+}
+
+.jh-cloud--1 { left: 2%;  top: 32.5%; width: 46%; height: 4.2%; }
+.jh-cloud--2 { left: 44%; top: 40.5%; width: 42%; height: 3.2%; opacity: 0.85; }
+.jh-cloud--3 { left: 56%; top: 24.5%; width: 34%; height: 2.6%; opacity: 0.55; }
+
+/* Water */
+.jh-water {
+  inset: var(--hz) -4% -6% -4%;
+  background:
+    linear-gradient(180deg,
+      #f4d394 0%,
+      #d8b06c 3%,
+      #9a9064 10%,
+      #5f7a66 22%,
+      #345e53 40%,
+      #1f4a41 62%,
+      #133a33 82%,
+      #0d2f2a 100%);
+}
+
+.jh-water::after {
+  /* broad sky reflection band */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 60% at calc(var(--sun-x) - 1%) 0%, rgba(255, 220, 150, 0.55), rgba(255, 220, 150, 0) 70%);
+}
+
+.jh-glitter {
+  position: absolute;
+  left: var(--sun-x);
+  top: 0;
+  width: 34%;
+  height: 78%;
+  translate: -50% 0;
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 100%);
+  opacity: 0.8;
+  will-change: transform;
+}
+
+.jh-glitter i {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg,
+      rgba(255, 236, 190, 0) 0 4px,
+      rgba(255, 240, 200, 0.85) 4px 5.5px,
+      rgba(255, 236, 190, 0) 5.5px 11px);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 18px, transparent 18px 27px, #000 27px 33px, transparent 33px 46px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 18px, transparent 18px 27px, #000 27px 33px, transparent 33px 46px);
+  will-change: opacity, transform;
+}
+
+.jh-glitter i + i {
+  background-position: 0 5px;
+  -webkit-mask-image: repeating-linear-gradient(90deg, transparent 0 9px, #000 9px 22px, transparent 22px 31px, #000 31px 38px);
+  mask-image: repeating-linear-gradient(90deg, transparent 0 9px, #000 9px 22px, transparent 22px 31px, #000 31px 38px);
+  opacity: 0.4;
+}
+
+/* Treelines + their reflections */
+.jh-far,
+.jh-mid {
+  inset: auto 0 auto 0;
+}
+
+.jh-far {
+  bottom: calc(100% - var(--hz));
+  height: var(--far-h);
+}
+
+.jh-mid {
+  bottom: calc(100% - var(--hz) - 0.9%);
+  height: var(--mid-h);
+}
+
+.jh-tl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  will-change: transform;   /* animated in the intro: keep its own GPU layer from the start */
+}
+
+.jh-far .jh-tl:not(.jh-tl--refl) {
+  filter: drop-shadow(0 -1px 0 rgba(255, 226, 170, 0.35));
+}
+
+.jh-mid .jh-tl:not(.jh-tl--refl) {
+  filter: drop-shadow(0 -1.5px 0 rgba(255, 210, 150, 0.32));
+}
+
+.jh-tl--refl {
+  transform: scaleY(-1);
+  opacity: 0.42;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 55%, #000 99%),
+    repeating-linear-gradient(180deg, #000 0 3px, rgba(0, 0, 0, 0.35) 3px 5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.55) 55%, #000 99%),
+    repeating-linear-gradient(180deg, #000 0 3px, rgba(0, 0, 0, 0.35) 3px 5px);
+  mask-composite: intersect;
+}
+
+.jh-far .jh-tl--refl {
+  top: 100%;
+}
+
+.jh-mid .jh-tl--refl {
+  top: 95.2%;
+  opacity: 0.55;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 50%, #000 96.5%, transparent 97.6%),
+    repeating-linear-gradient(180deg, #000 0 3px, rgba(0, 0, 0, 0.3) 3px 5px);
+  mask-image:
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 50%, #000 96.5%, transparent 97.6%),
+    repeating-linear-gradient(180deg, #000 0 3px, rgba(0, 0, 0, 0.3) 3px 5px);
+}
+
+.jh-mid .jh-tl:not(.jh-tl--refl) {
+  -webkit-mask-image: linear-gradient(180deg, #000 97%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 97%, transparent 98%);
+}
+
+/* Mist bands */
+.jh-mist {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.jh-mist--far {
+  top: calc(var(--hz) - 6.5%);
+  height: 11%;
+  background: radial-gradient(closest-side, rgba(255, 238, 205, 0.5), rgba(255, 238, 205, 0.16) 55%, rgba(255, 238, 205, 0));
+  opacity: 0.75;
+}
+
+.jh-mist--near {
+  top: calc(var(--hz) + 6%);
+  height: 12%;
+  background: radial-gradient(closest-side, rgba(240, 230, 205, 0.28), rgba(240, 230, 205, 0.08) 55%, rgba(240, 230, 205, 0));
+  opacity: 0.6;
+}
+
+/* Ripples (two counter-moving bands) */
+.jh-ripples {
+  inset: var(--hz) 0 0 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 7%);
+}
+
+.jh-ripples__band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: url(../images/hero/ripples.svg) 0 0 / 50% 100% repeat-x;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.jh-ripples__band--b {
+  scale: -1 1;
+  opacity: 0.45;
+  top: 2%;
+}
+
+/* Distant river launch on the horizon (between the far and the mid treelines),
+   with funnel smoke. Its waterline sits just below the horizon: farther than the islands. */
+.jjj-hero {
+  --ship-w: clamp(58px, min(6.2vw, calc(var(--hh) * 0.1)), 124px);
+}
+
+.jh-ship {
+  position: absolute;
+  left: 60%;
+  top: calc(var(--hz) + 0.45%);
+  width: var(--ship-w);
+  translate: 0 -88%;
+  will-change: transform, opacity;
+}
+
+.jh-ship__bob {
+  position: relative;
+  transform-origin: 50% 88%;
+  will-change: transform;
+}
+
+.jh-ship__bob > img:not(.jh-ship__refl) {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.92;
+}
+
+.jh-ship__refl {
+  position: absolute;
+  left: 0;
+  top: 75.6%;
+  width: 100%;
+  height: auto;
+  transform: scaleY(-1);
+  opacity: 0.3;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.7) 72%, #000 86%, transparent 88.5%),
+    repeating-linear-gradient(180deg, #000 0 2px, rgba(0, 0, 0, 0.25) 2px 4px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.7) 72%, #000 86%, transparent 88.5%),
+    repeating-linear-gradient(180deg, #000 0 2px, rgba(0, 0, 0, 0.25) 2px 4px);
+  mask-composite: intersect;
+}
+
+/* smoke puffs leave the funnel top (61.7% / 11% of the ship) */
+.jh-smoke {
+  position: absolute;
+  z-index: 2;
+  left: 61.7%;
+  top: 11%;
+  width: 0;
+  height: 0;
+}
+
+.jh-smoke i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--ship-w) * 0.15);
+  aspect-ratio: 1.25;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+      rgba(70, 70, 64, 0.5),
+      rgba(84, 82, 72, 0.26) 50%,
+      rgba(104, 98, 84, 0.08) 78%,
+      rgba(104, 98, 84, 0));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Boats */
+.jh-boat {
+  position: absolute;
+  will-change: transform;
+}
+
+.jh-boat--main {
+  left: 60%;
+  top: 64%;
+  width: var(--boat-w);
+  translate: 0 -82%;
+}
+
+.jh-boat--far {
+  left: 76%;
+  top: calc(var(--hz) + 1.4%);
+  width: clamp(40px, min(4.4vw, calc(var(--hh) * 0.07)), 96px);
+  translate: 0 -86%;
+  opacity: 0.8;
+}
+
+.jh-boat__bob {
+  position: relative;
+  will-change: transform;
+  transform-origin: 50% 82%;
+}
+
+.jh-boat__bob > img:not(.jh-boat__refl) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 83%, transparent 85.5%);
+  mask-image: linear-gradient(180deg, #000 83%, transparent 85.5%);
+}
+
+.jh-boat__refl {
+  position: absolute;
+  left: 0;
+  top: 64%;
+  width: 100%;
+  height: auto;
+  transform: scaleY(-1);
+  opacity: 0.36;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 18%, rgba(0, 0, 0, 0.7) 62%, #000 80%, transparent 82.5%),
+    repeating-linear-gradient(180deg, #000 0 2px, rgba(0, 0, 0, 0.25) 2px 4px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 18%, rgba(0, 0, 0, 0.7) 62%, #000 80%, transparent 82.5%),
+    repeating-linear-gradient(180deg, #000 0 2px, rgba(0, 0, 0, 0.25) 2px 4px);
+  mask-composite: intersect;
+}
+
+.jh-boat--far .jh-boat__bob > img:not(.jh-boat__refl) {
+  -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 90%);
+  mask-image: linear-gradient(180deg, #000 86%, transparent 90%);
+}
+
+.jh-boat--far .jh-boat__refl {
+  top: 76%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 40%, #000 84%, transparent 88%);
+  mask-image: linear-gradient(180deg, transparent 40%, #000 84%, transparent 88%);
+}
+
+/* boat wake — expanding V lines behind the stern */
+.jh-wake {
+  position: absolute;
+  left: 78%;
+  top: 80%;
+  width: 70%;
+  height: 22%;
+  pointer-events: none;
+}
+
+.jh-wake i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border-top: 1.5px solid rgba(255, 238, 200, 0.55);
+  transform-origin: 0% 0%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Near bank with Sundari trees + tiger */
+.jh-bank {
+  inset: 0;
+}
+
+.jh-bank__inner {
+  position: absolute;
+  left: var(--bank-x);
+  width: var(--bank-w);
+  aspect-ratio: 1200 / 560;
+  top: calc(var(--bank-wl) - var(--bank-w) * 0.4567);
+  will-change: transform;
+}
+
+.jh-bank__img,
+.jh-bank__front,
+.jh-bank__refl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.jh-bank__img {
+  filter: drop-shadow(0 -1.5px 0 rgba(255, 205, 140, 0.14));
+  -webkit-mask-image: linear-gradient(180deg, #000 97.4%, transparent 98.4%);
+  mask-image: linear-gradient(180deg, #000 97.4%, transparent 98.4%);
+}
+
+.jh-bank__front {
+  z-index: 3;
+  will-change: transform;
+}
+
+.jh-bank__refl {
+  top: 95.7%;
+  transform: scaleY(-1);
+  opacity: 0.5;
+  filter: blur(1px);
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.6) 70%, #000 96.5%, transparent 97.9%),
+    repeating-linear-gradient(180deg, #000 0 3px, rgba(0, 0, 0, 0.3) 3px 6px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.6) 70%, #000 96.5%, transparent 97.9%),
+    repeating-linear-gradient(180deg, #000 0 3px, rgba(0, 0, 0, 0.3) 3px 6px);
+  mask-composite: intersect;
+}
+
+/* Royal Bengal tiger: a rigged vector tiger (images/hero/tiger-rig.svg, inlined by the
+   script so its legs, head and tail can move). It walks out of the golpata undergrowth on
+   the left, stands on the mud, then turns back into the forest. Left/bottom = its standing
+   spot, so without JS it simply stands there. */
+.jh-tiger {
+  position: absolute;
+  z-index: 2;
+  left: 43%;
+  bottom: 13.8%;
+  width: 35%;
+  transform-origin: 44% 95%;
+  will-change: transform, opacity;
+}
+
+.jh-tiger__turn {
+  position: relative;
+  transform-origin: 44% 50%;
+  will-change: transform;
+}
+
+.jh-tiger__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 200;
+  overflow: visible;
+}
+
+.jh-tiger__shadow {
+  position: absolute;
+  left: 20%;
+  right: 30%;
+  bottom: 1%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(8, 16, 12, 0.6), rgba(8, 16, 12, 0.22) 60%, rgba(8, 16, 12, 0));
+}
+
+/* Saltwater crocodile swimming across the river: only the eyes, the top of the head and the
+   back ridge break the surface; the rest of the body shows as a dark shape under the water. */
+.jjj-hero {
+  --croc-w: clamp(190px, min(21vw, calc(var(--hh) * 0.34)), 430px);
+}
+
+.jh-croc {
+  position: absolute;
+  left: 0;
+  top: 77%;
+  width: var(--croc-w);
+  aspect-ratio: 600 / 130;
+  translate: 0 -63%;          /* the box's waterline (63%) sits on top: 77% */
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.jh-croc__dir {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 63%;
+  will-change: transform;
+}
+
+.jh-croc__under,
+.jh-croc__above,
+.jh-croc__body,
+.jh-croc__jaw {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.jh-croc__under {
+  opacity: 0.42;
+  filter: brightness(0.42) saturate(0.5);
+  -webkit-mask-image: linear-gradient(180deg, transparent 63%, #000 65.5%, rgba(0, 0, 0, 0.55) 82%, transparent 97%);
+  mask-image: linear-gradient(180deg, transparent 63%, #000 65.5%, rgba(0, 0, 0, 0.55) 82%, transparent 97%);
+}
+
+.jh-croc__above {
+  -webkit-mask-image: linear-gradient(180deg, #000 61.5%, transparent 64%);
+  mask-image: linear-gradient(180deg, #000 61.5%, transparent 64%);
+}
+
+.jh-croc__jaw {
+  transform-origin: 75% 76.9%;
+  rotate: 2.4deg;             /* jaws shut while swimming */
+}
+
+/* bright line where the water laps against the back and head */
+.jh-croc__line {
+  position: absolute;
+  left: 14%;
+  right: 2%;
+  top: 62.2%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 236, 200, 0), rgba(255, 236, 200, 0.45) 25%, rgba(255, 238, 205, 0.7) 80%, rgba(255, 236, 200, 0.2));
+}
+
+/* V-shaped wake spreading back from the snout */
+.jh-croc__wake {
+  position: absolute;
+  right: 3%;
+  top: 63%;
+  width: 110%;
+  height: 70%;
+  pointer-events: none;
+}
+
+.jh-croc__wake i {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border-top: 1.4px solid rgba(255, 240, 210, 0.55);
+  transform-origin: 100% 0%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Birds crossing the evening sky */
+.jh-birds {
+  inset: 0;
+  overflow: hidden;
+}
+
+.jh-flock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.jh-bird {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  will-change: transform;
+}
+
+.jh-bird__w {
+  display: block;
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+.jh-bird svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: #1b2a25;
+}
+
+/* Fish */
+.jh-fish {
+  inset: 0;
+  overflow: hidden;
+}
+
+.jh-fish img,
+.jh-fish .jh-splash {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+}
+
+.jh-fish .is-shadow {
+  filter: brightness(0) blur(1px);
+  opacity: 0.3;
+}
+
+.jh-splash {
+  width: 60px;
+  height: 14px;
+  margin: -7px 0 0 -30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 244, 220, 0.85);
+  opacity: 0;
+}
+
+/* Foreground golpata fronds (depth-of-field blur) */
+.jh-fg {
+  inset: auto;
+  bottom: -3%;
+  width: var(--fg-w);
+  aspect-ratio: 900 / 700;
+}
+
+.jh-fg img {
+  width: 100%;
+  height: auto;
+  will-change: transform;   /* depth-of-field blur is baked into the SVG */
+}
+
+.jh-fg--left {
+  left: -4%;
+  transform-origin: 0% 100%;
+}
+
+.jh-fg--right {
+  right: -4%;
+  transform-origin: 100% 100%;
+}
+
+/* Floating light motes */
+.jh-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.jh-mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 236, 190, 0.95);
+  box-shadow: 0 0 8px 2px rgba(255, 204, 120, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Colour grade, vignette, grain */
+.jh-grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 26, 22, 0.62) 0%, rgba(4, 26, 22, 0.15) 26%, rgba(4, 26, 22, 0) 42%, rgba(4, 26, 22, 0) 70%, rgba(4, 22, 19, 0.5) 100%),
+    radial-gradient(ellipse 85% 75% at 55% 52%, transparent 55%, rgba(3, 18, 15, 0.55) 100%);
+}
+
+.jh-grade::after {
+  /* film grain (normal blending: no per-frame blend pass over the whole scene) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.jh-shade {
+  position: absolute;
+  inset: 0;
+  background: #062621;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Hero copy (existing content, restyled) */
+.jjj-hero .jh-content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: max(104px, calc(var(--hh) * 0.17)) 20px 0 !important;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.jjj-hero .banner-content {
+  position: relative;
+  max-width: min(1320px, 94vw);
+  padding: 0;
+  text-align: center;
+  pointer-events: auto;
+}
+
+/* soft dusk shade behind the copy, so it stays readable over the bright horizon */
+.jjj-hero .banner-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 54%;
+  width: 150%;
+  height: 230%;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side,
+      rgba(5, 29, 25, 0.62) 0%,
+      rgba(5, 29, 25, 0.5) 38%,
+      rgba(5, 29, 25, 0.26) 64%,
+      rgba(5, 29, 25, 0.08) 84%,
+      rgba(5, 29, 25, 0) 100%);
+  pointer-events: none;
+}
+
+.jjj-hero .banner-spn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  font-family: var(--jj-bangla);
+  font-weight: 500;
+  font-size: clamp(0.95rem, min(0.82rem + 0.75vw, calc(var(--hh) * 0.028)), 1.55rem);
+  color: var(--jj-honey);
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+
+.jjj-hero .banner-spn::before,
+.jjj-hero .banner-spn::after {
+  content: "";
+  width: clamp(26px, 4vw, 64px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(243, 196, 111, 0), var(--jj-honey));
+}
+
+.jjj-hero .banner-spn::after {
+  background: linear-gradient(90deg, var(--jj-honey), rgba(243, 196, 111, 0));
+}
+
+.jjj-hero .banner-content h1 {
+  margin: 0.2em 0 0.26em;
+  font-family: var(--jj-serif);
+  font-weight: 500;
+  /* sized by width AND height: one line on desktop, never down into the scene */
+  font-size: clamp(2.5rem, min(5.5vw, calc(var(--hh) * 0.108)), 6.8rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fffaf0;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.3), 0 8px 44px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 768px) {
+  .jjj-hero .banner-content h1 {
+    white-space: nowrap;
+  }
+}
+
+.jh-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0.06em 0.1em;
+  margin: 0 -0.06em;
+}
+
+.jh-word__in {
+  display: inline-block;
+  will-change: transform;
+}
+
+.jjj-hero .follow-us {
+  margin: 0;
+}
+
+.jjj-hero .follow-us.follow-us h4,
+.jjj-hero .follow-us h4 {
+  margin: 0;
+  font-family: var(--jj-sans);
+  font-weight: 400;
+  font-size: clamp(0.95rem, min(0.85rem + 0.4vw, calc(var(--hh) * 0.022)), 1.25rem);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: #fffaf0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 14px rgba(3, 22, 19, 0.6), 0 2px 22px rgba(0, 0, 0, 0.45);
+}
+
+.jjj-hero .follow-us.follow-us .follow-span,
+.jjj-hero .follow-span {
+  position: static;
+  display: inline;
+  font-family: var(--jj-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--jj-honey);
+}
+
+/* scroll cue */
+.jh-scroll {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: clamp(18px, 3.5vh, 36px);
+  width: 26px;
+  height: 42px;
+  translate: -50% 0;
+  border: 1.5px solid rgba(255, 245, 220, 0.6);
+  border-radius: 20px;
+}
+
+.jh-scroll span {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 3px;
+  height: 8px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: var(--jj-honey);
+  animation: jhScrollCue 2.2s var(--jj-ease) infinite;
+}
+
+@keyframes jhScrollCue {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* Intro start states (only when JS + GSAP are present).
+   The scene starts at 0.001, not 0: invisible, but the browser already rasterises its
+   SVG layers, so that heavy first paint happens before the intro, not during it. */
+.js .jjj-hero .jh-scene { opacity: 0.001; }
+.js .jjj-hero .banner-spn,
+.js .jjj-hero .follow-us,
+.js .jjj-hero .jh-scroll { opacity: 0; }
+.js .jjj-hero .jh-tiger { opacity: 0.001; }
+
+/* ---------------------------------------------------------------------
+   Banner on smaller screens (basic safety only; full responsive pass later)
+   --------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .jjj-hero {
+    --hz: 57%;
+    --bank-w: clamp(520px, 92vw, 900px);
+    --bank-x: -16vw;
+    --bank-wl: 69%;
+    --fg-w: clamp(210px, 52vw, 460px);
+    --boat-w: clamp(104px, 22vw, 200px);
+    --sun-x: 66%;
+  }
+
+  .jh-boat--main {
+    left: 54%;
+    top: 65.5%;
+  }
+
+  .jh-boat--far {
+    left: 80%;
+  }
+}
+
+@media (max-width: 767px) {
+  .jjj-hero {
+    --hz: 59%;
+    --far-h: 74px;
+    --mid-h: 128px;
+    --bank-w: 560px;
+    --bank-x: -170px;
+    --bank-wl: 72%;
+    --boat-w: 112px;
+    min-height: 560px;
+  }
+
+  .jjj-hero .jh-content {
+    padding: clamp(104px, 15vh, 140px) 16px 0 !important;
+  }
+
+  .jjj-hero .banner-content h1 {
+    font-size: clamp(2.5rem, 12.5vw, 3.6rem);
+    line-height: 1.02;
+  }
+
+  .jjj-hero .jh-word {
+    display: block;
+    width: max-content;
+    margin: 0 auto;
+  }
+
+  .jh-boat--main {
+    left: 58%;
+    top: 69%;
+  }
+
+  .jh-boat--far {
+    left: 84%;
+    width: 46px;
+  }
+
+  .jh-scroll {
+    display: none;
+  }
+}
+
+/* Reduced motion: show the still scene, no intro states */
+@media (prefers-reduced-motion: reduce) {
+  .js .jjj-hero .jh-scene,
+  .js .jjj-hero .banner-spn,
+  .js .jjj-hero .follow-us,
+  .js .jjj-hero .jh-scroll,
+  .js .jjj-hero .jh-tiger {
+    opacity: 1;
+  }
+
+  .jh-scroll span {
+    animation: none;
+  }
+}

@@ -1,0 +1,14 @@
+# This repository is public. Files holding real passwords, keys or private
+# email addresses stay on the server only:
+#   contact_action.php      - Gmail app password + reCAPTCHA secret key
+#   PHPMailer/indexyeast.php - old Gmail SMTP password
+#   test_mail.php           - test script with private email addresses
+contact_action.php
+PHPMailer/indexyeast.php
+test_mail.php
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

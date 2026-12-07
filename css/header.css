@@ -1,0 +1,605 @@
+/* =====================================================================
+   Jhore Jole Jongole — header (every page) and smooth-scroll support
+   Loaded after the other stylesheets. Markup: layouts/header.php (as is);
+   behaviour: js/site.js (.is-scrolled, .is-away, .header-progress,
+   html.nav-open, the Book Now copy in the phone menu).
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Smooth scrolling (Lenis)
+   --------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Bootstrap asks for smooth scrolling on <html>: it would fight the glide */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* while a glide runs, embedded maps/videos do not swallow the wheel */
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   The bar
+   --------------------------------------------------------------------- */
+.header-sec {
+  --hd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hd-h: 96px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: transform 0.6s var(--hd-ease);
+}
+
+/* over the banner: a soft shade so the links read; once scrolled: frosted glass.
+   (On the pseudo-element, never the header itself, so the phone menu inside
+   stays fixed to the screen.) */
+.header-sec::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -30px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(4, 22, 19, 0.6), rgba(4, 22, 19, 0.28) 55%, rgba(4, 22, 19, 0));
+  transition: background 0.5s ease, box-shadow 0.5s ease, inset 0.5s var(--hd-ease);
+  pointer-events: none;
+}
+
+.header-sec.is-scrolled::before {
+  inset: 0;
+  background: rgba(7, 33, 29, 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.75);
+}
+
+/* a gold hairline under the frosted bar, and the reading-progress line on it */
+.header-sec::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(252, 205, 82, 0), rgba(252, 205, 82, 0.4) 20%, rgba(252, 205, 82, 0.4) 80%, rgba(252, 205, 82, 0));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.header-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--hp-gold, #cd8d03), var(--hp-honey, #fccd52));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.header-sec.is-scrolled::after,
+.header-sec.is-scrolled .header-progress {
+  opacity: 1;
+}
+
+.header-sec > .container > .row {
+  margin: 0;
+}
+
+.header-sec .head-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  height: var(--hd-h);
+  padding: 0;
+  transition: height 0.5s var(--hd-ease);
+}
+
+.header-sec.is-scrolled {
+  --hd-h: 74px;
+}
+
+/* ---------------------------------------------------------------------
+   Logo: the tile hangs from the top edge, at its true shape
+   --------------------------------------------------------------------- */
+.header-sec a.logo {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  display: block;
+  line-height: 0;
+}
+
+.header-sec a.logo img {
+  display: block;
+  width: 128px;
+  height: auto;
+  aspect-ratio: 322 / 259;
+  border-radius: 0 0 9px 9px;
+  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(252, 205, 82, 0.3);
+  transition: width 0.5s var(--hd-ease), box-shadow 0.5s ease;
+}
+
+.header-sec a.logo:hover img {
+  box-shadow: 0 22px 34px -16px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(252, 205, 82, 0.6);
+}
+
+.header-sec.is-scrolled a.logo img {
+  width: 96px;
+  border-radius: 0 0 7px 7px;
+}
+
+/* ---------------------------------------------------------------------
+   Book Now: a gold pill with an arrow and a passing gleam
+   --------------------------------------------------------------------- */
+.header-sec .booking_btn {
+  position: relative;
+  right: auto;
+  flex: 0 0 auto;
+}
+
+.header-sec .book_btn,
+.header-sec #menu li.nav-book a {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 14px 22px 14px 26px;
+  overflow: hidden;
+  border: 1px solid rgba(252, 205, 82, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e4ab38 0%, #cd8d03 55%, #a76d02 100%);
+  box-shadow: 0 14px 28px -14px rgba(205, 141, 3, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font: 600 0.74rem/1 var(--hp-sans, "Poppins", sans-serif);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  transition: transform 0.4s var(--hd-ease), box-shadow 0.4s ease, padding 0.5s var(--hd-ease);
+}
+
+.header-sec .book_btn::after,
+.header-sec #menu li.nav-book a::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 18px;
+  height: 9px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6h22M17 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6h22M17 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.4s var(--hd-ease);
+}
+
+.header-sec .book_btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0) 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--hd-ease);
+}
+
+.header-sec .book_btn:hover,
+.header-sec .book_btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 32px -14px rgba(205, 141, 3, 1), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+
+.header-sec .book_btn:hover::before,
+.header-sec .book_btn:focus-visible::before {
+  transform: translateX(120%);
+}
+
+.header-sec .book_btn:hover::after {
+  transform: translateX(4px);
+}
+
+.header-sec .book_btn:focus-visible {
+  outline: 2px solid var(--hp-honey, #fccd52);
+  outline-offset: 3px;
+}
+
+.header-sec.is-scrolled .booking_btn .book_btn {
+  padding: 12px 20px 12px 24px;
+}
+
+/* ---------------------------------------------------------------------
+   Wide screens: the links in a row
+   --------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  .header-sec.is-away {
+    transform: translateY(-105%);
+  }
+
+  .header-sec .nav-bar {
+    display: block;
+    margin: 0 clamp(18px, 2.2vw, 40px) 0 auto;
+  }
+
+  .header-sec #menuToggle {
+    position: static;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* the hamburger and the menu's Book Now copy are for small screens */
+  .header-sec #menuToggle input,
+  .header-sec #menuToggle > span,
+  .header-sec #menu li.nav-book {
+    display: none;
+  }
+
+  .header-sec .nav_list {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.9vw, 32px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header-sec .nav_list li {
+    padding: 0;
+  }
+
+  .header-sec .nav_list li a {
+    position: relative;
+    display: block;
+    padding: 10px 0;
+    font: 500 0.78rem/1 var(--hp-sans, "Poppins", sans-serif);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255, 250, 236, 0.86);
+    opacity: 1;
+    transition: color 0.4s ease;
+  }
+
+  /* hover: a gold rule opens from the middle; the current page: honey, with a small diamond */
+  .header-sec .nav_list li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1px;
+    background: var(--hp-honey, #fccd52);
+    transform: scaleX(0);
+    transition: transform 0.45s var(--hd-ease);
+  }
+
+  .header-sec .nav_list li a:hover,
+  .header-sec .nav_list li a:focus-visible {
+    color: #fff;
+    opacity: 1;
+  }
+
+  .header-sec .nav_list li a:hover::after,
+  .header-sec .nav_list li a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .header-sec .nav_list li a.active {
+    color: var(--hp-honey, #fccd52);
+    font-weight: 600;
+  }
+
+  .header-sec .nav_list li a.active::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    background: var(--hp-honey, #fccd52);
+    transform: rotate(45deg);
+  }
+
+  .header-sec .nav_list li a.active::after {
+    transform: scaleX(0);
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .header-sec .nav_list li a {
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+  }
+
+  .header-sec a.logo img {
+    width: 104px;
+  }
+
+  .header-sec.is-scrolled a.logo img {
+    width: 84px;
+  }
+
+  .header-sec .booking_btn .book_btn {
+    padding: 12px 16px 12px 18px;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .header-sec .nav_list li a {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Small screens: a round menu button and a full-screen menu panel
+   --------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .header-sec {
+    --hd-h: 70px;
+  }
+
+  .header-sec.is-scrolled {
+    --hd-h: 62px;
+  }
+
+  .header-sec .head-wrap {
+    padding-right: 58px;        /* room for the round menu button */
+  }
+
+  .header-sec a.logo img {
+    width: 86px;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .header-sec.is-scrolled a.logo img {
+    width: 72px;
+  }
+
+  .header-sec .nav-bar {
+    order: 3;
+  }
+
+  .header-sec .booking_btn {
+    margin-left: auto;
+  }
+
+  .header-sec .booking_btn .book_btn,
+  .header-sec.is-scrolled .booking_btn .book_btn {
+    gap: 8px;
+    padding: 11px 15px 11px 17px;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+
+  .header-sec .booking_btn .book_btn::after {
+    width: 14px;
+    height: 7px;
+  }
+
+  /* the button: a dark glass disc with a gold ring; three lines, the middle one short */
+  .header-sec #menuToggle {
+    position: fixed;
+    top: 12px;
+    right: 14px;
+    z-index: 1100;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(7, 33, 29, 0.66);
+    box-shadow: inset 0 0 0 1px rgba(252, 205, 82, 0.45), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+    color: #fff;
+    transition: top 0.5s var(--hd-ease), background 0.4s ease;
+  }
+
+  .header-sec.is-scrolled #menuToggle {
+    top: 8px;
+  }
+
+  .header-sec #menuToggle input {
+    display: block;
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 50%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .header-sec #menuToggle > span {
+    display: block;
+    position: absolute;
+    left: 13px;
+    z-index: 2;
+    width: 20px;
+    height: 1.6px;
+    margin: 0;
+    border-radius: 2px;
+    background: #fff7e0;
+    transform-origin: 50% 50%;
+    transition: transform 0.5s var(--hd-ease), opacity 0.3s ease, width 0.4s var(--hd-ease), left 0.4s var(--hd-ease), top 0.4s var(--hd-ease);
+  }
+
+  .header-sec #menuToggle > span:nth-of-type(1) { top: 16px; }
+  .header-sec #menuToggle > span:nth-of-type(2) { top: 22px; left: 19px; width: 14px; }
+  .header-sec #menuToggle > span:nth-of-type(3) { top: 28px; }
+
+  .header-sec #menuToggle input:checked ~ span:nth-of-type(1) {
+    top: 22px;
+    opacity: 1;
+    background: #fff7e0;
+    transform: rotate(45deg);
+  }
+
+  .header-sec #menuToggle input:checked ~ span:nth-of-type(2) {
+    left: 13px;
+    width: 20px;
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+
+  .header-sec #menuToggle input:checked ~ span:nth-of-type(3) {
+    top: 22px;
+    background: #fff7e0;
+    transform: rotate(-45deg);
+  }
+
+  /* the panel slides in from the right over the whole screen */
+  .header-sec #menu {
+    position: fixed;
+    inset: 0;
+    right: auto;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    gap: 0;                      /* style.css spaces .nav_list items 50px apart */
+    margin: 0;
+    padding: 104px clamp(24px, 7vw, 56px) 34px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    counter-reset: nav;
+    background:
+      radial-gradient(120% 55% at 100% 0%, rgba(239, 168, 14, 0.18), rgba(239, 168, 14, 0) 60%),
+      radial-gradient(90% 50% at 0% 100%, rgba(56, 210, 186, 0.1), rgba(56, 210, 186, 0) 60%),
+      linear-gradient(165deg, #0e3530 0%, #082622 55%, #051a17 100%);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s linear 0.7s;
+  }
+
+  .header-sec #menuToggle input:checked ~ #menu {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s;
+  }
+
+  .header-sec #menu li {
+    counter-increment: nav;
+    padding: 0;
+    font-size: inherit;
+    opacity: 0;
+    transform: translateX(32px);
+    transition: opacity 0.45s ease, transform 0.6s var(--hd-ease);
+  }
+
+  .header-sec #menuToggle input:checked ~ #menu li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(1) { transition-delay: 0.2s; }
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(2) { transition-delay: 0.25s; }
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(3) { transition-delay: 0.3s; }
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(4) { transition-delay: 0.35s; }
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(5) { transition-delay: 0.4s; }
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(6) { transition-delay: 0.45s; }
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(7) { transition-delay: 0.5s; }
+  .header-sec #menuToggle input:checked ~ #menu li:nth-child(8) { transition-delay: 0.58s; }
+
+  .header-sec #menu li a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 248, 230, 0.08);
+    font: 500 clamp(1.45rem, 1.1rem + 2.2vw, 2rem)/1.15 var(--hp-serif, "Playfair Display", serif);
+    color: #fbf6e8;
+    transition: color 0.3s ease, padding 0.4s var(--hd-ease);
+  }
+
+  .header-sec #menu li a::before {
+    content: counter(nav, decimal-leading-zero);
+    min-width: 1.9em;
+    font: 600 0.68rem/1 var(--hp-sans, "Poppins", sans-serif);
+    letter-spacing: 0.18em;
+    color: rgba(252, 205, 82, 0.75);
+  }
+
+  .header-sec #menu li a:hover,
+  .header-sec #menu li a:focus-visible {
+    padding-left: 6px;
+    color: #fff;
+  }
+
+  .header-sec #menu li a.active {
+    color: var(--hp-honey, #fccd52);
+    font-weight: 500;
+  }
+
+  /* Book Now at the foot of the panel */
+  .header-sec #menu li.nav-book {
+    counter-increment: none;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+
+  .header-sec #menu li.nav-book a {
+    display: flex;
+    width: 100%;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(252, 205, 82, 0.55);
+    font: 600 0.8rem/1 var(--hp-sans, "Poppins", sans-serif);
+    letter-spacing: 0.2em;
+  }
+
+  .header-sec #menu li.nav-book a::before {
+    content: none;
+  }
+
+  html.nav-open,
+  html.nav-open body {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-sec .booking_btn .book_btn,
+  .header-sec.is-scrolled .booking_btn .book_btn {
+    padding: 10px 13px 10px 15px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-sec,
+  .header-sec *,
+  .header-sec *::before,
+  .header-sec *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

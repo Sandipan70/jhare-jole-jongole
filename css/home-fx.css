@@ -1,0 +1,3023 @@
+/* =====================================================================
+   Jhore Jole Jongole — Homepage moving graphics (sections after the hero)
+   Every decorative element is built by js/home.js (aria-hidden) and is
+   tied to its section's subject. Loops run only while their section is
+   on screen (.hp-live), and not at all with reduced motion.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Infrastructure
+   --------------------------------------------------------------------- */
+.hp-sec > .container,
+body:has(.jjj-hero) .footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hp-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hp-fx svg {
+  display: block;
+  overflow: visible;
+}
+
+/* CSS loops only run while their section is visible: js/home.js sets --hp-ps
+   (running / paused) on each section; only the looping pieces read it */
+.hp-flowsvg,
+.hp-road::before,
+.hp-cflame,
+.hp-chalo,
+.hp-spark,
+.hp-sunbeam i,
+.hp-sunbeam b,
+.hp-bulb,
+.hp-fire__glow,
+.hp-firelight i,
+.hp-crack,
+.hp-steam i,
+.hp-plate__steam i,
+.hp-glints,
+.hp-ly,
+.hp-orbit,
+.hp-comb,
+.hp-bee__w,
+.hp-film,
+.hp-sec .guest-info li a i::after,
+.hp-glow-drift,
+.hp-fly,
+.hp-hivetree__sway,
+.hp-hive,
+.hp-car,
+.hp-car__jolt,
+.hp-car__wheel,
+.hp-fall > span > span,
+.hp-seam__wave,
+.hp-tree,
+.hp-chand,
+.hp-fronds,
+.hp-jeep svg,
+.hp-fx--footer .hp-twig,
+.hp-flock,
+.hp-bird > span,
+.hp-flagx i,
+.hp-stars__g--tw,
+.hp-shoot i,
+.hp-post__halo,
+.hp-post__moths i {
+  animation-play-state: var(--hp-ps, running) !important;
+}
+
+/* split headings */
+.hp-w {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.hp-mask .hp-w {
+  overflow: hidden;
+  padding: 0 0.1em 0.16em;
+  margin: 0 -0.1em -0.16em;
+}
+
+.hp-c {
+  display: inline-block;
+}
+
+/* flying birds (about, safari) */
+.hp-flock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.hp-bird {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  color: #1f3c35;
+}
+
+.hp-bird > span {
+  display: block;
+  transform-origin: 50% 60%;
+}
+
+.hp-bird svg {
+  width: 100%;
+  fill: currentColor;
+}
+
+/* flowing line systems (about river, reviews, footer) */
+.hp-flowlines {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* two identical tiles side by side, drifting one tile-width: seamless, compositor-only */
+.hp-flowsvg {
+  width: 200%;
+  height: 100%;
+  animation: hp-flowdrift var(--d, 80s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes hp-flowdrift {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes hp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------------------------------------------------------------
+   A. About — Sundari branch, falling leaves, river lines, far birds
+   --------------------------------------------------------------------- */
+.hp-fx--about .hp-flowlines {
+  bottom: 0;
+  height: 26%;
+  opacity: .8;
+}
+
+.hp-fx--about .hp-branch {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  width: clamp(200px, 26vw, 400px);
+  will-change: transform;
+}
+
+.hp-fx--about .hp-sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38%;
+}
+
+.hp-fall {
+  position: absolute;
+  inset: 0;
+}
+
+.hp-fall > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  will-change: transform;
+}
+
+.hp-fall > span > span {
+  display: block;
+  /* the flutter runs on the compositor (a GSAP 3D tween here repainted the page every frame) */
+  animation: hp-flutter var(--ft, 2s) ease-in-out infinite alternate;
+}
+
+@keyframes hp-flutter {
+  from { transform: none; }
+  to { transform: translateX(var(--fx, 34px)) rotateX(60deg); }
+}
+
+/* the bus is on the road: dashes slide past underneath it */
+.hp-road {
+  position: absolute;
+  left: 4%;
+  right: 14%;
+  bottom: 6px;
+  height: 2px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+.hp-road::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(90deg, rgba(205, 141, 3, 0.65) 0 18px, transparent 18px 36px);
+  animation: hp-road 1.1s linear infinite;
+}
+
+@keyframes hp-road {
+  to { transform: translateX(36px); }
+}
+
+/* ---------------------------------------------------------------------
+   B. Jalsaghar — chandelier, candle flames, sparkles, sheen on photos
+   --------------------------------------------------------------------- */
+.hp-banquet h2 {
+  perspective: 600px;
+}
+
+.hp-chand {
+  position: absolute;
+  top: 0;
+  right: 7%;
+  width: clamp(120px, 13vw, 210px);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.hp-chand .hp-art {
+  fill: none;
+  stroke: #e2b75a;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+/* candle flames: teardrops of light anchored at their wick */
+.hp-cflame {
+  position: absolute;
+  width: 4.6%;
+  height: 9%;
+  margin: -9% 0 0 -2.3%;
+  border-radius: 50% 50% 46% 46% / 64% 64% 36% 36%;
+  background: radial-gradient(ellipse 60% 70% at 50% 72%, #fff8de 0 22%, #ffd56e 45%, #ff9a2e 72%, rgba(255, 140, 40, 0) 100%);
+  transform-origin: 50% 100%;
+  animation: hp-flicker 1.3s ease-in-out infinite alternate;
+}
+
+.hp-chalo {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  margin: -9% 0 0 -9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 217, 138, 0.6), rgba(255, 217, 138, 0));
+  animation: hp-halo 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes hp-flicker {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(0.9, 1.1) skewX(3deg); }
+  70% { transform: scale(1.06, 0.94) skewX(-2deg); }
+  100% { transform: scale(0.96, 1.05); }
+}
+
+@keyframes hp-halo {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.hp-spark {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+  background: radial-gradient(circle, #fffaf0 0 12%, #fcd77a 30%, rgba(252, 205, 82, 0) 70%);
+  opacity: 0;
+  animation: hp-twinkle var(--t, 3.4s) ease-in-out var(--dl, 0s) infinite;
+}
+
+@keyframes hp-twinkle {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+
+.hp-sec.hp-banquet .rooms-lists a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 236, 190, 0.4) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.hp-sec.hp-banquet .rooms-lists a.hp-sheen::before {
+  animation: hp-sheen 1.4s ease-in-out;
+}
+
+@keyframes hp-sheen {
+  to { transform: translateX(120%); }
+}
+
+/* ---------------------------------------------------------------------
+   C. Rooms — curtains, window light, dust in the light, drawn outline
+   --------------------------------------------------------------------- */
+.hp-rooms .room_dtls {
+  position: relative;
+}
+
+.hp-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  pointer-events: none;
+}
+
+.hp-curtain i {
+  flex: 1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.1)),
+    repeating-linear-gradient(90deg, #ece1c8 0, #faf4e6 9px, #dfd0b2 19px, #f3ead6 27px, #e6d9bd 34px);
+  box-shadow: inset 0 -30px 40px -30px rgba(60, 40, 10, 0.35);
+}
+
+.hp-curtain i:first-child { transform-origin: 0 50%; }
+.hp-curtain i:last-child { transform-origin: 100% 50%; }
+
+.hp-sunbeam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hp-sunbeam i {
+  position: absolute;
+  top: -25%;
+  left: 8%;
+  width: 20%;
+  height: 150%;
+  background: linear-gradient(90deg, rgba(255, 242, 210, 0), rgba(255, 242, 210, 0.2) 50%, rgba(255, 242, 210, 0));
+  transform: skewX(-24deg);
+  animation: hp-beam 11s ease-in-out infinite alternate;
+}
+
+.hp-sunbeam i:nth-child(2) {
+  left: 36%;
+  width: 9%;
+  animation-duration: 14s;
+  animation-delay: -5s;
+}
+
+@keyframes hp-beam {
+  from { transform: skewX(-24deg) translateX(-35%); opacity: 0.45; }
+  to { transform: skewX(-24deg) translateX(70%); opacity: 1; }
+}
+
+.hp-sunbeam b {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 248, 225, 0.9);
+  box-shadow: 0 0 5px rgba(255, 240, 200, 0.85);
+  opacity: 0;
+  animation: hp-mote var(--t, 9s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+@keyframes hp-mote {
+  0% { transform: translate(0, 0); opacity: 0; }
+  30% { opacity: 0.85; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0.15; }
+}
+
+.hp-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 248, 230, 0.55) 50%, transparent 70%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+.hp-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hp-outline rect {
+  fill: none;
+  stroke: rgba(205, 141, 3, 0.6);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* ---------------------------------------------------------------------
+   D. Aranyer Ahar — evening outdoor buffet by a bonfire
+   --------------------------------------------------------------------- */
+.hp-sec.hp-cuisine {
+  padding-top: calc(var(--hp-pad) + 50px);
+  padding-bottom: calc(var(--hp-pad) - 16px);
+  background:
+    radial-gradient(1000px 560px at 74% 14%, rgba(255, 140, 50, 0.16), transparent 62%),
+    linear-gradient(180deg, #0a1b18 0%, #0f2521 55%, #0a1a17 100%);
+}
+
+.hp-cuisine h2 {
+  color: var(--hp-cream);
+  text-shadow: 0 0 0 rgba(255, 140, 40, 0);
+}
+
+.hp-cuisine h2 .light-grn-clr {
+  color: #f3c46f;
+}
+
+.hp-cuisine .head_spn {
+  color: var(--hp-amber);
+}
+
+.hp-cuisine img.line-img {
+  filter: brightness(0) invert(1);
+  opacity: 0.35;
+}
+
+.hp-sec.hp-cuisine .view_btn {
+  border-color: rgba(255, 255, 242, 0.3);
+  color: var(--hp-cream);
+}
+
+.hp-sec.hp-cuisine .view_btn::before {
+  background: var(--hp-amber);
+}
+
+.hp-sec.hp-cuisine .view_btn:hover {
+  border-color: var(--hp-amber);
+  color: #1c1207;
+}
+
+/* string of warm bulbs across the top */
+.hp-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(64px, 7vw, 110px);
+}
+
+.hp-lights svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hp-lights path {
+  fill: none;
+  stroke: rgba(255, 226, 180, 0.22);
+  stroke-width: 1.2;
+}
+
+.hp-bulb {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -4px 0 0 -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7dc 0 2px, rgba(255, 200, 115, 0.95) 3px, rgba(255, 150, 60, 0.32) 7px, rgba(255, 140, 50, 0) 15px);
+}
+
+/* only some bulbs breathe; the rest hold a steady glow */
+.hp-bulb.is-tw {
+  animation: hp-bulb var(--t, 3s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+.hp-bulb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 3px;
+  height: 5px;
+  margin-left: -1.5px;
+  border-radius: 1px;
+  background: rgba(30, 22, 14, 0.9);
+}
+
+@keyframes hp-bulb {
+  from { opacity: 0.68; }
+  to { opacity: 1; }
+}
+
+/* the bonfire: canvas flames over drawn logs */
+.hp-cuisine .room-hed {
+  position: relative;
+}
+
+.hp-fire {
+  position: absolute;
+  right: 230px;
+  bottom: -10px;
+  width: 150px;
+  height: 240px;
+  pointer-events: none;
+}
+
+.hp-fire canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;    /* its own layer: redrawing it each frame does not repaint the section */
+}
+
+.hp-fire__logs {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+}
+
+.hp-fire__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 620px;
+  height: 420px;
+  margin-left: -310px;
+  transform: translateY(42%);
+  background: radial-gradient(closest-side, rgba(255, 140, 50, 0.32), rgba(255, 110, 40, 0.12) 45%, rgba(255, 110, 40, 0));
+  animation: hp-fireflick 2.3s linear infinite;
+}
+
+/* irregular firelight flicker, run on the compositor */
+@keyframes hp-fireflick {
+  0% { opacity: 0.86; }
+  9% { opacity: 1; }
+  17% { opacity: 0.8; }
+  26% { opacity: 0.95; }
+  38% { opacity: 0.78; }
+  47% { opacity: 1; }
+  58% { opacity: 0.84; }
+  66% { opacity: 0.92; }
+  79% { opacity: 0.76; }
+  88% { opacity: 0.97; }
+  100% { opacity: 0.86; }
+}
+
+.hp-fire__logs .hp-crack {
+  animation: hp-ember 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes hp-ember {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+/* warm light the fire throws over the buffet */
+.hp-firelight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hp-firelight i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(900px 620px at 76% 20%, rgba(255, 140, 60, 0.13), transparent 65%);
+  animation: hp-fireflick 2.3s linear -0.4s infinite;
+}
+
+/* the dishes served on a banana leaf (js/home.js): the existing figures
+   become brass-rimmed plates placed along the leaf, each name below */
+.hp-sec.hp-cuisine.hp-menu-on > .container > .row {
+  display: block;
+}
+
+.hp-sec.hp-cuisine.hp-menu-on > .container > .row > .col-lg-4 {
+  display: none;
+}
+
+.hp-feast {
+  position: relative;
+  aspect-ratio: 1280 / 432;
+  margin-top: clamp(4px, 1vw, 14px);
+  padding: 0;
+  counter-reset: dish;
+}
+
+.hp-feast__leaf {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hp-feast__leaf svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.55));
+}
+
+.hp-feast__leaf .is-tall {
+  display: none;
+}
+
+.hp-plate {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--d);
+  margin: 0;
+  translate: -50% 0;
+  counter-increment: dish;
+}
+
+/* a kansa (bell-metal) plate: a brass rim round the food */
+.hp-plate a {
+  position: relative;
+  display: block;
+  padding: 6.5%;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #7a5a22, #e8cd8a 11%, #a8823a 23%, #f5e3ad 36%, #8c6a2b 50%, #d8b765 63%, #7a5a22 76%, #ebd49a 89%, #7a5a22);
+  box-shadow: 0 22px 24px -12px rgba(0, 0, 0, 0.75), 0 3px 8px rgba(0, 0, 0, 0.4);
+  cursor: zoom-in;
+  transition: transform 0.7s var(--hp-ease), box-shadow 0.7s var(--hp-ease);
+}
+
+.hp-plate a img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* the full-size photo (a link's own target) fades in over its thumbnail */
+.hp-dish__hi {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: center / cover no-repeat;
+  opacity: 0;
+  transition: scale 1.2s var(--hp-ease), opacity 0.8s ease;
+}
+
+.hp-dish__hi.is-ready {
+  opacity: 1;
+}
+
+.hp-plate .hp-dish__hi {
+  inset: 6.5%;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+}
+
+/* the plate's lip: a thin dark line and a soft shadow falling on the food */
+.hp-plate a::after {
+  content: "";
+  position: absolute;
+  inset: 6.5%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(70, 48, 12, 0.55), inset 0 12px 20px -10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.hp-plate a:hover,
+.hp-plate a:focus-visible {
+  transform: translateY(-10px) rotate(12deg);
+  box-shadow: 0 34px 32px -14px rgba(0, 0, 0, 0.78), 0 6px 14px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(252, 205, 82, 0.6);
+}
+
+/* the name tag sits on the plate's lower rim */
+.hp-sec.hp-cuisine .hp-plate figcaption {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 7px 14px 8px;
+  translate: -50% -45%;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: rgba(8, 24, 20, 0.88);
+  box-shadow: 0 0 0 1px rgba(233, 207, 140, 0.35), 0 10px 18px -8px rgba(0, 0, 0, 0.7);
+  font: 500 clamp(0.88rem, 0.72rem + 0.35vw, 1.08rem)/1.1 var(--hp-serif);
+  letter-spacing: 0.06em;
+  color: var(--hp-cream);
+  text-shadow: none;
+  pointer-events: none;
+}
+
+.hp-sec.hp-cuisine .hp-plate figcaption::before {
+  content: counter(dish, decimal-leading-zero);
+  font: 600 0.64rem/1 var(--hp-sans);
+  letter-spacing: 0.16em;
+  color: var(--hp-honey);
+}
+
+/* steam rising off the food */
+.hp-plate__steam {
+  position: absolute;
+  left: 18%;
+  bottom: 50%;
+  z-index: 1;
+  width: 64%;
+  height: 80%;
+  pointer-events: none;
+}
+
+.hp-plate__steam i {
+  position: absolute;
+  left: var(--x, 30%);
+  bottom: 0;
+  width: 34%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 250, 0.34), rgba(255, 255, 250, 0));
+  opacity: 0;
+  animation: hp-steam var(--t, 5s) ease-out var(--dl, 0s) infinite;
+}
+
+/* small laptops / landscape tablets: the title takes two lines so the
+   bonfire beside it has room */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hp-sec.hp-cuisine h2 .light-grn-clr {
+    display: inline;
+  }
+
+  .hp-sec.hp-cuisine h2 .light-grn-clr::before {
+    content: "\A";
+    white-space: pre;
+  }
+}
+
+/* phones and tablets: the leaf stands upright, the plates zig-zag down it */
+@media (max-width: 991.98px) {
+  .hp-feast {
+    aspect-ratio: 360 / 640;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .hp-feast__leaf .is-wide {
+    display: none;
+  }
+
+  .hp-feast__leaf .is-tall {
+    display: block;
+  }
+
+  .hp-plate {
+    left: var(--mx);
+    top: var(--my);
+    width: var(--md);
+  }
+}
+
+/* steam rising off the hot dishes */
+.hp-steam {
+  position: absolute;
+  left: 28%;
+  top: 4%;
+  z-index: 1;
+  width: 44%;
+  height: 56%;
+  pointer-events: none;
+}
+
+.hp-steam i {
+  position: absolute;
+  left: var(--x, 30%);
+  bottom: 0;
+  width: 38%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 250, 0.42), rgba(255, 255, 250, 0));
+  opacity: 0;
+  animation: hp-steam var(--t, 5s) ease-out var(--dl, 0s) infinite;
+}
+
+@keyframes hp-steam {
+  0% { transform: translateY(30%) scale(0.5, 0.6); opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { transform: translateY(-120%) translateX(var(--sx, 10%)) scale(1.35, 1.1); opacity: 0; }
+}
+
+
+/* ---------------------------------------------------------------------
+   E. Jungle safari — river, drifting boat, golpata fronds, route lines
+   --------------------------------------------------------------------- */
+.hp-fx--safari .hp-sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 42%;
+}
+
+.hp-fx--safari .hp-bird {
+  width: 20px;
+  color: #020b09;
+}
+
+.hp-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(80px, 9vw, 140px);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(8, 34, 30, 0), rgba(12, 46, 41, 0.72) 30%, rgba(6, 28, 25, 0.94) 62%, #031110 100%);
+}
+
+.hp-glints {
+  position: absolute;
+  left: 0;
+  top: 42%;
+  width: calc(100% + 320px);
+  height: 58%;
+  background:
+    radial-gradient(46px 1.2px at 12% 20%, rgba(190, 235, 225, 0.4), transparent),
+    radial-gradient(30px 1px at 48% 55%, rgba(190, 235, 225, 0.32), transparent),
+    radial-gradient(60px 1.4px at 78% 35%, rgba(255, 220, 160, 0.25), transparent),
+    radial-gradient(24px 1px at 30% 85%, rgba(190, 235, 225, 0.3), transparent);
+  background-size: 320px 34px;
+  animation: hp-drift 14s linear infinite;
+}
+
+.hp-glints + .hp-glints {
+  top: 60%;
+  background-size: 320px 26px;
+  opacity: 0.7;
+  animation-duration: 9s;
+}
+
+@keyframes hp-drift {
+  to { transform: translateX(-320px); }
+}
+
+.hp-boat {
+  position: absolute;
+  left: 0;
+  bottom: 24%;
+  width: clamp(90px, 9vw, 150px);
+  will-change: transform;
+}
+
+.hp-fronds {
+  position: absolute;
+  bottom: -12px;
+  width: clamp(170px, 21vw, 360px);
+  will-change: transform;
+}
+
+.hp-fronds--l { left: -34px; }
+.hp-fronds--r { right: -34px; }
+.hp-fronds--r svg { transform: scaleX(-1); }
+
+/* route stops joined by a dotted boat route that draws in */
+.hp-safari .root-details .check-in li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 3.3px;
+  top: calc(0.72em + 11px);
+  bottom: calc(-0.72em + 1px);
+  border-left: 1.5px dotted rgba(239, 168, 14, 0.6);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.55s var(--hp-ease) calc(var(--i, 0) * 0.22s + 0.3s);
+}
+
+.hp-safari .root-details .check-in.hp-route-on li::after {
+  transform: scaleY(1);
+}
+
+/* ---------------------------------------------------------------------
+   F. Activities — a small animated glyph for each activity
+   --------------------------------------------------------------------- */
+.hp-ico {
+  position: absolute;
+  top: clamp(10px, 1.2vw, 16px);
+  right: clamp(10px, 1.2vw, 16px);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 242, 0.4);
+  border-radius: 50%;
+  background: rgba(6, 22, 19, 0.5);
+  color: var(--hp-cream);
+  pointer-events: none;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.acti-fig:hover .hp-ico {
+  border-color: var(--hp-honey);
+  background: rgba(6, 22, 19, 0.72);
+}
+
+/* stacked layers: the still drawing plus one layer per moving part.
+   Moving whole layers keeps every glyph animation on the compositor.
+   Offsets are in % of the 48-unit drawing (1 unit = 2.083%). */
+.hp-ico .hp-ly {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hp-ly--whl-a { transform-origin: 29.17% 62.5%; animation: hp-spin 1.8s linear infinite; }
+.hp-ly--whl-b { transform-origin: 70.83% 62.5%; animation: hp-spin 1.8s linear infinite; }
+.hp-ly--shut { transform-origin: 0 0; animation: hp-shuttle 2.6s ease-in-out infinite; }
+.hp-ly--wv { animation: hp-wave 2.2s linear infinite; }
+.hp-ly--wv2 { animation: hp-wave 3s linear infinite reverse; }
+.hp-ly--striker { animation: hp-striker 2.8s ease-in-out infinite; }
+.hp-ly--coin { animation: hp-coin 2.8s ease-in-out infinite; }
+.hp-ly--sw { animation: hp-sound 1.8s ease-in-out infinite; }
+.hp-ly--sw2 { animation: hp-sound 1.8s ease-in-out 0.3s infinite; }
+.hp-ly--float { animation: hp-bob 1.6s ease-in-out infinite alternate; }
+.hp-ly--rip { transform-origin: 75% 64.6%; animation: hp-ripple-ic 1.6s ease-out infinite; }
+.hp-ly--boat { transform-origin: 50% 70.8%; animation: hp-rock 3s ease-in-out infinite alternate; }
+
+.acti-fig:hover .hp-ico .hp-ly {
+  animation-duration: 1.1s;
+}
+
+@keyframes hp-shuttle {
+  0%, 100% { transform: translate(70.8%, 62.5%) rotate(-30deg); }
+  50% { transform: translate(56.3%, 20.8%) rotate(40deg); }
+}
+
+@keyframes hp-wave {
+  to { transform: translateX(16.67%); }
+}
+
+@keyframes hp-striker {
+  0%, 30% { transform: translateY(0); }
+  40% { transform: translateY(-12.5%); }
+  60%, 100% { transform: translateY(0); }
+}
+
+@keyframes hp-coin {
+  0%, 38% { transform: translate(0, 0); opacity: 1; }
+  55% { transform: translate(-14.6%, -18.8%); opacity: 1; }
+  80% { transform: translate(-14.6%, -18.8%); opacity: 0; }
+  81%, 100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes hp-sound {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+@keyframes hp-bob {
+  to { transform: translateY(3.75%); }
+}
+
+@keyframes hp-ripple-ic {
+  from { transform: scale(0.4); opacity: 0.9; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes hp-rock {
+  from { transform: rotate(-3deg) translateY(0); }
+  to { transform: rotate(3deg) translateY(2.5%); }
+}
+
+/* water activities: rings spread over the photo on hover */
+.hp-tripple {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  z-index: 1;
+  width: 70%;
+  aspect-ratio: 3 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hp-tripple i {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(255, 255, 250, 0.6);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.acti-fig:hover .hp-tripple i {
+  animation: hp-ring 2.4s ease-out infinite;
+}
+
+.acti-fig:hover .hp-tripple i:nth-child(2) { animation-delay: 0.8s; }
+.acti-fig:hover .hp-tripple i:nth-child(3) { animation-delay: 1.6s; }
+
+@keyframes hp-ring {
+  from { transform: scale(0.15); opacity: 0.8; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------
+   Sundorboner Aahar + Honey — orbit ring, honeycomb, bees
+   --------------------------------------------------------------------- */
+.hp-ahar .ahar-im {
+  --m: clamp(200px, 21vw, 300px);
+  position: relative;
+}
+
+/* hover moves the medallion with translate/rotate so it never fights GSAP's transform */
+.hp-ahar .ahar-im img {
+  transition: translate 0.9s var(--hp-ease), rotate 0.9s var(--hp-ease), box-shadow 0.9s var(--hp-ease);
+}
+
+.hp-ahar .ahar-im:hover img {
+  transform: none;
+  translate: 0 -8px;
+  rotate: -4deg;
+}
+
+.hp-orbit {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--m) / 2);
+  z-index: -1;
+  width: calc(var(--m) + 76px);
+  aspect-ratio: 1;
+  margin: calc((var(--m) + 76px) / -2) 0 0 calc((var(--m) + 76px) / -2);
+  animation: hp-spin 70s linear infinite;
+}
+
+.hp-orbit svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hp-comb {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--m) / 2);
+  z-index: -1;
+  width: calc(var(--m) + 180px);
+  aspect-ratio: 1;
+  margin: calc((var(--m) + 180px) / -2) 0 0 calc((var(--m) + 180px) / -2);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%23cd8d03' fill-opacity='.3' fill-rule='evenodd' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E") center / 28px 49px;
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent);
+  mask: radial-gradient(closest-side, #000 55%, transparent);
+  animation: hp-breathe 6s ease-in-out infinite alternate;
+}
+
+@keyframes hp-breathe {
+  from { opacity: 0.45; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1.03); }
+}
+
+.hp-bee {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--m) / 2);
+  z-index: 3;
+  width: 24px;
+  margin: -9px 0 0 -12px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hp-bee svg {
+  display: block;
+  width: 100%;
+}
+
+.hp-bee__w {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+  animation: hp-buzz 0.07s linear infinite alternate;
+}
+
+@keyframes hp-buzz {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.35); }
+}
+
+/* ---------------------------------------------------------------------
+   G. Edutourism — a field-notebook sketch that draws itself
+   --------------------------------------------------------------------- */
+.hp-sketch {
+  position: absolute;
+  top: clamp(24px, 3vw, 46px);
+  right: 15%;
+  width: clamp(200px, 20vw, 300px);
+}
+
+.hp-sketch path,
+.hp-sketch ellipse {
+  fill: none;
+  stroke: rgba(18, 109, 95, 0.42);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.hp-sketch .hp-note {
+  stroke: rgba(205, 141, 3, 0.55);
+}
+
+.hp-pencil {
+  display: block;
+  width: min(100%, 360px);
+  height: 16px;
+  margin-top: 6px;
+  overflow: visible;
+}
+
+.hp-pencil path {
+  fill: none;
+  stroke: var(--hp-gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* ---------------------------------------------------------------------
+   H. Gallery — viewfinder, spotlight, film strip, play pulse
+   --------------------------------------------------------------------- */
+.hp-gallery .acti-fig {
+  transform-style: preserve-3d;
+}
+
+.hp-sec.hp-mosaic .acti-fig.acti-fig figcaption {
+  z-index: 2;
+}
+
+.hp-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 250, 235, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.45s;
+  pointer-events: none;
+}
+
+.acti-fig:hover .hp-spot {
+  opacity: 1;
+}
+
+.hp-vf {
+  position: absolute;
+  inset: 14px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hp-vf i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid rgba(255, 255, 242, 0.92);
+  opacity: 0;
+  transition: opacity 0.45s, transform 0.6s var(--hp-ease);
+}
+
+.hp-vf i:nth-child(1) { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; transform: translate(-10px, -10px); }
+.hp-vf i:nth-child(2) { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; transform: translate(10px, -10px); }
+.hp-vf i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; transform: translate(-10px, 10px); }
+.hp-vf i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; transform: translate(10px, 10px); }
+
+.acti-fig:hover .hp-vf i {
+  opacity: 1;
+  transform: none;
+}
+
+.hp-film {
+  position: absolute;
+  left: 0;
+  width: calc(100% + 28px);
+  height: 8px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 242, 0.13) 0 12px, transparent 12px 28px);
+  border-radius: 2px;
+  animation: hp-film 2.6s linear infinite;
+  pointer-events: none;
+}
+
+.hp-film--t { top: 12px; }
+.hp-film--b { bottom: 12px; animation-direction: reverse; }
+
+@keyframes hp-film {
+  to { transform: translateX(-28px); }
+}
+
+.hp-sec.hp-gallery .guest-info.guest-info li a i::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: hp-pulse 2.6s ease-out infinite;
+}
+
+@keyframes hp-pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------
+   Reviews — slow flowing lines and a drifting pool of light
+   --------------------------------------------------------------------- */
+.hp-fx--reviews .hp-flowlines {
+  top: 6%;
+  height: 80%;
+}
+
+.hp-glow-drift {
+  position: absolute;
+  left: 10%;
+  top: 20%;
+  width: 46vw;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(239, 168, 14, 0.12), transparent);
+  animation: hp-glow-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes hp-glow-drift {
+  to { transform: translate(38vw, 10%); }
+}
+
+.hp-reviews .google-frame {
+  transform-origin: 50% 0;
+}
+
+/* ---------------------------------------------------------------------
+   Footer — fireflies, hanging twigs, slow river lines
+   --------------------------------------------------------------------- */
+.hp-fx--footer {
+  overflow: hidden;
+}
+
+.hp-fx--footer .hp-flowlines {
+  bottom: 0;
+  height: 40%;
+}
+
+.hp-fly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff3b0;
+  box-shadow: 0 0 8px 3px rgba(252, 220, 120, 0.55);
+  animation:
+    hp-wander var(--t, 14s) ease-in-out var(--dl, 0s) infinite alternate,
+    hp-blink var(--b, 3s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+@keyframes hp-wander {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(var(--dx1), var(--dy1)); }
+  66% { transform: translate(var(--dx2), var(--dy2)); }
+  100% { transform: translate(var(--dx3), var(--dy3)); }
+}
+
+@keyframes hp-blink {
+  0%, 40% { opacity: 0.05; }
+  70%, 100% { opacity: 0.95; }
+}
+
+.hp-fx--footer .hp-twig {
+  position: absolute;
+  top: -4px;
+  width: clamp(140px, 15vw, 240px);
+  will-change: transform;
+}
+
+.hp-fx--footer .hp-twig--l { left: 4%; }
+.hp-fx--footer .hp-twig--r { right: 3%; }
+.hp-fx--footer .hp-twig--r svg { transform: scaleX(-1); }
+
+/* ---------------------------------------------------------------------
+   Footer road — the forest edge at night, the road, and a safari jeep
+   driving slowly across with its headlights on (js/home.js)
+   --------------------------------------------------------------------- */
+body:has(.jjj-hero) .footer.hp-lane-on {
+  --hp-lane-h: 120px;
+  padding-bottom: calc(var(--hp-lane-h) + 16px);
+}
+
+.footer.hp-lane-on .hp-fx--footer .hp-flowlines {
+  bottom: calc(var(--hp-lane-h) - 16px);
+  height: 30%;
+}
+
+.hp-lane {
+  --road-h: 50px;
+  --car-w: 136px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hp-lane-h);
+}
+
+/* a faint haze behind the treeline, so the trees stand out against the night */
+.hp-lane::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--road-h);
+  height: calc(var(--hp-lane-h) - var(--road-h));
+  background: linear-gradient(180deg, rgba(56, 210, 186, 0), rgba(56, 210, 186, 0.08) 75%, rgba(252, 205, 82, 0.06));
+}
+
+.hp-lane__trees {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--road-h) - 2px);
+  height: calc(var(--hp-lane-h) - var(--road-h) + 2px);
+}
+
+.hp-lane__grass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 14px;
+}
+
+.hp-fx .hp-lane__trees svg,
+.hp-fx .hp-lane__grass svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* worn tarmac: a pale kerb line on the far side, dashes down the middle */
+.hp-lane__road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--road-h);
+  background:
+    linear-gradient(90deg, rgba(255, 240, 200, 0.22) 0 50%, transparent 50%) 0 52% / 46px 2px repeat-x,
+    linear-gradient(180deg, rgba(190, 225, 205, 0.18) 0 1px, transparent 1px),
+    linear-gradient(180deg, #14201e, #0d1715 55%, #091110);
+}
+
+.hp-car {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--road-h) * 0.16);
+  width: var(--car-w);
+  aspect-ratio: 136 / 60;
+  will-change: transform;
+  animation: hp-drive var(--drive, 34s) linear calc(var(--drive, 34s) * -0.12) infinite;
+}
+
+/* in from the left with its beam ahead of it, out at the right, a pause, again */
+@keyframes hp-drive {
+  0% { transform: translate3d(calc(var(--car-w) * -3.4), 0, 0); }
+  90%, 100% { transform: translate3d(calc(100vw + 30px), 0, 0); }
+}
+
+.hp-car__jolt {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 85%;
+  animation: hp-jolt 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes hp-jolt {
+  from { transform: translateY(0) rotate(-0.3deg); }
+  to { transform: translateY(-1px) rotate(0.25deg); }
+}
+
+.hp-fx .hp-car svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hp-car__wheel {
+  position: absolute;
+  top: 58.3%;
+  width: 17.65%;
+  aspect-ratio: 1;
+  animation: hp-roll var(--spin, 1.25s) linear infinite;
+}
+
+.hp-car__wheel--r { left: 14.7%; }
+.hp-car__wheel--f { left: 69.1%; }
+
+@keyframes hp-roll {
+  to { transform: rotate(1turn); }
+}
+
+/* headlights: a soft cone ahead, a pool of light on the road; red tail light */
+.hp-car__beam {
+  position: absolute;
+  left: 94.5%;
+  top: 41%;
+  width: 250%;
+  height: 66%;
+  filter: blur(3px);
+}
+
+.hp-car__beam i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 238, 180, 0.5), rgba(255, 238, 180, 0.16) 45%, rgba(255, 238, 180, 0));
+  clip-path: polygon(0 20%, 100% 0, 100% 96%, 34% 88%, 0 28%);
+}
+
+.hp-car__pool {
+  position: absolute;
+  left: 80%;
+  top: 84%;
+  width: 210%;
+  height: 28%;
+  background: radial-gradient(closest-side, rgba(255, 230, 160, 0.26), rgba(255, 230, 160, 0.08) 60%, rgba(255, 230, 160, 0));
+}
+
+.hp-car__tail {
+  position: absolute;
+  left: -9%;
+  top: 34%;
+  width: 22%;
+  height: 32%;
+  background: radial-gradient(closest-side, rgba(255, 80, 60, 0.5), rgba(255, 80, 60, 0));
+}
+
+@media (max-width: 767.98px) {
+  body:has(.jjj-hero) .footer.hp-lane-on {
+    --hp-lane-h: 94px;
+  }
+
+  .hp-lane {
+    --road-h: 40px;
+    --car-w: 96px;
+  }
+}
+
+/* two street lamps by the far kerb: a warm glow, a pool of light on the road,
+   moths round the lantern, and a faint cone that lights the jeep as it passes */
+.hp-lane {
+  --lamp-w: 34px;
+  --lamp-h: calc(var(--lamp-w) * 100 / 44);
+}
+
+.hp-post {
+  position: absolute;
+  bottom: calc(var(--road-h) - 3px);
+  left: var(--lx);
+  width: var(--lamp-w);
+  height: var(--lamp-h);
+  translate: -50% 0;
+  --gx: 86.4%;
+}
+
+.hp-post--l { --lx: 27%; }
+.hp-post--r { --lx: 73%; --gx: 13.6%; }
+.hp-post--r svg { transform: scaleX(-1); }
+
+.hp-fx .hp-post svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hp-post__halo {
+  position: absolute;
+  left: var(--gx);
+  top: 25%;
+  width: calc(var(--lamp-w) * 4);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 180, 0.75), rgba(255, 214, 130, 0.28) 22%, rgba(255, 200, 110, 0.08) 55%, rgba(255, 200, 110, 0));
+  animation: hp-lampglow 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes hp-lampglow {
+  from { opacity: 0.82; }
+  to { opacity: 1; }
+}
+
+.hp-post__pool {
+  position: absolute;
+  left: var(--gx);
+  top: calc(100% - 4px);
+  width: calc(var(--lamp-w) * 5.6);
+  height: calc(var(--road-h) * 0.95);
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(255, 220, 150, 0.3), rgba(255, 220, 150, 0.1) 55%, rgba(255, 220, 150, 0));
+}
+
+.hp-post__moths {
+  position: absolute;
+  left: var(--gx);
+  top: 25%;
+  width: 0;
+  height: 0;
+  transform: scaleY(0.6);
+}
+
+.hp-post__moths i {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff6d6;
+  animation: hp-moth 2.2s linear infinite;
+}
+
+.hp-post__moths i:nth-child(2) { animation-duration: 3.1s; animation-direction: reverse; --r: 13px; }
+.hp-post__moths i:nth-child(3) { animation-duration: 1.7s; animation-delay: -0.8s; --r: 7px; }
+
+@keyframes hp-moth {
+  from { transform: rotate(0turn) translateX(var(--r, 10px)); }
+  to { transform: rotate(1turn) translateX(var(--r, 10px)); }
+}
+
+.hp-post__cone {
+  position: absolute;
+  bottom: 0;
+  width: calc(var(--lamp-w) * 4.6);
+  height: calc(var(--road-h) - 3px + var(--lamp-h) * 0.7);
+  translate: -50% 0;
+  background: linear-gradient(180deg, rgba(255, 226, 160, 0.2), rgba(255, 226, 160, 0.07) 70%, rgba(255, 226, 160, 0.02));
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.hp-post__cone--l { left: calc(27% + var(--lamp-w) * 0.364); }
+.hp-post__cone--r { left: calc(73% - var(--lamp-w) * 0.364); }
+
+/* stars over the footer */
+.hp-stars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: calc(var(--hp-lane-h, 0px) - 30px);
+}
+
+.hp-stars__g {
+  position: absolute;
+  inset: 0;
+}
+
+.hp-stars__g--tw {
+  animation: hp-startw var(--t, 3s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+@keyframes hp-startw {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
+.hp-stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #f4f8ff;
+}
+
+.hp-stars i.is-warm { background: #ffefc4; }
+
+.hp-stars i.is-big {
+  background: #fffdf4;
+  box-shadow: 0 0 6px 1px rgba(220, 235, 255, 0.55);
+}
+
+.hp-shoot {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  rotate: 24deg;
+  transform-origin: 0 50%;
+}
+
+.hp-shoot i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(235, 245, 255, 0.9));
+  opacity: 0;
+  animation: hp-shoot var(--t, 13s) ease-in var(--dl, 0s) infinite;
+}
+
+@keyframes hp-shoot {
+  0% { opacity: 0; transform: translateX(0) scaleX(0.3); }
+  1.5% { opacity: 1; }
+  7% { opacity: 0; transform: translateX(260px) scaleX(1); }
+  100% { opacity: 0; transform: translateX(260px) scaleX(1); }
+}
+
+@media (max-width: 767.98px) {
+  .hp-lane { --lamp-w: 26px; }
+  .hp-post--l { --lx: 21%; }
+  .hp-post--r { --lx: 79%; }
+  .hp-post__cone--l { left: calc(21% + var(--lamp-w) * 0.364); }
+  .hp-post__cone--r { left: calc(79% - var(--lamp-w) * 0.364); }
+  .hp-shoot { width: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-car {
+    left: 12%;            /* parked, lights on */
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .hp-fx .hp-sketch {      /* beats .hp-fx svg { display: block } */
+    display: none;
+  }
+
+  .hp-chand {
+    right: 4%;
+    width: 110px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hp-fire {
+    right: 0;
+    bottom: 0;
+    width: 84px;
+    height: 136px;
+  }
+
+  .hp-fire__glow {
+    width: 360px;
+    height: 260px;
+    margin-left: -180px;
+  }
+
+  .hp-fx--about .hp-branch {
+    width: 170px;
+    right: -30px;
+  }
+
+  .hp-chand {
+    width: 84px;
+    right: 2%;
+  }
+
+  .hp-fronds {
+    width: 150px;
+  }
+
+  .hp-ico {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hp-fx--footer .hp-twig {
+    width: 120px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Ambient motion as CSS animations: they run on the compositor, so the
+   page does no work for them each frame (they used to be GSAP loops).
+   The separate rotate/translate properties leave GSAP's entrance
+   transforms on the same elements alone.
+   --------------------------------------------------------------------- */
+.hp-seam__wave--back { animation: hp-seamdrift-b 7s ease-in-out infinite alternate; }
+.hp-seam__wave--front { animation: hp-seamdrift-f 5.5s ease-in-out infinite alternate; }
+@keyframes hp-seamdrift-b { from { translate: 0 0; } to { translate: 24px 0; } }
+@keyframes hp-seamdrift-f { from { translate: 0 0; } to { translate: -18px 0; } }
+
+/* the Sundari branch over the About arch */
+.hp-tree { animation: hp-branchsway 4.8s ease-in-out infinite alternate; }
+@keyframes hp-branchsway { from { rotate: 1.6deg; } to { rotate: -2.4deg; } }
+
+/* the chandelier in the banquet hall */
+.hp-chand { animation: hp-chandsway 4.2s ease-in-out infinite alternate; }
+@keyframes hp-chandsway { from { rotate: -1.4deg; } to { rotate: 1.4deg; } }
+
+/* palm fronds framing the safari */
+.hp-fronds--l { transform-origin: 20% 100%; animation: hp-frond-l 3.9s ease-in-out infinite alternate; }
+.hp-fronds--r { transform-origin: 80% 100%; animation: hp-frond-r 4.4s ease-in-out infinite alternate; }
+@keyframes hp-frond-l { from { rotate: -1.2deg; } to { rotate: 2.2deg; } }
+@keyframes hp-frond-r { from { rotate: 1.2deg; } to { rotate: -2.2deg; } }
+
+/* the safari jeep's engine idling */
+.hp-jeep svg { animation: hp-shudder 0.09s linear infinite alternate; }
+@keyframes hp-shudder { from { translate: 0 0; } to { translate: 0 0.6px; } }
+
+/* twigs hanging into the footer */
+.hp-fx--footer .hp-twig--l { transform-origin: 0 0; animation: hp-twig-l 5.1s ease-in-out infinite alternate; }
+.hp-fx--footer .hp-twig--r { transform-origin: 100% 0; animation: hp-twig-r 5.7s ease-in-out infinite alternate; }
+@keyframes hp-twig-l { from { rotate: -1.5deg; } to { rotate: 2.5deg; } }
+@keyframes hp-twig-r { from { rotate: 1.5deg; } to { rotate: -2.5deg; } }
+
+/* birds: four wingbeats, then a glide */
+.hp-bird > span { animation: hp-flap var(--fl, 2.6s) ease-in-out var(--fld, 0s) infinite; }
+@keyframes hp-flap {
+  0%, 15%, 30%, 45%, 60%, 100% { transform: scaleY(0.85); }
+  7.5%, 22.5%, 37.5%, 52.5% { transform: scaleY(-0.45); }
+}
+
+/* a flock crosses its box (ends set by js/home.js), then stays out of sight */
+.hp-flock { animation: hp-flockfly var(--ft, 36s) linear var(--fdl, 0s) infinite backwards; }
+@keyframes hp-flockfly {
+  0% { transform: translate(-140px, var(--fy0, 0px)); }
+  80%, 100% { transform: translate(var(--fx1, 1600px), var(--fy1, 0px)); }
+}
+
+/* Edutourism: the timer line under the fan */
+.hp-fan__line i.is-run { animation: hp-fanline 4.8s linear forwards; }
+@keyframes hp-fanline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-fx *,
+  .hp-ico *,
+  .hp-bulb,
+  .hp-sunbeam *,
+  .hp-steam *,
+  .hp-plate__steam i,
+  .hp-film,
+  .hp-road::before,
+  .hp-orbit,
+  .hp-comb,
+  .hp-flagx i,
+  .hp-seam__wave,
+  .hp-tree,
+  .hp-jeep svg,
+  .hp-sec.hp-gallery .guest-info.guest-info li a i::after {
+    animation: none !important;
+  }
+}
+
+/* custom.css hides every span inside .inner-heading h2: keep the split letters visible */
+.hp-sec .inner-heading h2 span.hp-w,
+.hp-sec .inner-heading h2 span.hp-c {
+  display: inline-block;
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.hp-sec .inner-heading h2 span.hp-wi {
+  display: inline;
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.hp-bee > svg {
+  position: relative;
+}
+
+/* ---------------------------------------------------------------------
+   Hero -> About transition: river mist and a rippling bank.
+   Lives on the About section and overlaps the bottom of the hero from
+   above; the hero's own markup, styles and animation are untouched.
+   --------------------------------------------------------------------- */
+.hp-sec.hp-about {
+  z-index: 10;                          /* above the hero (z-index 9), below the header */
+  overflow: visible;
+  overflow-x: clip;                     /* the full-bleed photo never makes a sideways scrollbar */
+  clip-path: inset(-60vh 0 0 0);        /* let the seam rise above, still clip the sides/bottom */
+}
+
+.hp-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 2px);
+  height: clamp(150px, 22vw, 320px);
+  pointer-events: none;
+}
+
+/* mist lifting off the water: transparent at the top, the page's cream at the bank */
+.hp-seam__mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 90% at 30% 100%, rgba(255, 255, 242, 0.55), rgba(255, 255, 242, 0) 70%),
+    radial-gradient(55% 80% at 78% 100%, rgba(255, 252, 230, 0.5), rgba(255, 255, 242, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 242, 0) 0%, rgba(240, 244, 228, 0.22) 40%, rgba(255, 255, 242, 0.75) 78%, rgba(255, 255, 242, 0.95) 100%);
+  will-change: transform, opacity;
+}
+
+.hp-seam__wave {
+  position: absolute;
+  left: -48px;            /* wider than the screen: the idle drift never shows an edge */
+  right: -48px;
+  bottom: 0;
+  height: clamp(56px, 7vw, 110px);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.hp-seam__wave svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.hp-seam__wave--back path {
+  fill: rgba(255, 255, 242, 0.55);
+}
+
+.hp-seam__wave--front path {
+  fill: #fffff2;
+}
+
+.hp-seam__wave--front .hp-seam__gold {
+  fill: none;
+  stroke: rgba(205, 141, 3, 0.55);
+  stroke-width: 1.2;
+}
+
+@media (max-width: 767.98px) {
+  .hp-seam {
+    height: 130px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   About — a Sundari branch growing in from the right edge of the screen,
+   over the arch, swaying from where it leaves the screen
+   --------------------------------------------------------------------- */
+.hp-tree {
+  position: absolute;
+  top: clamp(64px, 6vw, 100px);
+  right: 0;
+  z-index: 3;
+  width: var(--tree-w, clamp(150px, 14vw, 220px));
+  aspect-ratio: 340 / 230;
+  transform-origin: 100% 22%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hp-tree svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: scaleX(-1);       /* drawn reaching right: mirror it to come from the right */
+  filter: drop-shadow(0 14px 12px rgba(8, 40, 35, 0.18));
+}
+
+@media (max-width: 991.98px) {
+  .hp-tree {
+    --tree-w: 130px;
+    top: 250px;          /* level with the top of the arch, clear of the menu button */
+    right: 0;
+  }
+}
+
+/* empty marker before About whose negative margin pulls About up over the
+   hero's pin (js/home.js) */
+.hp-rise-gap {
+  display: block;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   Aranyer Din Ratri — a road trip through the forest (js/home.js).
+   The three trip cards stand as signboards beside a winding road; a safari
+   jeep drives it as you scroll and each stop lights up when it arrives.
+   --------------------------------------------------------------------- */
+.hp-trip-on > .container > .row > .col-lg-4 {
+  display: none;
+}
+
+.hp-safari.hp-trip-on::after {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 60%, rgba(4, 14, 12, 0.5), rgba(4, 14, 12, 0.82) 100%),
+    linear-gradient(180deg, rgba(4, 16, 14, 0.92) 0%, rgba(4, 16, 14, 0.55) 30%, rgba(4, 16, 14, 0.6) 70%, rgba(4, 16, 14, 0.95) 100%);
+}
+
+.hp-trip {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.hp-trip__road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hp-trip__road path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hp-road-edge { stroke: #06100d; stroke-width: 52px; }
+.hp-road-base { stroke: #3a3327; stroke-width: 42px; }
+.hp-road-line { stroke: rgba(255, 238, 200, 0.32); stroke-width: 2px; stroke-dasharray: 16 18; }
+.hp-road-trail { stroke: rgba(239, 168, 14, 0.8); stroke-width: 3px; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+
+/* the jeep */
+.hp-jeep {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 56px;
+  height: 30px;
+  margin: -15px 0 0 -28px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hp-jeep svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
+}
+
+.hp-jeep__beam {
+  position: absolute;
+  left: 50px;
+  top: 50%;
+  width: 180px;
+  height: 120px;
+  margin-top: -60px;
+  clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%);
+  background: linear-gradient(90deg, rgba(255, 240, 190, 0.5), rgba(255, 240, 190, 0.08) 75%, rgba(255, 240, 190, 0));
+  pointer-events: none;
+}
+
+/* stops: a pin on the road, a short post, the trip card as the signboard */
+.hp-stop {
+  position: absolute;
+  z-index: 2;
+  width: 0;
+  height: 0;
+}
+
+/* each stop is stood on the road by js/home.js (left/top) */
+
+.hp-stop__pin {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--hp-amber);
+  border-radius: 50%;
+  background: #0a1a17;
+  transition: background 0.4s;
+}
+
+.hp-stop__pin::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid var(--hp-amber);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.hp-stop.is-reached .hp-stop__pin {
+  background: var(--hp-amber);
+}
+
+.hp-stop.is-here .hp-stop__pin::after {
+  animation: hp-pulse 1.8s ease-out infinite;
+}
+
+.hp-stop__post {
+  position: absolute;
+  left: -1px;
+  height: 30px;
+  border-left: 1.5px dashed rgba(239, 168, 14, 0.6);
+}
+
+.hp-stop--1 .hp-stop__post,
+.hp-stop--3 .hp-stop__post { bottom: 10px; }
+.hp-stop--2 .hp-stop__post { top: 10px; }
+
+.hp-sec.hp-safari .hp-stop .root-details {
+  position: absolute;
+  left: -150px;
+  width: 300px;
+  margin: 0;
+  padding: 20px 24px 22px;
+  opacity: 0.42;
+  transform: scale(0.95) translateY(8px);
+  transition: opacity 0.6s var(--hp-ease), transform 0.6s var(--hp-ease), box-shadow 0.6s, border-color 0.6s;
+}
+
+.hp-stop--1 .root-details,
+.hp-stop--3 .root-details { bottom: 40px; transform-origin: 50% 100%; }
+.hp-stop--2 .root-details { top: 40px; transform-origin: 50% 0; }
+/* cards are set off the stop so the road never runs under them */
+.hp-sec.hp-safari .hp-stop--2 .root-details { left: -20px; }
+.hp-sec.hp-safari .hp-stop--3 .root-details { left: -460px; }
+
+.hp-sec.hp-safari .hp-stop .root-details.root-details h3 {
+  font-size: clamp(1.3rem, 1rem + 0.7vw, 1.6rem);
+}
+
+.hp-sec.hp-safari .hp-stop .root-details .check-in li {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* what lies ahead reads dimly; the trip lights up when the jeep arrives */
+.hp-stop:not(.is-reached) .root-details h4,
+.hp-stop:not(.is-reached) .root-details li {
+  opacity: 0.3;
+}
+
+.hp-sec.hp-safari .hp-stop.is-reached .root-details {
+  opacity: 1;
+  transform: none;
+  border-color: rgba(252, 205, 82, 0.4);
+}
+
+.hp-sec.hp-safari .hp-stop.is-here .root-details {
+  box-shadow: 0 0 0 1px rgba(252, 205, 82, 0.6), 0 40px 70px -40px rgba(0, 0, 0, 0.9), 0 0 50px -12px rgba(239, 168, 14, 0.4);
+}
+
+.hp-stop.is-reached .check-in li::after {
+  transform: scaleY(1);
+}
+
+/* wide screens: the section fills the screen while the jeep drives */
+@media (min-width: 992px) {
+  .hp-sec.hp-safari.hp-trip-on {
+    min-height: 100vh;
+    padding: clamp(64px, 8vh, 100px) 0 24px;
+  }
+
+  .hp-safari.hp-trip-on .room-hed {
+    margin-bottom: 0;
+  }
+
+  .hp-trip {
+    height: calc(100vh - clamp(64px, 8vh, 100px) - 120px);
+    min-height: 520px;
+  }
+}
+
+/* phones and tablets: the road runs down the left, the cards stack beside it */
+@media (max-width: 991.98px) {
+  .hp-trip {
+    padding-left: 64px;
+  }
+
+  .hp-trip__road {
+    left: 0;
+    right: auto;
+    width: 60px;
+  }
+
+  .hp-road-edge { stroke-width: 30px; }
+  .hp-road-base { stroke-width: 24px; }
+
+  .hp-jeep {
+    width: 42px;
+    height: 23px;
+    margin: -11px 0 0 -21px;
+  }
+
+  .hp-jeep__beam {
+    left: 38px;
+    width: 90px;
+    height: 70px;
+    margin-top: -35px;
+  }
+
+  .hp-stop {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: auto;
+    height: auto;
+    margin-bottom: 26px;
+  }
+
+  .hp-stop__pin {
+    left: -45px;
+    top: 30px;
+  }
+
+  .hp-stop__post {
+    display: none;
+  }
+
+  .hp-sec.hp-safari .hp-stop .root-details {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    width: auto;
+  }
+}
+
+/* the forest scene: night-green ground with a warm glow where the resort is,
+   in place of the old tiger GIF background */
+.hp-sec.hp-safari.hp-trip-on {
+  background:
+    radial-gradient(900px 520px at 88% 14%, rgba(239, 168, 14, 0.16), transparent 60%),
+    radial-gradient(1200px 700px at 20% 100%, rgba(30, 90, 70, 0.25), transparent 65%),
+    linear-gradient(180deg, #0c231e 0%, #0a1c18 55%, #081613 100%) !important;
+}
+
+.hp-safari.hp-trip-on::after {
+  background: radial-gradient(ellipse 75% 70% at 50% 55%, rgba(4, 14, 12, 0), rgba(4, 14, 12, 0.55) 100%);
+}
+
+.hp-trip__forestwrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);     /* the forest runs the full width of the screen */
+  width: 100vw;
+  pointer-events: none;
+}
+
+.hp-trip__forest {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the resort at the end of the road */
+.hp-resort {
+  position: absolute;
+  left: 78%;
+  top: 0;
+  z-index: 1;
+  width: 22%;
+  aspect-ratio: 360 / 230;
+  pointer-events: none;
+  will-change: transform;    /* the flag redraws every frame: keep that repaint to this layer */
+}
+
+.hp-resort svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* the flag as strips moved by CSS (js/home.js flagStrips); the drawn cloth is hidden */
+.hp-resort.hp-flag-on .hp-flag {
+  display: none;
+}
+
+.hp-flagx {
+  position: absolute;
+}
+
+.hp-flagx i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: calc(100% * var(--i) / 14);
+  width: calc(100% / 14 + 1px);     /* a hair of overlap so no seam shows */
+  overflow: hidden;
+  /* half a wave a pass, alternating: a sine of period 1.26s; each strip 1.04s x u
+     behind the pole, swinging 3.2 units x u (8.4% of the box height) */
+  animation: hp-flagwave 0.628s ease-in-out calc(var(--u) * 1.04s - 1.257s) infinite alternate;
+}
+
+.hp-flagx b {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: calc((100% - 1px) * var(--i) * -1);
+  width: calc((100% - 1px) * 14);
+}
+
+.hp-flagx svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hp-flagx img {
+  position: absolute;
+  object-fit: contain;
+}
+
+@keyframes hp-flagwave {
+  from { transform: translateY(calc(var(--u) * -8.4%)); }
+  to { transform: translateY(calc(var(--u) * 8.4%)); }
+}
+
+.hp-resort .hp-win {
+  opacity: 0.35;
+  transition: opacity 1.2s ease;
+}
+
+.hp-resort .hp-lamp {
+  opacity: 0.5;
+  transition: opacity 0.8s ease;
+}
+
+/* the jeep arrives: lights come on, a warm glow spreads round the gate */
+.hp-resort.is-lit .hp-win,
+.hp-resort.is-lit .hp-lamp {
+  opacity: 1;
+}
+
+.hp-resort::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 10%;
+  bottom: -30%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 196, 100, 0.35), transparent);
+  opacity: 0.3;
+  transition: opacity 1.2s ease;
+}
+
+.hp-resort.is-lit::before {
+  opacity: 1;
+}
+
+@media (max-width: 991.98px) {
+  /* on phones the resort waits at the bottom of the road */
+  .hp-trip {
+    padding-bottom: 130px;
+  }
+
+  .hp-resort {
+    left: -4px;
+    top: auto;
+    bottom: 0;
+    width: 170px;
+  }
+}
+
+/* the last stop (Full Day Trip, three routes) lies wide and low beside the
+   road's last climb: its routes side by side instead of stacked */
+@media (min-width: 992px) {
+  .hp-sec.hp-safari .hp-stop--3 .root-details {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 26px;
+    width: 460px;
+  }
+
+  .hp-sec.hp-safari .hp-stop--3 .root-details h3 {
+    grid-column: 1 / -1;
+  }
+
+  .hp-sec.hp-safari .hp-stop--3 .root-details h4:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+  .hp-sec.hp-safari .hp-stop--3 .root-details h4:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+  .hp-sec.hp-safari .hp-stop--3 .root-details h4:nth-of-type(3) { grid-column: 3; grid-row: 2; }
+  .hp-sec.hp-safari .hp-stop--3 .root-details ul:nth-of-type(1) { grid-column: 1; grid-row: 3; }
+  .hp-sec.hp-safari .hp-stop--3 .root-details ul:nth-of-type(2) { grid-column: 2; grid-row: 3; }
+  .hp-sec.hp-safari .hp-stop--3 .root-details ul:nth-of-type(3) { grid-column: 3; grid-row: 3; }
+
+  .hp-sec.hp-safari .hp-stop--3 .root-details.root-details h4 {
+    margin-top: 10px;
+  }
+}
+
+/* the resort's flag waves: its outline is redrawn by js/home.js */
+
+/* parked at the resort gate: the jeep switches its headlights off */
+.hp-jeep__beam,
+.hp-jeep .hp-hl {
+  transition: opacity 0.6s ease;
+}
+
+.hp-jeep.is-parked .hp-jeep__beam {
+  opacity: 0;
+}
+
+.hp-jeep.is-parked .hp-hl {
+  opacity: 0.25;
+}
+
+/* ---------------------------------------------------------------------
+   Activities — an expanding accordion of tall photo panels (js/home.js)
+   --------------------------------------------------------------------- */
+.hp-sec.hp-acc-on > .container > .row {
+  display: block;
+}
+
+.hp-sec.hp-acc-on > .container > .row > .col-lg-4 {
+  display: none;
+}
+
+.hp-acc {
+  display: flex;
+  gap: clamp(8px, 0.9vw, 14px);
+  height: clamp(420px, 38vw, 560px);
+  margin-top: clamp(8px, 1.4vw, 22px);
+  padding: 0;            /* it sits in a Bootstrap .row: drop the column gutter */
+  counter-reset: act;
+}
+
+.hp-acc__panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0d1f1c;
+  box-shadow: 0 30px 50px -36px rgba(8, 40, 35, 0.7);
+  transition: flex-grow 0.8s var(--hp-ease), box-shadow 0.6s;
+  cursor: pointer;
+}
+
+.hp-acc__panel.is-open {
+  flex-grow: 5.2;
+  box-shadow: 0 40px 70px -40px rgba(8, 40, 35, 0.75), 0 0 0 1px rgba(205, 141, 3, 0.45);
+}
+
+.hp-acc__panel a {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hp-acc__panel a img,
+.hp-acc__panel .hp-dish__hi {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.4s var(--hp-ease), opacity 0.8s ease;
+}
+
+.hp-acc__panel.is-open a img,
+.hp-acc__panel.is-open .hp-dish__hi {
+  scale: 1.04;
+}
+
+/* shade: heavy on the narrow panels so their sideways names read, light when open */
+.hp-acc__panel a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 18, 15, 0.35) 0%, rgba(6, 18, 15, 0.55) 55%, rgba(6, 18, 15, 0.85) 100%);
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.hp-acc__panel.is-open a::after {
+  opacity: 0.55;
+}
+
+/* number at the top of every panel */
+.hp-acc__panel::before {
+  content: attr(data-no);
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  z-index: 2;
+  font: 600 0.74rem/1 var(--hp-sans);
+  letter-spacing: 0.2em;
+  color: var(--hp-honey);
+  transform: translateX(-50%);
+  transition: left 0.6s var(--hp-ease), transform 0.6s var(--hp-ease);
+  pointer-events: none;
+}
+
+.hp-acc__panel.is-open::before {
+  left: 26px;
+  transform: none;
+}
+
+/* the narrow panel's name runs up its side */
+.hp-acc__panel::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  z-index: 2;
+  font: 500 clamp(1rem, 0.85rem + 0.4vw, 1.25rem)/1 var(--hp-serif);
+  letter-spacing: 0.04em;
+  color: var(--hp-cream);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.hp-acc__panel.is-open::after {
+  opacity: 0;
+}
+
+/* the open panel shows its own caption, large, along the bottom */
+.hp-sec.hp-acc-on .hp-acc__panel figcaption {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 26px;
+  z-index: 2;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  padding: 0;
+  background: none;
+  font: 500 clamp(1.6rem, 1.1rem + 1.4vw, 2.6rem)/1.1 var(--hp-serif);
+  color: var(--hp-cream);
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--hp-ease), transform 0.6s var(--hp-ease);
+  pointer-events: none;
+}
+
+.hp-sec.hp-acc-on .hp-acc__panel figcaption::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--hp-honey);
+}
+
+.hp-sec.hp-acc-on .hp-acc__panel.is-open figcaption {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+/* the activity's moving glyph: shown on the open panel */
+.hp-acc__panel .hp-ico {
+  top: auto;
+  bottom: 30px;
+  right: 26px;
+  width: 54px;
+  height: 54px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.4s, transform 0.6s var(--hp-ease);
+}
+
+.hp-acc__panel.is-open .hp-ico {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.3s;
+}
+
+.hp-acc__panel .hp-tripple {
+  top: 70%;
+}
+
+.hp-acc__panel.is-open .hp-tripple i {
+  animation: hp-ring 2.4s ease-out infinite;
+}
+
+.hp-acc__panel.is-open .hp-tripple i:nth-child(2) { animation-delay: 0.8s; }
+.hp-acc__panel.is-open .hp-tripple i:nth-child(3) { animation-delay: 1.6s; }
+
+/* phones: a row of cards to swipe through, each one shown open */
+@media (max-width: 767.98px) {
+  .hp-acc {
+    height: auto;
+    gap: 14px;
+    margin-right: -12px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hp-acc::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hp-acc__panel,
+  .hp-acc__panel.is-open {
+    flex: 0 0 78vw;
+    height: 380px;
+    scroll-snap-align: start;
+  }
+
+  .hp-acc__panel::after {
+    display: none;
+  }
+
+  .hp-acc__panel::before {
+    left: 22px;
+    transform: none;
+  }
+
+  .hp-sec.hp-acc-on .hp-acc__panel figcaption,
+  .hp-acc__panel .hp-ico {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Aahar + Honey — a tree with a wild honeycomb at the right edge; the bees
+   live there (js/home.js)
+   --------------------------------------------------------------------- */
+/* the tree is taller than the section: its crown rises a little above the
+   section's top edge (into the empty space under the activities), so the
+   section clips only sideways */
+.hp-sec.hp-ahar,
+.hp-fx--ahar {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+.hp-hivetree {
+  --rise: min(84px, 6vw);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: calc(100% + var(--rise));
+  aspect-ratio: 1080 / 1253;
+  pointer-events: none;
+}
+
+/* the picture inside, moved right by 40% of its own width so its right part
+   runs off the edge (the comb on the lower-left and the trunk stay in view),
+   and a little down so the grass sits on the section's foot.
+   A slow breeze: the crown leans, the foot stays put. */
+.hp-hivetree__sway {
+  position: absolute;
+  top: 3.5%;
+  bottom: -3.5%;
+  left: 40%;
+  right: -40%;
+  transform-origin: 50% 91%;
+  animation: hp-treesway 7s ease-in-out infinite alternate;
+}
+
+.hp-hivetree img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the comb hangs from the branch inside the lower-left foliage,
+   25.9% across and 47.9% down the picture */
+.hp-hive {
+  position: absolute;
+  left: 21.6%;
+  top: 47.9%;
+  width: 8.6%;
+  aspect-ratio: 88 / 116;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 5px 5px rgba(30, 40, 12, 0.35));
+  animation: hp-hiveswing 4.6s ease-in-out infinite alternate;
+}
+
+.hp-fx .hp-hive svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes hp-treesway {
+  from { transform: skewX(-0.5deg); }
+  to { transform: skewX(0.6deg); }
+}
+
+@keyframes hp-hiveswing {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2.2deg); }
+}
+
+.hp-swarm {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hp-swarm .hp-bee {
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  /* tablets: the medallions take most of the width, the tree stays beside them */
+  .hp-hivetree {
+    height: 80%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* down in the corner beside the Honey medallion, the hive in view */
+  .hp-hivetree {
+    height: 330px;
+  }
+
+  .hp-hivetree__sway {
+    left: 46%;
+    right: -46%;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Edutourism — the field-trip photos fanned out like a hand of prints;
+   the middle one large, the fan turns (js/home.js)
+   --------------------------------------------------------------------- */
+.hp-sec.hp-fan-on {
+  overflow: hidden;
+  /* faintly ruled, like a field notebook */
+  background:
+    repeating-linear-gradient(180deg, transparent 0 33px, rgba(18, 109, 95, 0.055) 33px 34px),
+    var(--hp-cream);
+}
+
+.hp-sec.hp-fan-on > .container > .row {
+  display: block;
+}
+
+.hp-sec.hp-fan-on > .container > .row > .col-lg-4 {
+  display: none;
+}
+
+.hp-sec.hp-fan-on .row > .hp-fan {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  padding: 0;
+  margin: clamp(4px, 1vw, 14px) 0 0 calc(50% - 50vw);
+}
+
+.hp-fan__stage {
+  position: relative;
+  height: 480px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* a soft shadow on the "table" under the fan */
+.hp-fan__stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: min(1100px, 80%);
+  height: 60px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(8, 40, 35, 0.16), rgba(8, 40, 35, 0));
+  pointer-events: none;
+}
+
+.hp-fan__deck {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hp-fan__card {
+  position: absolute;
+  left: 50%;
+  top: var(--ftop, 240px);
+  width: var(--fw, 480px);
+  height: var(--fh, 360px);
+  margin: calc(var(--fh, 360px) / -2) 0 0 calc(var(--fw, 480px) / -2);
+  will-change: transform;
+}
+
+.hp-fan__lift {
+  position: absolute;
+  inset: 0;
+  transition: translate 0.6s var(--hp-ease);
+}
+
+.hp-sec .hp-fan__print {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: clamp(5px, 0.5vw, 8px);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 34px 50px -30px rgba(8, 40, 35, 0.6), 0 2px 8px rgba(8, 40, 35, 0.08);
+}
+
+.hp-fan__print a {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #dfe6df;
+  cursor: pointer;
+  -webkit-user-drag: none;
+}
+
+.hp-fan__print a img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  /* a slow push-in while the photo is in the middle */
+  transition: scale 7s linear;
+}
+
+.hp-fan__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: #0b2f2b;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hp-fan__card.is-active .hp-fan__print {
+  box-shadow: 0 44px 60px -32px rgba(8, 40, 35, 0.7), 0 0 0 1px rgba(205, 141, 3, 0.35);
+}
+
+.hp-fan__card.is-active .hp-fan__print a {
+  cursor: zoom-in;
+}
+
+.hp-fan__card.is-active .hp-fan__print a img {
+  scale: 1.07;
+}
+
+.hp-fan__card:not(.is-active) .hp-fan__lift:hover {
+  translate: 0 -14px;
+}
+
+.hp-fan__card.is-active .hp-fan__lift:hover {
+  translate: 0 -6px;
+}
+
+.hp-fan__print a:focus-visible {
+  outline: 2px solid var(--hp-gold);
+  outline-offset: 3px;
+}
+
+/* arrows, 01 —— 07 with the timer line between */
+.hp-fan__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: 4px;
+}
+
+.hp-fan__btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(18, 109, 95, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--hp-ink);
+  cursor: pointer;
+  transition: background 0.4s, border-color 0.4s, color 0.4s, translate 0.4s var(--hp-ease);
+}
+
+.hp-fan__btn svg {
+  width: 22px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.hp-fan__btn--prev svg {
+  scale: -1 1;
+}
+
+.hp-fan__btn:hover,
+.hp-fan__btn:focus-visible {
+  border-color: var(--hp-gold);
+  background: var(--hp-gold);
+  color: #fff;
+  outline: none;
+}
+
+.hp-fan__btn--prev:hover { translate: -3px 0; }
+.hp-fan__btn--next:hover { translate: 3px 0; }
+
+.hp-fan__num {
+  display: inline-block;
+  overflow: hidden;
+  min-width: 2ch;
+  font: 600 1.3rem/1.2 var(--hp-serif);
+  color: var(--hp-teal);
+}
+
+.hp-fan__num b {
+  display: inline-block;
+  font-weight: inherit;
+}
+
+.hp-fan__num--all {
+  font-size: 0.95rem;
+  color: rgba(11, 47, 43, 0.45);
+}
+
+.hp-fan__line {
+  position: relative;
+  width: clamp(90px, 12vw, 170px);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(18, 109, 95, 0.16);
+}
+
+.hp-fan__line i {
+  position: absolute;
+  inset: 0;
+  background: var(--hp-gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 767.98px) {
+  .hp-fan__btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-fan__line {
+    display: none;
+  }
+
+  .hp-fan__print a img,
+  .hp-fan__lift {
+    transition: none;
+  }
+
+  .hp-fan__card.is-active .hp-fan__print a img {
+    scale: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Gallery — zoom parallax collage (js/home.js)
+   --------------------------------------------------------------------- */
+.hp-sec.hp-zoom-on {
+  overflow: hidden;
+}
+
+.hp-sec.hp-zoom-on > .container > .row {
+  display: block;
+}
+
+.hp-sec.hp-zoom-on > .container > .row > .col-lg-4 {
+  display: none;
+}
+
+.hp-zoom {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  margin: clamp(10px, 1.6vw, 24px) 0 0 calc(50% - 50vw);
+  padding: 0;
+  overflow: hidden;
+}
+
+.hp-zoom__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hp-zoom__layer--hero {
+  z-index: 2;
+}
+
+.hp-sec.hp-zoom-on .hp-zoom__item {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0d1f1c;
+  box-shadow: 0 30px 50px -30px rgba(8, 40, 35, 0.6);
+  pointer-events: auto;
+}
+
+/* the centre photo is drawn four times larger and shrunk, so round its corners four times more */
+.hp-sec.hp-zoom-on .hp-zoom__layer--hero .hp-zoom__item {
+  border-radius: 56px;
+}
+
+.hp-zoom__item a {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hp-zoom__item a img,
+.hp-zoom__item .hp-dish__hi {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------
+   Our Videos — a shelf of upright reels (they are mostly YouTube Shorts)
+   --------------------------------------------------------------------- */
+.hp-sec.hp-gallery .service-info .rooms-lists {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.hp-sec.hp-gallery .service-info .rooms-lists a {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 242, 0.08);
+  transition: transform 0.5s var(--hp-ease), box-shadow 0.5s;
+}
+
+.hp-sec.hp-gallery .service-info .rooms-lists a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+.hp-sec.hp-gallery .service-info .rooms-lists a:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 34px 50px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(252, 205, 82, 0.5);
+}
+
+.hp-sec.hp-gallery .service-info .rooms-lists a img {
+  object-position: 50% 50%;
+}
+
+.hp-sec.hp-gallery .guest-info.guest-info li a i {
+  z-index: 1;
+}
+
+@media (max-width: 991.98px) {
+  .hp-sec.hp-gallery .service-info .rooms-lists {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* phones: swipe along the shelf */
+  .hp-sec.hp-gallery .service-info .rooms-lists {
+    display: flex;
+    flex-wrap: nowrap;          /* custom.css wraps .rooms-lists */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hp-sec.hp-gallery .service-info .rooms-lists li {
+    flex: 0 0 44vw;
+    scroll-snap-align: start;
+  }
+}

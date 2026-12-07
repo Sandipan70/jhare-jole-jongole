@@ -1,0 +1,289 @@
+# Jhore Jole Jongole homepage redesign: status and next steps
+
+Last updated: 2026-12-07 (evening). Work stopped by the user mid-verification; resume tomorrow.
+This file is for Claude in the next session. Read it fully before touching anything.
+Do not upload this file to the live server (it sits in the web root only for local work).
+
+---
+
+## Git (set up 2026-12-07)
+
+- Repo: https://github.com/Sandipan70/jhare-jole-jongole (**public**), branch `main`, remote `origin`.
+- Initial import on 2026-12-07: one commit with the code, "Jhore Jole Jongole website, with the homepage redesign", then the images in several commits, "Add site images, part N of M". It was pushed in pieces because one ~140 MB push timed out (HTTP 408). It has the whole site as of tonight, including everything in section 2.
+- If a big push fails again, push in smaller commits. The repo-local `http.postBuffer` is set to 150 MB.
+- `.gitignore` keeps out three files. **Never commit them**:
+  - `contact_action.php`: Gmail app password and reCAPTCHA secret key.
+  - `PHPMailer/indexyeast.php`: an old Gmail SMTP password.
+  - `test_mail.php`: private email addresses.
+  - If the user wants the contact handler in git, propose moving the secrets into a git-ignored config file. That's backend code, so get their OK first.
+- After finishing section 3, commit and push again. The user asked for the work to be on GitHub ("git e tol").
+- Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Git's global identity (Sandipan70) is already configured. Don't change it.
+- Before each commit, check that no secret is staged:
+  - `git ls-files | grep -E "contact_action|indexyeast|test_mail"` must print nothing.
+
+---
+
+## 0. Standing rules (from the user, apply to everything)
+
+- DO NOT touch the hero banner: `.jjj-hero`, its CSS in `css/redesign.css`, its JS/GSAP in `js/redesign.js`. Not even for performance.
+- Do not change PHP logic or backend (form actions, input names, PHP vars, DB, URLs).
+- Keep existing content: no new text, no fake reviews or ratings. Keep the colour palette (forest green, teal, gold `#cd8d03`, honey `#fccd52`, cream `#fffff2`).
+- Do not change existing image paths unless needed. Optimised copies go in `images/home/`, originals stay (lightbox links point to the originals).
+- Animate with transform/opacity. Respect `prefers-reduced-motion`. Never load GSAP/ScrollTrigger twice.
+- Reply to the user in Banglish (Bengali written in Latin script). Always end with a Ctrl+F5 reminder.
+- The user's email is private. Use they/them for the user.
+
+---
+
+## 1. The user's latest request (3 items)
+
+> 1. "sob screen animation jeno smooth hoy. er jnno loading and page speed er kono effect na pore, also smooth scroll kor"
+> 2. "ebe header ta premium look de, akn old hye pore ache"
+> 3. "view gallery te middle er image (scroll korle boro hoche) seta images/banq-18.jpeg de"
+
+| # | Item | Built? | Verified? | Reported to user? |
+|---|---|---|---|---|
+| 1 | Smooth animations, page speed, smooth scroll | Yes | Mostly. Final sweep was interrupted | **No** |
+| 2 | Premium header | Yes | Yes (desktop, 1024, mobile, rooms, contact). Some pages left | **No** |
+| 3 | Gallery middle photo is banq-18 | Yes | Yes (zoom start, middle, end screenshots) | **No** |
+
+**Nothing from this request has been reported to the user yet.** Finish section 3, then send the report (section 4).
+
+---
+
+## 2. What is done (so you know where things live)
+
+### 2a. Smooth scroll (Lenis), site-wide
+
+- `js/vendor/lenis.min.js`: Lenis 1.3.30 (MIT banner added, source-map line removed). Exposes `globalThis.Lenis`.
+- `js/site.js` (new, every page). Lenis settings:
+  - `lerp: 0.11`, `smoothWheel: true`, `syncTouch: false` (phones keep native scrolling), `allowNestedScroll: true`, `stopInertiaOnNavigate: true`.
+  - `prevent`: `.fancybox-container`, `#menu`, `[data-lenis-prevent]`.
+  - Driven by `gsap.ticker.add(fn, false, true)`. The `true` runs it **first** in the tick, so ScrollTrigger reads scroll before GSAP writes styles (avoids a forced reflow).
+  - `lenis.on('scroll', ScrollTrigger.update)`.
+  - Exposed as `window.jjjLenis`.
+  - Fancybox v3 (jQuery) `onInit.fb` stops Lenis and `afterClose.fb` starts it again. Uses a counter, `hold()`.
+  - Not created at all with reduced motion.
+- `css/header.css` also carries the Lenis CSS. `html.lenis { scroll-behavior: auto }` because Bootstrap sets `smooth`, which would fight Lenis.
+- Scripts are loaded in `layouts/footer.php` right after ScrollTrigger and before `redesign.js` / `home.js`.
+
+### 2b. Premium header, site-wide (`css/header.css` + `js/site.js`)
+
+Markup is unchanged: `layouts/header.php` `.header-sec`, logo, `#menuToggle` checkbox, `#menu.nav_list`, `.booking_btn .book_btn`.
+
+The bar:
+- `position: fixed`. Clear over the banner, with a soft shade on `::before`.
+- `.is-scrolled` (scroll > 24px): frosted glass on `::before` (backdrop blur), a gold hairline on `::after`, the bar shrinks from 96 to 74px.
+- `.header-progress`: gold reading-progress line, a JS-made span. Uses `scaleX`.
+- `.is-away` (desktop ≥992px only): hides while scrolling down past 0.8 screens, returns on any scroll up or on keyboard focus.
+- Header JS gets the scroll position from Lenis (`e.animatedScroll`), not `pageYOffset`.
+
+Logo:
+- Was squashed by `height="96"` in the HTML. Now `height: auto; aspect-ratio: 322/259`.
+- Hangs from the top edge with a thin gold ring. Width 128 → 96 when scrolled (104/84 at 992–1199px, 86/72 on mobile).
+
+Desktop navigation and button:
+- Links are uppercase and tracked: honey colour for the active page plus a small diamond, a gold rule on hover.
+- Book Now is a gold pill with an arrow and a hover gleam.
+- The invisible desktop checkbox that sat over "Home" is now hidden on desktop. That was an old bug.
+
+Mobile (<992px):
+- Round dark-glass hamburger with a gold ring. The X animation is preserved.
+- Full-screen `#menu` panel: numbered serif items, staggered entrance.
+- Book Now is cloned into the panel as `li.nav-book`.
+- `html.nav-open` locks scroll, Escape closes, the toggle has `aria-label="Menu"`.
+- Fixed: `style.css` `.nav_list { gap: 50px }` also hit the panel, now `gap: 0`.
+
+Gotcha: never put transform, filter or backdrop-filter on `.header-sec` or `#menuToggle` on mobile. `#menu` is `position: fixed` inside them and would stop being full-screen. The glass effect lives on `.header-sec::before`. The `.is-away` transform only applies at ≥992px.
+
+### 2c. Gallery middle photo
+
+- `index.php` (~line 807), the 6th gallery figure, was gal31.
+  - Now `href="images/banq-18.jpeg"` (original, for the lightbox).
+  - `data-src="images/home/banq-18-1600.webp"` (new, 374 KB, quality 0.74).
+- `js/home.js` `buildGallery`: the centre is picked by `/banq-18/`. `ZOOM_HIRES` now only has gal37.
+- `images/home/gal31-2400.jpg` is no longer used on the homepage. The file is left in place.
+- Backup of the old markup: `index.php.bak-gal` in the scratchpad.
+
+### 2d. Smoothness (the root causes found and fixed)
+
+Method: Chrome trace "Paint" events attributed to DOM nodes (`paintnodes.js`), plus switch-off experiments (`exp2.js`).
+
+Large per-frame repaints, now fixed:
+- **About falling leaves.** A GSAP 3D tween (`rotationX`) inside a masked `.hp-fall` repainted the page every frame.
+  - Fix: removed the mask. The flutter is a CSS animation (`hp-flutter`, vars `--fx` / `--ft`). The leaves fade out at the end of their fall in the GSAP timeline (`fallFor`).
+- **Safari resort flag.** Rewriting the path `d` every frame repainted the page.
+  - Fix: `flagStrips()` in `home.js` builds 14 HTML strips (`.hp-flagx i`, `hp-flagwave` keyframes, `FLAG_BOX`). The logo is an `<img>` on top that stays still. The drawn cloth is hidden via `.hp-resort.hp-flag-on .hp-flag`.
+- Also gave `will-change: transform` to `.hp-fire canvas` and `.hp-resort`.
+
+Ambient GSAP loops converted to CSS animations, so the compositor runs them with no main-thread work. All use the separate `rotate`/`translate` properties so they combine with GSAP entrance transforms:
+- seam waves: `hp-seamdrift-b` / `-f`
+- About branch `.hp-tree`: `hp-branchsway`
+- chandelier `.hp-chand`: `hp-chandsway`
+- palm fronds: `hp-frond-l` / `-r`
+- jeep shudder `.hp-jeep svg`: `hp-shudder`
+- footer twigs: `hp-twig-l` / `-r`
+- bird wingbeats `.hp-bird > span`: `hp-flap`, vars `--fl` / `--fld`
+- flock crossing `.hp-flock`: `hp-flockfly`. Vars `--fx1`, `--fy0`, `--fy1`, `--ft`, `--fdl` are set by `flock()` and on resize. 80% of each cycle is the crossing, the rest is off-screen.
+- Edutourism timer line: `hp-fanline` on `.hp-fan__line i.is-run`. `animationend` calls `go(cur + 1)`. Play state is set inline by `sync()`, so it must **not** go in the `--hp-ps` list.
+
+All of these (except the fan line) were added to the `animation-play-state: var(--hp-ps)` list at the top of `home-fx.css` (paused off-screen) and to the reduced-motion list.
+
+Class collisions I created earlier and fixed today:
+- Footer stars `.hp-sky` → `.hp-stars`. `.hp-sky` belongs to the About/Safari bird boxes.
+- My star keyframe `hp-twinkle` → `hp-startw`. The original `hp-twinkle` is the banquet sparkles.
+- Footer lamp posts `.hp-lamp` → `.hp-post`. `.hp-resort .hp-lamp` is the Safari gate lamps.
+- **Lesson: grep for a class or keyframe name before inventing one.**
+
+### 2e. Page speed
+
+- Banquet background `images/banner-bn-img.jpg` (3640px, 1.37 MB, loaded eagerly via inline style) is now overridden on the homepage by `images/home/banquet-bg-1920.webp` (153 KB).
+  - Rule in `css/home.css` after `.hp-banquet::after`: `.hp-sec.hp-banquet.banquet-section { background-image: ... !important }`.
+  - It sits under a dark overlay of 78–93%, so it looks the same.
+- Gallery centre: 701 KB jpg replaced by a 374 KB webp.
+- Edutourism: sharp WebP copies in `images/home/edu/edu-01..07.webp` (634 KB total, less than the old blurry 724 KB squares).
+- Lenis adds about 7 KB gzipped. `site.js` and `header.css` are small.
+
+### 2f. Earlier today (already reported to the user)
+
+- Footer: 2 lamp posts by the road (glow, pool of light, moths, a light cone over the jeep), twinkling stars, shooting stars (`.hp-shoot`).
+- Edutourism: the 2-row marquee was replaced by a fan carousel (`buildFan` in `home.js`, `.hp-fan*` CSS). Autoplay, arrows, swipe, keys, side-click to centre, middle-click opens the lightbox.
+- Cuisine banana-leaf feast, compact Rooms, new Ahar tree: done and reported before that.
+
+---
+
+## 3. REMAINING: do these next, in order
+
+These are only test runs. Nothing was changed by the interrupted command.
+
+- [ ] **3.1 Re-run the interrupted checks:**
+  - `node net.js 1440 900`: confirm `banner-bn-img.jpg` and `gal31-2400.jpg` are **not** downloaded. Note the "bytes by load" and total. Before today: 5247 KB by load, 13147 KB after a full scroll.
+  - `node pages.js`: already written in the scratchpad but never run. Covers index, index with reduced motion, rooms, contact, gallery, safari, cuisine-of-forrest, activity. Expect no errors, `html.lenis` present (absent with reduced motion), header classes OK.
+- [ ] **3.2 Visual QA of things changed today without a screenshot yet:**
+  - Footer, desktop and mobile, after the `.hp-post` / `.hp-stars` renames: `node foot.js 1440 900 out.png` and `node foot.js 390 844 out.png`.
+  - Banquet sparkles twinkle again with their original keyframes (scale + rotate star), and the chandelier sways.
+  - Safari gate lamps (`.hp-resort .hp-lamp`) no longer shifted. The flag looked fine (crop method: `flagshot3.js`).
+  - Bird flocks in About and Safari actually cross the sky. They wait off-screen left during the delay, `--fy0` is inside the box, and they behave after a resize.
+  - Header at 1180px (`r5/n-l-top.png` exists but was not viewed). Inner pages: gallery, safari, activity, edutourism, privacy_policy, terms_conditions, misti-madhu, food-beverage. Check the clear header stays readable over each page's top banner, and the active-link state.
+  - Mobile homepage at 390px: scroll a bit and check the frosted bar, menu open/close, Book Now in the panel.
+- [ ] **3.3 Optional perf re-check** (numbers in section 7): `node perf.js 1440 900 1 X wheel` and `node perf.js 1440 900 4 X wheel`. Adding `NOLENIS=1` blocks Lenis for comparison.
+- [ ] **3.4 Bump versions if any CSS/JS changes.** Now: `home.css?v=17`, `home-fx.css?v=50`, `header.css?v=2`, `site.js?v=2`, `home.js?v=49`. `redesign.*?v=6`: do not touch.
+- [ ] **3.5 Send the report** (section 4).
+
+---
+
+## 4. Report to send the user (Banglish, after section 3 passes)
+
+Cover:
+
+1. **Smooth.**
+   - Found and fixed the real causes. The About leaves and the Safari flag were repainting the whole page every frame (about 260 and 150 repaints per 1.2 s, now 0–7).
+   - Ambient loops now run on the GPU as CSS.
+   - Smooth scrolling with Lenis: wheel and trackpad only, phones keep native scrolling, off with reduced motion, the lightbox and phone menu hold the page still.
+   - Page got *lighter*: banquet background 1.37 MB → 153 KB, gallery centre 701 → 374 KB.
+2. **Header.** Frosted bar on scroll, hides when scrolling down and returns on scroll up, gold progress line. Logo shape fixed (it was squashed). New links style and gold pill button. Phone: round menu button and a full-screen menu with Book Now. Applies to all pages.
+3. **Gallery.** banq-18 (the walkway photo) is now the middle image that zooms to full screen. The lightbox opens the original.
+4. **Recommendation (needs the user's OK, not done).** `js/all.min.js` (1.65 MB, every page) bundles the Font Awesome JS (1.53 MB) plus a Font Awesome Kit loader that pulls 4 CSS files and fonts from fontawesome.com. Meanwhile `css/all.min.css` already has Font Awesome 6.7.1. Removing the duplicate (a new bundle keeping Owl, Fancybox, imageMapResizer and maphilight) would save about 1.5 MB per page and start the hero sooner.
+   - Risk: `custom.css` styles contact-page icons as `.contact-about svg` (would need `i` versions).
+   - FA4 names like `fa fa-route` and `fa-map-marker` are covered by FA6 aliases.
+   - Ask before doing it.
+5. Ctrl+F5 reminder.
+
+---
+
+## 5. Known leftovers and ideas (not bugs)
+
+- Chrome still re-layerizes about every frame (about 1.2–2.5 ms at normal CPU), even with all animations paused. It's a page-level cost: the hero alone has 119 composited layers and is locked. Hiding off-screen decoration with `visibility` only gave about 10%, so it wasn't applied.
+- The Ahar bees use a per-frame JS flight (`gsap.ticker`) on purpose, for organic motion. It only runs while Ahar is on screen.
+- If the user finds the scroll too floaty, raise Lenis `lerp` (0.11 → 0.14) in `js/site.js`.
+- The hero cue button uses native `scrollTo({behavior:'smooth'})` in `redesign.js` (locked). Lenis follows native scrolls, so it's fine.
+
+---
+
+## 6. How to test (tools and gotchas)
+
+- Scratchpad: `C:\Users\sandipan\AppData\Local\Temp\claude\s\191681488874\scratchpad\`. It may be cleared by a reboot. If it's gone, make a new scratch folder, `npm i puppeteer-core`, and rewrite the scripts.
+- Chrome: `C:/Program Files/Google/Chrome/Application/chrome.exe`. Site: `http://localhost/jjj/index.php`.
+- Scripts there:
+  - `one.js <w> <h> <selector> <out> [offsetAbove]`: one section.
+  - `multi.js`: Ahar, Cuisine and Rooms at 5 sizes.
+  - `foot.js <w> <h> <out>`: page bottom.
+  - `head.js <page> <w> <h> <out> [scrollY] [openMenu]`
+  - `headup.js <page> <w> <h> <out>`: wheel down then up, the frosted header.
+  - `fantest.js`: Edutourism fan.
+  - `lbtest.js`: lightbox and Lenis stop/start, mobile menu lock.
+  - `zoom.js`: gallery zoom at 3 points.
+  - `moving.js`: are the CSS animations running.
+  - `perf.js <w> <h> <cpuRate> <label> [wheel]`: frame stats per section. `NOLENIS=1` blocks Lenis.
+  - `paintnodes.js <sel...>`: paints per DOM node while still. `paintscroll.js`: the same while scrolling.
+  - `EXP='{"name":"css|JS:code"}' node exp2.js <sel>`: paint count per experiment.
+  - `idlelay.js`: Layerize cost while still.
+  - `net.js <w> <h>`: requests and bytes.
+  - `pages.js`: multi-page error sweep.
+  - `flagshot3.js`: viewport capture plus canvas crop.
+  - `towebp.js <in> <out> <width> [quality]`: WebP via Chrome canvas.
+- Gotchas:
+  - With Lenis, a wheel loop overshoots, because scroll lags the target. Position tests with `jjjLenis.scrollTo(y, {immediate: true})`.
+  - `page.evaluate('gsap.globalTimeline.pause()')` hangs puppeteer, because it returns a huge object. Append `;0`.
+  - Screenshot `clip` uses page coordinates and re-renders pinned sections wrongly. Take the full viewport and crop on a canvas (`flagshot3.js`).
+  - Bootstrap `.row > *` forces `width: 100%` plus gutters. A full-bleed child needs `.hp-sec.X .row > .el { width: 100vw; max-width: none; padding: 0 }`.
+  - `.w-100` is `width: 100% !important` on images.
+  - Fancybox v3 (jQuery) lives inside `js/all.min.js`. It's delegated on the document and does nothing if the click's default was already prevented. Side cards in the fan use that to centre instead of opening.
+  - jquery.lazy reads `data-src` when it loads an image, so changing `data-src` before then swaps the image.
+
+---
+
+## 7. Reference numbers (headless Chrome, 1440×900)
+
+Idle paints per 1.2 s, before → after:
+
+| Section | Before | After |
+|---|---|---|
+| About | 259 | 7 |
+| Cuisine | 136 | 0 |
+| Safari | 147 | 4 |
+| Others | ~0 | ~0 |
+
+Steady scroll (rAF-driven):
+
+| Run | CPU | p50 | p95 | Frames > 25 ms |
+|---|---|---|---|---|
+| Before fixes | 4× | 19 ms | 39.4 ms | 34% |
+| After paint fixes | 4× | 11 ms | 33.9 ms | 19% |
+| Now | 1× | 6.2 ms | 11.3 ms | 0% |
+
+Wheel scrolling:
+
+| Run | CPU | p50 | p95 | Frames > 25 ms | Worst |
+|---|---|---|---|---|---|
+| Lenis | 1× | 8.1 ms | 14.1 ms | 1% | — |
+| Native | 4× | 10.8 ms | 37.7 ms | 12% | 163 ms |
+| Lenis | 4× | ~22–33 ms per section | ~41–48 ms | — | ~80 ms |
+
+At 4× slowdown Lenis removes the big hitches but costs more per frame.
+
+---
+
+## 8. File map (what changed today)
+
+- `layouts/header.php`: CSS includes around lines 92–95. `header.css` added after `home-fx.css`.
+- `layouts/footer.php`: scripts around lines 117–131. `lenis.min.js` and `site.js` after `ScrollTrigger.min.js`.
+- `index.php`: gallery figure 6 is now banq-18 (~line 807).
+- `js/home.js` (~2100 lines):
+  - `flock()` ~line 133
+  - `buildSeam` / `buildAbout` ~253
+  - `buildFeast` / `buildCuisine` ~595–960
+  - `flagStrips()` just before `buildSafari`
+  - `buildFan` / `buildEdu` ~1450–1700
+  - `buildGallery` ~1730
+  - `LAMP` / `lampHTML` / `buildSky` / `buildRoad` / `buildFooter` ~1940–2075
+- `css/home-fx.css` (~2750 lines):
+  - play-state list at the top
+  - footer road, lamps and stars ~1300–1650
+  - ambient CSS-animation block plus the reduced-motion list ~1700–1760
+  - Edutourism fan block
+  - flag strips next to `.hp-resort`
+- `css/home.css`: banquet background override.
+- New files: `css/header.css`, `js/site.js`, `js/vendor/lenis.min.js`, `images/home/banq-18-1600.webp`, `images/home/banquet-bg-1920.webp`, `images/home/edu/edu-01..07.webp`.
+- Backups (scratchpad): `home.js.bak-css`, `home-fx.css.bak-css` (before the CSS-animation conversion); `.bak-perf` (before the repaint fixes); `.bak-fan` (before the Edutourism fan); `index.php.bak-gal`; `.bak-feast`; `.bak-tree`.
