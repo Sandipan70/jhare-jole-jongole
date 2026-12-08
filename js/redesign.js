@@ -72,11 +72,33 @@
       if (img.decode) return img.decode().catch(function () {});
       return new Promise(function (res) { img.addEventListener('load', res); img.addEventListener('error', res); });
     });
-    if (document.fonts && document.fonts.ready) jobs.push(document.fonts.ready.catch(function () {}));
+    jobs.push(webFonts(scope));
     return Promise.race([
       Promise.all(jobs),
       new Promise(function (res) { setTimeout(res, timeout); })
     ]);
+  }
+
+  // The banner's own fonts actually loaded. The Google Fonts stylesheets load without
+  // blocking the page, so document.fonts.ready alone can resolve before they are even
+  // read (nothing pending yet): first wait for those stylesheets, then load the exact
+  // faces the title and the lines around it use.
+  function webFonts(scope) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var links = $$('link[href*="fonts.googleapis.com/css2"]').filter(function (l) { return l.rel === 'preload' || l.rel === 'stylesheet'; });
+    return new Promise(function (res) {
+      var n = 0;
+      (function check() {
+        var ready = links.every(function (l) { return l.rel === 'stylesheet' && l.sheet; });
+        if (ready || n++ > 600) res(); else requestAnimationFrame(check);
+      })();
+    }).then(function () {
+      var loads = $$('h1, .banner-spn, .follow-us h4, .follow-span', scope).map(function (el) {
+        var cs = getComputedStyle(el);
+        return document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 1em ' + cs.fontFamily, el.textContent.trim().slice(0, 40) || 'A').catch(function () {});
+      });
+      return Promise.all(loads);
+    }).then(function () { return document.fonts.ready; }).catch(function () {});
   }
 
   // Resolve after n rendered frames. While the scene is still invisible (opacity .001)
@@ -101,7 +123,10 @@
     var tigerImg = $('.jh-tiger__img', hero);
 
     if (reduceMotion) {
-      gsap.set([scene, spn, follow, cue, tiger], { opacity: 1 });
+      gsap.set([scene, spn, follow, cue, tiger, h1], { opacity: 1 });
+      /* the still loader stays until the pictures and fonts are in, so the banner
+         is never seen half drawn or in a stand-in font */
+      if (window.jjjLoaderClose) waitForImages(hero, 12000).then(window.jjjLoaderClose);
       return;
     }
 
@@ -124,13 +149,26 @@
     var motesLayer = $('.jh-motes', hero);
 
     function loop(t) { loops.push(t); return t; }
+    /* Read the transforms of elements about to be animated all in one go, before
+       any of them is written. GSAP keeps what it read, so starting each tween no
+       longer makes the browser recalculate the whole page's styles mid-animation
+       (dozens of those made the intro stutter). Nothing visible changes. */
+    function prime(list) {
+      for (var i = 0; i < list.length; i++) if (list[i]) gsap.getProperty(list[i], 'x');
+    }
 
     // Hide the words before the first paint of the intro
     gsap.set(words, { yPercent: 115 });
+    gsap.set(h1, { opacity: 1 });   /* hidden by CSS until the words are under their masks */
 
-    waitForImages(hero, 2200).then(function () {
+    /* behind the loader the banner waits for its pictures (up to 12s on a slow
+       connection) so it never opens half drawn; without the loader, 2.2s as before */
+    waitForImages(hero, window.jjjLoaderClose ? 12000 : 2200).then(function () {
+      /* the homepage loader lifts first; the intro starts as its curtain goes up */
+      if (window.jjjLoaderClose) { window.jjjLoaderClose(); return window.jjjLoader.then(function () { return afterFrames(3); }); }
       return afterFrames(3);
     }).then(function () {
+      prime($$('[class*="jh-"]', hero).concat(words));
       intro();
       buildScroll();
       buildPointer();
@@ -254,6 +292,7 @@
 
     /* ---------------- ambient life ---------------- */
     function startAmbient() {
+      prime($$('[class*="jh-"]', hero));
       // clouds drift
       $$('.jh-cloud', hero).forEach(function (c, i) {
         loop(gsap.to(c, { xPercent: i % 2 ? -9 : 8, duration: rand(45, 70), repeat: -1, yoyo: true, ease: 'sine.inOut' }));
@@ -308,11 +347,20 @@
         loop(gsap.to($('.jh-boat__bob', far), { rotation: -1.2, duration: 2.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
       }
 
-      buildShip();
-      buildCroc();
-      buildBirds();
-      buildFish();
-      buildMotes(14);
+      /* the ship, croc, birds, fish and motes are each built in a task of their own,
+         a frame or two apart, instead of all in one long frame early in the intro;
+         each one's elements are read (prime) before its first tweens start */
+      /* phones: no birds or jumping fish (the ship, croc, boats, tiger, water and
+         the whole intro stay), so the banner opens smoothly on slower phones */
+      var phone = window.matchMedia('(max-width: 767.98px)').matches;
+      var parts = phone ? [buildShip, buildCroc] : [buildShip, buildCroc, buildBirds, buildFish, function () { buildMotes(14); }];
+      (function nextPart() {
+        var part = parts.shift();
+        if (!part) return;
+        part();
+        prime($$('[class*="jh-"]', hero));
+        setTimeout(nextPart, 40);
+      })();
 
       // only animate while the hero is on screen
       ScrollTrigger.create({
@@ -404,11 +452,18 @@
         var f = document.createElement('div');
         f.className = 'jh-flock';
         layer.appendChild(f);
+        var birds = [];
+        for (var k = 0; k < n; k++) {
+          var nb = document.createElement('div');
+          nb.className = 'jh-bird';
+          nb.innerHTML = SHAPE;
+          f.appendChild(nb);
+          birds.push(nb);
+        }
+        /* all the birds read in one go before any is moved (see prime) */
+        prime([f].concat(birds, birds.map(function (x) { return x.firstChild; })));
         for (var i = 0; i < n; i++) {
-          var b = document.createElement('div');
-          b.className = 'jh-bird';
-          b.innerHTML = SHAPE;
-          f.appendChild(b);
+          var b = birds[i];
           // loose V: the leader in front, the others trailing on both sides
           var rank = Math.ceil(i / 2), side = i % 2 ? 1 : -1;
           gsap.set(b, { x: -rank * 27 * scale + rand(-5, 5), y: side * rank * 10 * scale + rand(-4, 4), scale: scale * rand(0.82, 1.12) });
@@ -441,17 +496,27 @@
     /* ---------------- fish ---------------- */
     function buildFish() {
       if (!fishLayer) return;
-      var W = function () { return hero.clientWidth; };
-      var H = function () { return hero.clientHeight; };
+      /* the banner's size, read once (and again on resize) instead of at every
+         pass of a fish, which made the browser lay the page out mid-animation */
+      var hw = hero.clientWidth, hh = hero.clientHeight;
+      window.addEventListener('resize', function () { hw = hero.clientWidth; hh = hero.clientHeight; });
+      var W = function () { return hw; };
+      var H = function () { return hh; };
 
       // soft shadows gliding just under the surface
-      [[0.8, 58, 26], [0.88, 44, 34], [0.93, 70, 30]].forEach(function (cfg, i) {
-        var f = document.createElement('img');
-        f.src = 'images/hero/fish.svg';
-        f.alt = '';
-        f.className = 'is-shadow';
-        f.style.width = cfg[1] + 'px';
-        fishLayer.appendChild(f);
+      var FISH = [[0.8, 58, 26], [0.88, 44, 34], [0.93, 70, 30]];
+      var shadows = FISH.map(function (cfg) {
+        var s = document.createElement('img');
+        s.src = 'images/hero/fish.svg';
+        s.alt = '';
+        s.className = 'is-shadow';
+        s.style.width = cfg[1] + 'px';
+        fishLayer.appendChild(s);
+        return s;
+      });
+      prime(shadows);           /* read together before any of them moves */
+      FISH.forEach(function (cfg, i) {
+        var f = shadows[i];
         loop(gsap.fromTo(f,
           { x: function () { return W() + 80; }, y: function () { return H() * cfg[0]; } },
           { x: -120, duration: cfg[2], ease: 'none', repeat: -1, repeatRefresh: true, delay: i * 7 }));
@@ -471,10 +536,11 @@
         fishLayer.appendChild(r);
         return r;
       });
+      prime([leaper].concat(rings));
 
       function leap() {
         if (!heroVisible || document.hidden) { gsap.delayedCall(4, leap); return; }
-        var w = hero.clientWidth, h = hero.clientHeight;
+        var w = hw, h = hh;
         var x = w * rand(0.38, 0.92);
         var y = h * rand(0.72, 0.86);
         var dist = rand(70, 110);
@@ -497,12 +563,18 @@
     /* ---------------- light motes ---------------- */
     function buildMotes(n) {
       if (!motesLayer || window.innerWidth < 600) return;
+      var motes = [];
+      for (var k = 0; k < n; k++) {
+        var nm = document.createElement('span');
+        nm.className = 'jh-mote';
+        nm.style.left = rand(35, 92) + '%';
+        nm.style.top = rand(30, 72) + '%';
+        motesLayer.appendChild(nm);
+        motes.push(nm);
+      }
+      prime(motes);
       for (var i = 0; i < n; i++) {
-        var m = document.createElement('span');
-        m.className = 'jh-mote';
-        m.style.left = rand(35, 92) + '%';
-        m.style.top = rand(30, 72) + '%';
-        motesLayer.appendChild(m);
+        var m = motes[i];
         var d = rand(7, 13);
         var t = gsap.timeline({ repeat: -1, repeatRefresh: true, delay: rand(0, 8) });
         t.fromTo(m, { x: 0, y: 0, opacity: 0 }, { x: function () { return rand(-30, 30); }, y: function () { return rand(-120, -50); }, duration: d, ease: 'sine.inOut' }, 0)

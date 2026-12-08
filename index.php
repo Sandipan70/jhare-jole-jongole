@@ -31,7 +31,7 @@
             </div>
         </div>
         <div class="jh-layer jh-mid">
-            <img class="jh-tl" src="images/hero/treeline-mid.svg" alt="" width="1920" height="330">
+            <img class="jh-tl" src="images/hero/treeline-mid.svg" alt="" width="1920" height="330" fetchpriority="high">
             <img class="jh-tl jh-tl--refl" src="images/hero/treeline-mid.svg" alt="" width="1920" height="330">
         </div>
         <div class="jh-layer jh-ripples">
@@ -141,7 +141,7 @@
                      <!-- <img class="lazy holi_banner" data-src="images/holi_banner.png" alt=""> -->
                     <div class="bus-section">
                         <div class="bus-card">
-                            <img class="lazy" data-src="images/recent/rest-10.jpeg" alt="">
+                            <img class="lazy" data-src="images/home/rest-10-1200.webp" alt="">
 
                         </div>
                     </div>

@@ -414,8 +414,8 @@ body:has(.jjj-hero) .footer > .container {
    D. Aranyer Ahar — evening outdoor buffet by a bonfire
    --------------------------------------------------------------------- */
 .hp-sec.hp-cuisine {
-  padding-top: calc(var(--hp-pad) + 50px);
-  padding-bottom: calc(var(--hp-pad) - 16px);
+  padding-top: calc(var(--hp-pad) + 20px);
+  padding-bottom: calc(var(--hp-pad) - 36px);
   background:
     radial-gradient(1000px 560px at 74% 14%, rgba(255, 140, 50, 0.16), transparent 62%),
     linear-gradient(180deg, #0a1b18 0%, #0f2521 55%, #0a1a17 100%);
@@ -3019,5 +3019,212 @@ body:has(.jjj-hero) .footer.hp-lane-on {
   .hp-sec.hp-gallery .service-info .rooms-lists li {
     flex: 0 0 44vw;
     scroll-snap-align: start;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Safari trip cards (.root-details): a cleaner, quieter card. A light
+   forest-green panel with a thin gold edge and a highlight along the top,
+   the trip's name in cream beside a small gold-ringed icon (boat / watch
+   tower / map), the route labels as small chips, gold points for stops.
+   --------------------------------------------------------------------- */
+.hp-sec.hp-safari .root-details {
+  border: 1px solid rgba(252, 205, 82, 0.18);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(155deg, #133c35 0%, #0c2a25 55%, #08201c 100%);
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* a short gold rule along the top edge */
+.hp-sec.hp-safari .root-details::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 56px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--hp-honey), rgba(252, 205, 82, 0));
+}
+
+.hp-sec.hp-safari .root-details.root-details h3,
+.hp-sec.hp-safari .hp-stop .root-details.root-details h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  font: 500 clamp(1.2rem, 1rem + 0.6vw, 1.5rem)/1.2 var(--hp-serif);
+  color: #fbf6e8;
+}
+
+/* the icon: a gold ring with a line drawing inside (CSS mask) */
+.hp-sec.hp-safari .root-details.root-details h3::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(252, 205, 82, 0.5);
+  background:
+    var(--hp-ic, none) center / 18px 18px no-repeat,
+    radial-gradient(closest-side, rgba(252, 205, 82, 0.12), rgba(252, 205, 82, 0));
+}
+
+.hp-sec.hp-safari .root-details {
+  --hp-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fccd52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z'/%3E%3Cpath d='M9 4v14M15 6v14'/%3E%3C/svg%3E");
+}
+
+/* Hourly trip: a boat */
+.hp-sec.hp-safari .hp-stop--1 .root-details {
+  --hp-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fccd52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14h18l-3 5H6z'/%3E%3Cpath d='M7 14V9h10v5M12 9V4l4 2'/%3E%3Cpath d='M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1'/%3E%3C/svg%3E");
+}
+
+/* Half day: the canopy walk's watch tower */
+.hp-sec.hp-safari .hp-stop--2 .root-details {
+  --hp-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fccd52' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21l2-13h4l2 13'/%3E%3Cpath d='M6 8h12M8 8l1-4h6l1 4M9 14h6'/%3E%3C/svg%3E");
+}
+
+/* route labels: small chips */
+.hp-sec.hp-safari .root-details.root-details h4 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(56, 210, 186, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(56, 210, 186, 0.22);
+  font: 600 0.6rem/1 var(--hp-sans);
+  letter-spacing: 0.22em;
+  color: #8fe6d6;
+}
+
+.hp-sec.hp-safari .root-details .check-in li {
+  color: rgba(255, 250, 236, 0.84);
+}
+
+/* stops: a gold point with a soft ring */
+.hp-sec.hp-safari .root-details .check-in li::before {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  background: var(--hp-honey);
+  box-shadow: 0 0 0 3px rgba(252, 205, 82, 0.16);
+}
+
+/* the jeep has arrived: the edge warms */
+.hp-sec.hp-safari .hp-stop.is-reached .root-details {
+  border-color: rgba(252, 205, 82, 0.38);
+}
+
+.hp-sec.hp-safari .hp-stop.is-here .root-details {
+  box-shadow: 0 0 0 1px rgba(252, 205, 82, 0.55), 0 30px 60px -34px rgba(0, 0, 0, 0.95), 0 0 46px -14px rgba(239, 168, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* in the Full Day card's grid the chips keep their own width */
+.hp-sec.hp-safari .hp-stop--3 .root-details.root-details h4 {
+  justify-self: start;
+}
+
+/* once the jeep reaches a stop, the little gold rule on its card runs round
+   the card's edge: a gold streak in a conic gradient, shown only on the
+   border (mask), its angle turned by an animated custom property */
+@property --hp-trace {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.hp-sec.hp-safari .hp-stop .root-details::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--hp-trace), rgba(252, 205, 82, 0) 0deg 250deg, rgba(252, 205, 82, 0.85) 330deg, #fff3c4 352deg, rgba(252, 205, 82, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.hp-sec.hp-safari .hp-stop.is-reached .root-details::after {
+  opacity: 1;
+  animation: hp-trace 4.5s linear infinite;
+  animation-play-state: var(--hp-ps, running);
+}
+
+/* the still rule steps aside while the streak runs */
+.hp-sec.hp-safari .root-details::before {
+  transition: opacity 0.6s ease;
+}
+
+.hp-sec.hp-safari .hp-stop.is-reached .root-details::before {
+  opacity: 0;
+}
+
+@keyframes hp-trace {
+  to { --hp-trace: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-sec.hp-safari .hp-stop.is-reached .root-details::after {
+    opacity: 0;
+    animation: none;
+  }
+
+  .hp-sec.hp-safari .hp-stop.is-reached .root-details::before {
+    opacity: 1;
+  }
+}
+
+/* the streak a little bolder and longer; the card's own edge stays quiet so it reads */
+.hp-sec.hp-safari .hp-stop .root-details::after {
+  inset: -1.5px;
+  padding: 2px;
+  background: conic-gradient(from var(--hp-trace), rgba(252, 205, 82, 0) 0deg 200deg, rgba(252, 205, 82, 0.45) 290deg, #ffd96a 335deg, #fff6d8 354deg, rgba(252, 205, 82, 0) 360deg);
+  filter: drop-shadow(0 0 4px rgba(252, 205, 82, 0.7));
+}
+
+.hp-sec.hp-safari .hp-stop.is-reached .root-details {
+  border-color: rgba(252, 205, 82, 0.16);
+}
+
+.hp-sec.hp-safari .hp-stop.is-here .root-details {
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.95), 0 0 46px -16px rgba(239, 168, 14, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* only the stop the jeep is at runs the streak: when it moves on to the next
+   stop, the last card goes quiet and the new one starts */
+.hp-sec.hp-safari .hp-stop.is-reached .root-details::after {
+  opacity: 0;
+  animation: none;
+}
+
+.hp-sec.hp-safari .hp-stop.is-reached .root-details::before {
+  opacity: 1;
+}
+
+.hp-sec.hp-safari .hp-stop.is-here .root-details::after {
+  opacity: 1;
+  animation: hp-trace 4.5s linear infinite;
+  animation-play-state: var(--hp-ps, running);
+}
+
+.hp-sec.hp-safari .hp-stop.is-here .root-details::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-sec.hp-safari .hp-stop.is-here .root-details::after {
+    opacity: 0;
+    animation: none;
+  }
+
+  .hp-sec.hp-safari .hp-stop.is-here .root-details::before {
+    opacity: 1;
   }
 }

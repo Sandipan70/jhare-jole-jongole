@@ -587,3 +587,23 @@ html.lenis {
     transition-delay: 0s !important;
   }
 }
+
+/* ---------------------------------------------------------------------
+   Copied from css/home.css (which now loads without blocking the first
+   paint): the rules that must be there on the very first frame
+   --------------------------------------------------------------------- */
+@media (min-width: 1100px) and (max-width: 1500px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+html.hp-wait .hp-sec:not(.hp-about),
+html.hp-wait .footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+html.hp-wait .hp-sec.hp-banquet.banquet-section {
+  background-image: none !important;
+}

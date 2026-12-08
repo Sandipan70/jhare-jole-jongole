@@ -53,6 +53,12 @@
     if (lenis) { if (holds) lenis.stop(); else lenis.start(); }
   }
 
+  /* the homepage loader: the page stays still until its curtain lifts */
+  if (window.jjjLoader && document.documentElement.classList.contains('jl-on')) {
+    hold(true);
+    window.jjjLoader.then(function () { hold(false); });
+  }
+
   /* the photo lightbox (fancyBox 3, jQuery) */
   if (window.jQuery) {
     window.jQuery(document)
@@ -92,11 +98,11 @@
   }
 
   var wide = window.matchMedia('(min-width: 992px)');
-  var lastY = -1, travel = 0, maxScroll = 1;
+  var lastY = -1, travel = 0;
+  /* start over from the current position (Lenis knows it without a reflow) */
   function measure() {
-    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     lastY = -1;
-    update();
+    update(lenis ? lenis.animatedScroll : undefined);
   }
   function update(at) {
     /* Lenis hands over the position; reading it from the page would force a reflow */
@@ -119,8 +125,30 @@
   else window.addEventListener('scroll', function () { update(); }, { passive: true });
   window.addEventListener('resize', measure);
   if (ST) ST.addEventListener('refresh', measure);
-  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); }).observe(document.body);
   /* keyboard users tabbing into a hidden header bring it back */
   header.addEventListener('focusin', function () { header.classList.remove('is-away'); });
   measure();
+
+  /* the Google reviews widget (SociableKIT, js/widget.js) loads only when its
+     box comes near, instead of with every page: it does a lot of layout work */
+  var reviews = document.querySelector('.sk-ww-google-reviews');
+  if (reviews) {
+    var reviewsIn = false;
+    var loadReviews = function () {
+      if (reviewsIn) return;
+      reviewsIn = true;
+      var sc = document.createElement('script');
+      sc.src = 'js/widget.js';
+      sc.async = true;
+      document.body.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) { near.disconnect(); loadReviews(); }
+      }, { rootMargin: '900px 0px' });
+      near.observe(reviews);
+    } else {
+      loadReviews();
+    }
+  }
 })();

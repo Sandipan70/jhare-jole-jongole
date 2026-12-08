@@ -14,11 +14,15 @@
 (function () {
   'use strict';
 
-  if (!document.querySelector('.hp-sec')) return;            // homepage only
-  if (!window.gsap || !window.ScrollTrigger) return;          // content stays as is
+  /* homepage only, and only with GSAP: otherwise let the page render normally */
+  if (!document.querySelector('.hp-sec') || !window.gsap || !window.ScrollTrigger) {
+    document.documentElement.classList.remove('hp-wait');
+    return;
+  }
 
   var gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
+
 
   var PRIO = -1;
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,8 +51,11 @@
     return d;
   }
   function deco(e) { e.setAttribute('aria-hidden', 'true'); return e; }
+  /* an entrance that plays once when its block comes into view. It also plays
+     when the page starts (or jumps) below the block, e.g. a refresh near the
+     footer: otherwise the block would wait, hidden, in its start state. */
   function trig(trigger, start) {
-    return { trigger: trigger, start: start || 'top 82%', once: true, refreshPriority: PRIO };
+    return { trigger: trigger, start: start || 'top 82%', refreshPriority: PRIO, toggleActions: 'play play none none' };
   }
   function scrub(trigger, s) {
     return { trigger: trigger, start: 'top bottom', end: 'bottom top', scrub: s || true, refreshPriority: PRIO };
@@ -396,11 +403,168 @@
   }
   var CANDLES = [[40, 100], [74, 128], [126, 128], [160, 100], [100, 98]];
 
+  /* web-sized copies of the hall photos (the page's own thumbnails are 227px wide);
+     the lightbox still opens the originals */
+  var BQ_IMG = { 'bn-1': 'bq-01', 'bn-2': 'bq-02', 'bn-6': 'bq-03', 'bnq-6': 'bq-04', 'bnq-7': 'bq-05',
+    'bnq-8': 'bq-06', 'bnq-11': 'bq-07', 'bn-5': 'bq-08', 'bnq-12': 'bq-09', 'bnq-13': 'bq-10' };
+  var BQ_DELAY = 5;          /* seconds a photo stays in front */
+  var BQ_SHOW = 4;           /* photos visible in the stack */
+
+  /* Jalsaghar: the heading on the left, the photos on the right as a stack of
+     prints, the hall in front. The front print flies off to the left and the
+     next comes forward: by itself (the gold line in the counter shows when),
+     with the arrows, a swipe or a click on a print behind; a click on the front
+     print opens it in the lightbox. Depth is a CSS variable (--d) per print. */
+  function bqDeck(sec) {
+    var list = $('.rooms-lists', sec), head = $('.inner-heading', sec);
+    var lis = $$('.rooms-lists > li', sec);
+    var N = lis.length;
+    if (!list || !head || N < 2) return null;
+    var key = function (a) { return ((a.getAttribute('href') || '').split('/').pop() || '').replace(/\.[^.]+$/, ''); };
+
+    lis.forEach(function (li) {
+      var a = $('a', li), im = a && $('img', a), copy = a && BQ_IMG[key(a)];
+      if (im && copy) {
+        var src = 'images/home/banquet/' + copy + '.webp';
+        im.setAttribute('data-src', src);
+        if (im.getAttribute('src')) im.setAttribute('src', src);
+        im.setAttribute('draggable', 'false');
+      }
+      if (a) a.appendChild(deco(el('span', 'hp-bq-shade')));
+    });
+    sec.classList.add('hp-bq-on');
+
+    var nav = el('div', 'hp-bq-nav',
+      '<button type="button" class="hp-bq-btn hp-bq-btn--prev" aria-label="Previous photo">' + ARROW + '</button>' +
+      '<span class="hp-bq-num" aria-hidden="true"><b>01</b><span class="hp-bq-line"><i></i></span><span>' + pad2(N) + '</span></span>' +
+      '<button type="button" class="hp-bq-btn hp-bq-btn--next" aria-label="Next photo">' + ARROW + '</button>');
+    head.appendChild(nav);
+    var num = $('b', nav), bar = $('.hp-bq-line i', nav);
+
+    /* the hall photo starts in front */
+    var cur = 0;
+    lis.forEach(function (li, i) { var a = $('a', li); if (a && key(a) === 'bn-2') cur = i; });
+    var firstIdx = cur;
+
+    function render() {
+      lis.forEach(function (li, i) {
+        var d = (i - cur + N) % N;
+        li.style.setProperty('--d', d);
+        li.classList.toggle('is-front', d === 0);
+        li.classList.toggle('is-far', d >= BQ_SHOW);
+        var a = $('a', li);
+        if (a) a.setAttribute('tabindex', d === 0 ? '0' : '-1');
+      });
+      num.textContent = pad2(((cur - firstIdx + N) % N) + 1);
+    }
+
+    var busy = false;
+    function next() {
+      if (busy) return;
+      var out = lis[cur];
+      cur = (cur + 1) % N;
+      if (REDUCE) { render(); restart(); return; }
+      busy = true;
+      out.classList.add('is-out');
+      render();
+      setTimeout(function () {
+        out.classList.add('no-anim');
+        out.classList.toggle('is-out', false);
+        void out.offsetWidth;
+        out.classList.toggle('no-anim', false);
+        busy = false;
+      }, 650);
+      restart();
+    }
+    function prev() {
+      if (busy) return;
+      var back = (cur - 1 + N) % N, card = lis[back];
+      if (REDUCE) { cur = back; render(); restart(); return; }
+      busy = true;
+      card.classList.add('no-anim', 'is-out');
+      void card.offsetWidth;
+      card.classList.toggle('no-anim', false);
+      cur = back;
+      render();
+      requestAnimationFrame(function () { card.classList.toggle('is-out', false); });
+      setTimeout(function () { busy = false; }, 650);
+      restart();
+    }
+    function goTo(i) {
+      if (i === cur) return;
+      cur = i;
+      render();
+      restart();
+    }
+
+    /* the timer is the gold line filling up (CSS animation); when it ends, the next photo */
+    var timed = !REDUCE, live = false, hover = false;
+    if (timed) {
+      bar.style.animationDuration = BQ_DELAY + 's';
+      bar.addEventListener('animationend', next);
+    }
+    function sync() { if (timed) bar.style.animationPlayState = live && !hover ? 'running' : 'paused'; }
+    function restart() {
+      if (!timed) return;
+      bar.classList.toggle('is-run', false);
+      void bar.offsetWidth;
+      bar.classList.add('is-run');
+      sync();
+    }
+
+    $('.hp-bq-btn--prev', nav).addEventListener('click', prev);
+    $('.hp-bq-btn--next', nav).addEventListener('click', next);
+    list.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+    list.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; sync(); } });
+    list.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+
+    /* a print behind: bring it to the front instead of opening the lightbox */
+    lis.forEach(function (li, i) {
+      var a = $('a', li);
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        if (i === cur) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        goTo(i);
+      });
+    });
+
+    /* swipe */
+    var drag = null, dragged = false;
+    list.addEventListener('pointerdown', function (e) { dragged = false; if (e.pointerType === 'mouse' && e.button !== 0) return; drag = { x: e.clientX, y: e.clientY }; });
+    list.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      if (Math.abs(dx) > 10) dragged = true;
+    });
+    list.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      drag = null;
+      if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+    });
+    list.addEventListener('pointercancel', function () { drag = null; });
+    list.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopImmediatePropagation(); dragged = false; } }, true);
+    list.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    render();
+    return {
+      live: function (on) { live = on; if (on && timed && !bar.classList.contains('is-run')) restart(); else sync(); },
+      visible: function () { return lis.filter(function (li) { return !li.classList.contains('is-far'); }).map(function (li) { return $('a', li); }); },
+      nav: nav
+    };
+  }
+
   function buildBanquet(sec) {
     var loops = new Loops();
     var fx = layer(sec, 'banquet', '<div class="hp-chand">' + chandelierSVG() + '</div>');
     var chand = $('.hp-chand', fx);
-    /* sparkles of light around the chandelier and over the photo wall */
+    /* sparkles of light around the chandelier */
     for (var i = 0; i < (SMALL ? 4 : 7); i++) {
       var sp = el('span', 'hp-spark');
       var nearChand = i < 3;
@@ -411,20 +575,8 @@
       fx.appendChild(sp);
     }
 
-    var tiles = $$('.rooms-lists li > a', sec);
-    if (!REDUCE) {
-      /* the chandelier sways: a CSS animation (.hp-chand) */
-      /* now and then a band of chandelier light passes over one photograph */
-      var sheen = function () {
-        var a = tiles[Math.floor(Math.random() * tiles.length)];
-        if (!a) return;
-        a.classList.remove('hp-sheen');
-        void a.offsetWidth;
-        a.classList.add('hp-sheen');
-      };
-      loops.add(gsap.timeline({ repeat: -1 }).call(sheen).to({}, { duration: 2.4 }));
-    }
-    liveZone(sec, loops);
+    var deck = bqDeck(sec);
+    liveZone(sec, loops, function (on) { if (deck) deck.live(on); });
     if (REDUCE) return;
 
     /* heading: letters rise in perspective, then a gold wave runs through them */
@@ -438,13 +590,15 @@
       .from(chand, { y: -140, duration: 2, ease: 'power3.out' }, 0)
       .fromTo($$('.hp-art path', chand), { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.04 }, 0.2);
     if (line) drawLine(tl, h2, 0.8);
+    if (deck) tl.from(deck.nav, { y: 20, opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'transform,opacity' }, 0.8);
 
-    /* photos light up from the centre outwards, like the hall's lamps coming on */
-    gsap.from(tiles, {
-      opacity: 0, scale: 0.9, duration: 1.1, ease: 'power3.out', clearProps: 'transform,opacity',
-      stagger: { grid: [2, 5], from: 'center', amount: 0.8 },
-      scrollTrigger: trig($('.rooms-lists', sec), 'top 86%')
-    });
+    /* the stack is dealt onto the table, back print first */
+    if (deck) {
+      gsap.from(deck.visible().reverse(), {
+        y: 70, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.14, clearProps: 'transform,opacity',
+        scrollTrigger: trig($('.rooms-lists', sec), 'top 80%')
+      });
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -480,6 +634,17 @@
         var cur = deco(el('div', 'hp-curtain', '<i></i><i></i>'));
         slick.appendChild(cur);
         card._cur = cur;
+      }
+      /* the whole card books the room, like its Book Now button, except the three
+         small photos (they keep switching the picture) and the button itself */
+      var book = $('.room_txt .book_btn', card);
+      if (book) {
+        card.classList.add('hp-room-link');
+        card.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t.closest && (t.closest('.slider-nav') || t.closest('a'))) return;
+          book.click();
+        });
       }
       /* a soft light passes over the photo when it changes */
       if (window.jQuery && forEl && !REDUCE) {
@@ -1046,6 +1211,19 @@
         var gx = rb.x + end[0] / road.vb[0] * rb.w, gy = rb.y + end[1] / road.vb[1] * rb.h;
         resort.style.left = Math.round(gx - resort.offsetWidth * RESORT_GATE[0]) + 'px';
         resort.style.top = Math.round(gy - resort.offsetHeight * RESORT_GATE[1]) + 'px';
+      } else {
+        /* phones: the road runs down beside the cards and bends, so each stop's
+           pin is slid sideways onto the middle of the road at its height */
+        stops.forEach(function (stop) {
+          var pin = $('.hp-stop__pin', stop);
+          pin.style.left = '';
+          var r = pin.getBoundingClientRect();
+          var py = (r.top + r.height / 2 - rb.st - rb.y) / rb.h * road.vb[1];
+          var best = samples[0], bd = 1e9;
+          samples.forEach(function (s) { var d = Math.abs(s[1] - py); if (d < bd) { bd = d; best = s; } });
+          var tx = best[0] / road.vb[0] * rb.w + rb.x + rb.sl;
+          pin.style.left = Math.round(parseFloat(getComputedStyle(pin).left) + tx - (r.left + r.width / 2)) + 'px';
+        });
       }
       marks = stops.map(function (stop) {
         var pin = $('.hp-stop__pin', stop).getBoundingClientRect();
@@ -1689,7 +1867,7 @@
       gsap.from(nav, { y: 20, opacity: 0, duration: 0.8, ease: 'power2.out', delay: 0.5, clearProps: 'transform,opacity' });
       gsap.delayedCall(1.2, restart);
     }
-    if (!REDUCE) ST.create({ trigger: stage, start: 'top 80%', once: true, refreshPriority: PRIO, onEnter: enter });
+    if (!REDUCE) ST.create({ trigger: stage, start: 'top 80%', once: true, refreshPriority: PRIO, onEnter: enter, onLeave: enter });
 
     return { live: function (on) { live = on; sync(); } };
   }
@@ -2114,9 +2292,33 @@
     return true;
   }
 
+  /* A reload (or Back/Forward) starts at the top. The browser, and ScrollTrigger's
+     own scroll memory, would put the page back where it was before the pinned
+     sections (banner, safari, gallery) are built; they add a lot of height, so
+     that spot is somewhere else, with that section's entrance half-played.
+     A link to #section still goes to its section. */
+  function fromTheTop() {
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (location.hash || !nav || (nav.type !== 'reload' && nav.type !== 'back_forward')) return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    ST.clearScrollMemory('manual');
+    if (window.jjjLenis) window.jjjLenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }
+
+  /* The sections are built one at a time, each in its own short task, with the
+     browser free to paint and to run the banner's intro in between (one long
+     build used to block the page for a long moment, right while the banner
+     plays). It starts at the visitor's first scroll, touch, click, key or mouse
+     move, or 7s after load, whichever comes first. The page's own content
+     shows as it is until then; nothing is hidden before its section is built. */
+  var building = false;
   function init() {
-    riseOverHero();
-    ST.addEventListener('refreshInit', riseOverHero);
+    building = true;
+    /* the carousels first (js/main.js may still be waiting for idle time); the room
+       sliders start on their own when their room nears the screen */
+    if (window.jjjSliders) { try { window.jjjSliders(true); } catch (err) { if (window.console) console.warn(err); } }
+    document.documentElement.classList.remove('hp-wait');
     var builders = [
       ['.hp-about', buildAbout],
       ['.hp-banquet', buildBanquet],
@@ -2130,20 +2332,50 @@
       ['.hp-reviews', buildReviews],
       ['.footer', buildFooter]
     ];
-    builders.forEach(function (b) {
+    var idle = window.requestIdleCallback
+      ? function (fn) { window.requestIdleCallback(fn, { timeout: 300 }); }
+      : function (fn) { setTimeout(fn, 16); };
+    var i = 0;
+    (function step() {
+      var b = builders[i++];
+      if (!b) { building = false; ST.refresh(); return; }
       var node = document.querySelector(b[0]);
-      if (!node) return;
-      try { b[1](node); } catch (err) { if (window.console) console.warn('home section', b[0], err); }
-    });
-    ST.refresh();
+      if (node) {
+        try { b[1](node); } catch (err) { if (window.console) console.warn('home section', b[0], err); }
+      }
+      idle(step);
+    })();
   }
 
-  function later() {
-    if (window.requestIdleCallback) window.requestIdleCallback(init, { timeout: 1500 });
-    else setTimeout(init, 300);
+  var started = false;
+  var WAKE = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown', 'mousemove'];
+  function start() {
+    if (started) return;
+    started = true;
+    WAKE.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    whenFxCss(init);
   }
-  if (document.readyState === 'complete') later();
-  else window.addEventListener('load', later);
+  /* css/home.css and css/home-fx.css load without blocking the first paint; the sections are
+     built (and measured) only once it applies, or after 3s whatever happens */
+  function whenFxCss(cb) {
+    var links = ['hp-fx-css', 'hp-css'].map(function (id) { return document.getElementById(id); }), n = 0;
+    function ready(l) { return !l || (l.rel === 'stylesheet' && l.sheet); }
+    (function check() {
+      if (links.every(ready) || n++ > 180) cb();
+      else requestAnimationFrame(check);
+    })();
+  }
+  function arm() {
+    /* cheap, and needed before the first scroll: a reload starts at the top,
+       and About is pulled up over the banner's pin */
+    fromTheTop();
+    riseOverHero();
+    ST.addEventListener('refreshInit', riseOverHero);
+    WAKE.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+    setTimeout(start, 7000);
+  }
+  if (document.readyState === 'complete') arm();
+  else window.addEventListener('load', arm);
 
   /* re-measure trigger positions when the page height settles
      (the hero builds its pin late, lazy images can change heights) */
@@ -2151,9 +2383,12 @@
   function settle() {
     clearTimeout(timer);
     timer = setTimeout(function () {
+      /* before the sections are built there is nothing below the banner to
+         measure, and while they are being built the build refreshes once at its end */
+      if (building || !started) return;
       var h = document.documentElement.scrollHeight;
       if (Math.abs(h - lastH) > 2) { lastH = h; ST.refresh(); }
-    }, 250);
+    }, 400);
   }
   if ('ResizeObserver' in window) new ResizeObserver(settle).observe(document.body);
   window.addEventListener('load', settle);

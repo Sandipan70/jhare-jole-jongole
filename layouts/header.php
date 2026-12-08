@@ -68,8 +68,8 @@
   <link rel="stylesheet" href="css/style.css" />
 
   <!-- Defer non-critical CSS -->
-  <link rel="preload" href="css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/all.min.css"></noscript>
+  <link rel="preload" href="css/all.min.css?v=2" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/all.min.css?v=2"></noscript>
 
   <link rel="preload" href="css/uicons-brands.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="css/uicons-brands.css"></noscript>
@@ -80,25 +80,37 @@
   <link rel="preload" href="css/slick.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="css/slick.css"></noscript>
 
-  <link rel="preload" href="css/custom.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/custom.css"></noscript>
+  <link rel="preload" href="css/custom.css?v=2" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/custom.css?v=2"></noscript>
 
   <!-- =======================
        REDESIGN (fonts + design layer, loaded last so it wins the cascade)
   ======================== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Noto+Serif+Bengali:wght@500;600&display=swap">
-  <link rel="stylesheet" href="css/redesign.css?v=6">
-  <link rel="stylesheet" href="css/home.css?v=17">
-  <link rel="stylesheet" href="css/home-fx.css?v=50">
-  <link rel="stylesheet" href="css/header.css?v=3">
-  <link rel="stylesheet" href="css/booking.css?v=7">
+  <!-- web fonts without blocking the first paint (display=swap; the hero title waits for them anyway) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap"></noscript>
+  <!-- the Bengali face only for the banner line's letters (about 10 KB instead of 190 KB) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600&display=swap&text=%E0%A6%9B%E0%A7%8B%E0%A6%9F%E0%A7%81%E0%A6%BF%E0%A6%A4%E0%A7%87%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A7%80%E0%A6%B6" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600&display=swap&text=%E0%A6%9B%E0%A7%8B%E0%A6%9F%E0%A7%81%E0%A6%BF%E0%A6%A4%E0%A7%87%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A7%80%E0%A6%B6"></noscript>
+  <link rel="stylesheet" href="css/redesign.css?v=7">
+  <link rel="preload" as="style" id="hp-css" href="css/home.css?v=31" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/home.css?v=31"></noscript>
+  <!-- homepage sections below the banner only (built after the first interaction): not render-blocking -->
+  <link rel="preload" as="style" id="hp-fx-css" href="css/home-fx.css?v=61" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/home-fx.css?v=61"></noscript>
+  <link rel="stylesheet" href="css/header.css?v=4">
+  <link rel="preload" as="style" id="bk-css" href="css/booking.css?v=11" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/booking.css?v=11"></noscript>
   <script>
     /* Marks JS as available so intro animations can start from hidden states.
        Falls back to fully visible content if the animation library fails to load. */
-    document.documentElement.className += ' js';
-    setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 3500);
+    document.documentElement.className += ' js' + (document.querySelector ? ' hp-wait' : '');
+    /* only if the animation library really failed: checked once the deferred scripts
+       have run (DOMContentLoaded), not after a fixed time. On a slow phone the old
+       3.5s timer showed the finished hero first, then the intro hid it and replayed it */
+    document.addEventListener('DOMContentLoaded', function () { if (!window.gsap) document.documentElement.classList.remove('js'); });
   </script>
 
   <!-- =======================
@@ -231,9 +243,15 @@
        - Keeps your IDs same
   ======================== -->
   <script>
-    // Delay third-party scripts until after page load (fast win)
+    // Delay third-party scripts until the visitor first interacts (scroll, touch,
+    // click, key, mouse move) or 7.5s after load, whichever comes first, so they
+    // never compete with the banner's intro animation (TBT / smoothness)
     window.addEventListener('load', function () {
-      setTimeout(function () {
+      var done = false, wake = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown', 'mousemove'];
+      function trackers() {
+        if (done) return;
+        done = true;
+        wake.forEach(function (e) { window.removeEventListener(e, trackers, { passive: true }); });
         // ===== Google Tag Manager (delayed) =====
         (function (w, d, s, l, i) {
           w[l] = w[l] || [];
@@ -262,12 +280,15 @@
 
         fbq('init', '587076336215942');
         fbq('track', 'PageView');
-      }, 1500); // delay 1.5s
+      }
+      wake.forEach(function (e) { window.addEventListener(e, trackers, { passive: true }); });
+      setTimeout(trackers, 7500);
     });
   </script>
 </head>
 
 <body>
+<?php if (basename($_SERVER['SCRIPT_NAME']) === 'index.php') include(__DIR__ . '/loader.php'); ?>
   <!-- (Optional) GTM noscript: keep for compliance; doesn't affect speed much -->
   <noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPXNRS7"

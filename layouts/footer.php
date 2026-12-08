@@ -116,17 +116,16 @@
 ======================== -->
 <script src="js/jquery.min.js" defer></script>
 <script src="js/bootstrap.min.js" defer></script>
-<script src="js/all.min.js" defer></script>
+<script src="js/plugins.min.js" defer></script>
 <script src="js/slick.min.js" defer></script>
 <script src="js/jquery.lazy.plugins.min.js" defer></script>
-<script src="js/widget.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=6" defer></script>
 <!-- Redesign animations (GSAP + ScrollTrigger, self-hosted) -->
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <!-- Smooth scrolling (Lenis, self-hosted) + header behaviour, every page -->
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=3" defer></script>
+<script src="js/site.js?v=5" defer></script>
 <script src="js/booking.js?v=4" defer></script>
-<script src="js/redesign.js?v=6" defer></script>
-<script src="js/home.js?v=49" defer></script>
+<script src="js/redesign.js?v=16" defer></script>
+<script src="js/home.js?v=67" defer></script>

@@ -290,3 +290,34 @@ body:not(:has(.jjj-hero)) .bk-band {
 .bk-above {
   padding-bottom: clamp(28px, 3vw, 48px) !important;
 }
+
+/* a size smaller: the floating pill on wide screens, and the band's button,
+   title and inner spacing */
+@media (min-width: 992px) {
+  .bk-pill .bk-btn {
+    padding: 13px 22px 13px 24px;
+    font-size: 0.7rem;
+  }
+}
+
+.bk-btn.bk-btn--lg {
+  padding: 16px 26px 16px 30px;
+  font-size: 0.74rem;
+}
+
+.bk-band .bk-band__card {
+  gap: clamp(16px, 2vw, 32px);
+  padding: clamp(22px, 2.4vw, 36px) clamp(22px, 3vw, 48px);
+}
+
+.bk-band .bk-band__title.bk-band__title {
+  margin: 18px 0 14px;
+  font-size: clamp(1.4rem, 1rem + 1.1vw, 2rem);
+}
+
+/* wider than 1500px: a clear gap between the label and the title under it */
+@media (min-width: 1501px) {
+  .bk-band .bk-band__title.bk-band__title {
+    margin-top: 24px;
+  }
+}

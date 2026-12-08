@@ -16,7 +16,7 @@ Do not upload this file to the live server (it sits in the web root only for loc
   - `PHPMailer/indexyeast.php`: an old Gmail SMTP password.
   - `test_mail.php`: private email addresses.
   - If the user wants the contact handler in git, propose moving the secrets into a git-ignored config file. That's backend code, so get their OK first.
-- After finishing section 3, commit and push again. The user asked for the work to be on GitHub ("git e tol").
+- **Do NOT push unless the user asks in that turn** (said on 2026-12-08: "github e push akn korbi na, ami jokhn bolbo tokhn korbi").
 - Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Git's global identity (Sandipan70) is already configured. Don't change it.
 - Before each commit, check that no secret is staged:
@@ -308,3 +308,33 @@ At 4× slowdown Lenis removes the big hitches but costs more per frame.
   - a "Book your stay" band with a big Book Now button before the footer.
 - All Book Now buttons use the header's Hotel Spider link. Clicks push `book_now_click` / `call_click` to the GTM dataLayer.
 - The user asked to remove the date picker (the engine has its own), so there is no form.
+
+---
+
+## Banquet (Jalsaghar): split layout with a photo stack (2026-12-08)
+
+- The user rejected the bento spread ("khub baje") and picked "Split: text left, photos right" from three options.
+- Layout: the heading, plus '‹ 01 — 10 ›' and a gold timer line, on the left; on the right the 10 photos as a stack of prints.
+- The stack: `bqDeck()` in `js/home.js`, CSS in `css/home.css` block B.
+  - Each print has its depth as `--d`: 0 in front; up to 3 visible behind it, stepped up and right, smaller, turned and shaded.
+  - The front print flies left (`.is-out`) and the next comes forward.
+  - Moves on its own every 5s (CSS timer + `animationend`), or with the arrows, a swipe, the arrow keys, or a click on a print behind.
+  - A click on the front print opens the lightbox.
+- The WebP copies are in `images/home/banquet/`.
+- Not committed or pushed.
+
+## Performance pass (2026-12-08)
+- home.js v61: sections are built after the first interaction (or 7s), one per idle callback; `hp-wait` + content-visibility until then.
+- redesign.js v9: `prime()` batches transform reads before GSAP tweens (removes forced style recalcs in the hero intro). Look/animation unchanged.
+- Trackers (GTM/Pixel) load on first interaction or 7.5s; reviews widget.js lazy-loads near its section.
+- main.js v2: banquet parallax scroll handler not bound on the homepage.
+- Still possible (need user OK): earlier hero fade-in for Speed Index; drop the duplicate Font Awesome JS in all.min.js.
+
+## Performance pass 2 (2026-12-08)
+- Font Awesome JS (1.5 MB SVG script + kit loader) dropped: footer loads js/plugins.min.js (= all.min.js lines 24+: Owl, fancyBox, imageMapResizer, maphilight). Icons come from css/all.min.css webfonts. js/all.min.js is kept on disk but unused.
+- font-display: swap in css/all.min.css (FA) and css/custom.css (poppinsregular).
+- Google Fonts CSS and css/home-fx.css load non-blocking (preload + onload). home.js waits for #hp-fx-css before building sections (whenFxCss, max 3s).
+- main.js v4: carousels run as idle steps on the homepage (sliderSteps); home.js calls window.jjjSliders() first in init().
+- redesign.js v12: ship/croc/birds/fish/motes built 40ms apart (nextPart) instead of one long frame.
+- Homepage loader: layouts/loader.php (included from header.php on index.php only), once per session; redesign.js calls jjjLoaderClose() and starts the intro after window.jjjLoader resolves. MIN 2300ms / MAX 5000ms. It costs Speed Index; shorten MIN if PSI needs it.
+- Pass 3: About photo -> images/home/rest-10-1200.webp (was a 404 KB jpeg loaded at start); banquet background not loaded while html.hp-wait; Noto Serif Bengali loaded as a text= subset (banner line only); .htaccess mod_deflate block. PSI desktop was 83 before this pass.

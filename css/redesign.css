@@ -968,6 +968,9 @@ html {
 .js .jjj-hero .follow-us,
 .js .jjj-hero .jh-scroll { opacity: 0; }
 .js .jjj-hero .jh-tiger { opacity: 0.001; }
+/* the title stays hidden until the script has split it into words and tucked them
+   under their masks: no plain title flashing up first, then jumping (phones) */
+.js .jjj-hero h1 { opacity: 0; }
 
 /* ---------------------------------------------------------------------
    Banner on smaller screens (basic safety only; full responsive pass later)
@@ -1041,7 +1044,8 @@ html {
   .js .jjj-hero .banner-spn,
   .js .jjj-hero .follow-us,
   .js .jjj-hero .jh-scroll,
-  .js .jjj-hero .jh-tiger {
+  .js .jjj-hero .jh-tiger,
+  .js .jjj-hero h1 {
     opacity: 1;
   }
 
