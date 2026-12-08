@@ -44,6 +44,20 @@
     '</div></div>');
   band.setAttribute('aria-label', 'Book your stay');
   if (footer && footer.parentNode) footer.parentNode.insertBefore(band, footer);
+  /* the section just above the band keeps only a little of its bottom space
+     (it was sized for the footer's treeline, which now rises into the band) */
+  var above = band.previousElementSibling;
+  while (above && above.lastElementChild && !/SECTION/.test(above.tagName) && above.querySelector('section')) {
+    var kids = above.querySelectorAll(':scope > section');
+    if (!kids.length) break;
+    above = kids[kids.length - 1];
+  }
+  if (above) {
+    above.classList.add('bk-above');
+    /* the same paper colour as the section above, so no seam shows between them */
+    var bg = getComputedStyle(above).backgroundColor;
+    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') band.style.backgroundColor = bg;
+  }
 
   /* wide screens: the floating pill */
   var pill = el('div', 'bk-pill', bookLink('bk-btn', 'floating'));

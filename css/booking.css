@@ -285,3 +285,8 @@
 body:not(:has(.jjj-hero)) .bk-band {
   padding-bottom: clamp(40px, 4vw, 64px);
 }
+
+/* the section just above the band (js/booking.js) */
+.bk-above {
+  padding-bottom: clamp(28px, 3vw, 48px) !important;
+}

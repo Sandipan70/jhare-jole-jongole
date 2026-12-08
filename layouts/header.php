@@ -93,7 +93,7 @@
   <link rel="stylesheet" href="css/home.css?v=17">
   <link rel="stylesheet" href="css/home-fx.css?v=50">
   <link rel="stylesheet" href="css/header.css?v=3">
-  <link rel="stylesheet" href="css/booking.css?v=6">
+  <link rel="stylesheet" href="css/booking.css?v=7">
   <script>
     /* Marks JS as available so intro animations can start from hidden states.
        Falls back to fully visible content if the animation library fails to load. */
