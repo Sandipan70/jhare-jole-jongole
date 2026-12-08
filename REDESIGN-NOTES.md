@@ -299,14 +299,12 @@ At 4× slowdown Lenis removes the big hitches but costs more per frame.
 
 ---
 
-## Booking helpers (added 2026-12-08)
+## Book Now helpers (added 2026-12-08, simplified the same day)
 
-- New files `js/booking.js` and `css/booking.css`, loaded on every page from the layouts.
-- One availability form (arrival, departure, guests) appears in three places:
-  - a floating bar on screens ≥992px, after the first screen; it hides while the band or the footer is in view;
-  - a bottom dock on screens <992px (Call + Check availability) that opens a bottom sheet with the form;
-  - a "Book your stay" band inserted before the footer.
-- Searching opens Hotel Spider with `?checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD&nbAdults=N`. These parameters were verified against the live engine.
-- Each search pushes a `booking_search` event to the GTM `dataLayer`.
-- The phone number is read from the footer's `tel:` link.
-- No fake urgency, ratings or price claims.
+- Files: `js/booking.js` and `css/booking.css`, on every page.
+- What they add:
+  - a floating gold Book Now pill at the bottom right on screens ≥992px, after the first screen;
+  - a Call / Book Now dock on screens <992px;
+  - a "Book your stay" band with a big Book Now button before the footer.
+- All Book Now buttons use the header's Hotel Spider link. Clicks push `book_now_click` / `call_click` to the GTM dataLayer.
+- The user asked to remove the date picker (the engine has its own), so there is no form.

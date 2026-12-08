@@ -127,6 +127,6 @@
 <!-- Smooth scrolling (Lenis, self-hosted) + header behaviour, every page -->
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/site.js?v=2" defer></script>
-<script src="js/booking.js?v=1" defer></script>
+<script src="js/booking.js?v=2" defer></script>
 <script src="js/redesign.js?v=6" defer></script>
 <script src="js/home.js?v=49" defer></script>
