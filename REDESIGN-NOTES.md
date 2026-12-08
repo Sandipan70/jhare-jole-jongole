@@ -153,7 +153,16 @@ Class collisions I created earlier and fixed today:
 
 ---
 
-## 3. REMAINING: do these next, in order
+## 3. Verification: DONE on 2026-12-08
+
+- Network audit passed: `banner-bn-img.jpg` and `gal31-2400.jpg` no longer load. Bytes by the load event went from 5247 KB to 4081 KB; a full scroll went from 13147 KB to 11568 KB.
+- Error sweep: 8 pages, no errors. Lenis is on, and off with reduced motion.
+- Visual QA passed: footer (desktop and mobile), banquet sparkles, header at 1180px, gallery page.
+- Report sent to the user.
+- Found a PRE-EXISTING bug, not fixed, waiting for the user's OK: the `js/main.js` line 26 selector `.inner-banner1 .banner-slider` matches nothing. Inner pages whose banner is an owl carousel therefore never start it, and the banner is 0px tall, so the fixed header sits over the page title. Affected: edutourism, privacy_policy, misti-madhu, terms_conditions, food-beverage. Fix: use `.inner-banner .banner-slider` (or a CSS fallback).
+- Note: XAMPP Apache was stopped on 2026-12-08. It was started with `/c/xampp/apache/bin/httpd.exe`.
+
+## 3 (old). The checklist as it was
 
 These are only test runs. Nothing was changed by the interrupted command.
 
