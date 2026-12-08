@@ -8,7 +8,7 @@
 
    Header: clear over the banner, a frosted bar once the page scrolls, it
    slips away while you read down the page (wide screens) and comes back
-   as soon as you scroll up; a thin gold line shows how far down you are.
+   as soon as you scroll up.
    On small screens the menu opens as a full panel.
    ===================================================================== */
 (function () {
@@ -91,12 +91,6 @@
     });
   }
 
-  /* reading progress */
-  var bar = document.createElement('span');
-  bar.className = 'header-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  header.appendChild(bar);
-
   var wide = window.matchMedia('(min-width: 992px)');
   var lastY = -1, travel = 0, maxScroll = 1;
   function measure() {
@@ -120,7 +114,6 @@
       travel = 0;
       header.classList.remove('is-away');
     }
-    bar.style.transform = 'scaleX(' + Math.min(1, y / maxScroll).toFixed(4) + ')';
   }
   if (lenis) lenis.on('scroll', function (e) { update(e.animatedScroll); });
   else window.addEventListener('scroll', function () { update(); }, { passive: true });

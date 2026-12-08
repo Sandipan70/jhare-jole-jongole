@@ -53,7 +53,7 @@
   <link rel="dns-prefetch" href="//connect.facebook.net" />
 
   <!-- Preload LCP image (if your hero banner is bigger LCP, preload that instead) -->
-  <link rel="preload" as="image" href="images/logo.png" />
+  <link rel="preload" as="image" href="images/foot-logo.png" />
 
 
 
@@ -92,8 +92,8 @@
   <link rel="stylesheet" href="css/redesign.css?v=6">
   <link rel="stylesheet" href="css/home.css?v=17">
   <link rel="stylesheet" href="css/home-fx.css?v=50">
-  <link rel="stylesheet" href="css/header.css?v=2">
-  <link rel="stylesheet" href="css/booking.css?v=4">
+  <link rel="stylesheet" href="css/header.css?v=3">
+  <link rel="stylesheet" href="css/booking.css?v=6">
   <script>
     /* Marks JS as available so intro animations can start from hidden states.
        Falls back to fully visible content if the animation library fails to load. */
@@ -287,9 +287,9 @@
           <div class="head-wrap">
             <a href="index.php" class="logo">
               <!-- Add width/height + decoding for better CLS + faster paint -->
-              <img src="images/logo.png"
+              <img src="images/foot-logo.png"
                    alt="Jhore Jole Jongole"
-                   width="250" height="96"
+                   width="215" height="166"
                    decoding="async"
                    fetchpriority="high" />
             </a>
