@@ -339,7 +339,9 @@
       }
     }
 
-    liveZone(sec, loops);
+    /* the resort tour in the arch (it also works, without motion, with reduced motion) */
+    var tour = aboutTour(sec);
+    liveZone(sec, loops, function (on) { if (tour) tour.live(on); });
     if (REDUCE) return;
 
     /* heading: the label slides in, each word rises out of a mask, the words follow */
@@ -352,21 +354,150 @@
       .from(words, { yPercent: 115, duration: 1.15, ease: 'expo.out', stagger: 0.055 }, 0.1)
       .from(text, { y: 30, opacity: 0, duration: 1.2, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.5);
 
-    /* the arch rises open from its base, the photo settles, the branch swings in */
+    /* the arch: green heritage shutters swing open onto the resort, the photo
+       settles, the two small prints come up beside it, the branch swings in;
+       then the tour of the grounds begins */
     var card = $('.bus-card', sec), img = card && $('img', card);
+    var shutters = card ? $$('.hp-shutter', card) : [];
     if (card) {
-      gsap.timeline({ scrollTrigger: trig(card, 'top 85%') })
-        .fromTo(card, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' })
-        .from(img, { scale: 1.25, duration: 2, ease: 'expo.out', clearProps: 'transform' }, 0)
-        .from(tree, { xPercent: 25, opacity: 0, duration: 1.6, ease: 'power3.out' }, 0.7);
+      var open = gsap.timeline({ scrollTrigger: trig(card, 'top 82%'), onComplete: function () { if (tour) tour.start(); } });
+      if (shutters.length === 2) {
+        sec.classList.add('hp-shut', 'hp-snaps-wait');
+        gsap.set(shutters, { transformPerspective: 900 });
+        open.to(shutters[0], { rotationY: -104, duration: 1.7, ease: 'power3.inOut' }, 0.15)
+          .to(shutters[1], { rotationY: 104, duration: 1.7, ease: 'power3.inOut' }, 0.25)
+          .set(shutters, { autoAlpha: 0 }, 1.95)
+          .from(img, { scale: 1.2, duration: 2.4, ease: 'expo.out', clearProps: 'transform' }, 0.2)
+          .add(function () { sec.classList.remove('hp-snaps-wait'); }, 0.95);
+      } else {
+        open.fromTo(card, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' })
+          .from(img, { scale: 1.25, duration: 2, ease: 'expo.out', clearProps: 'transform' }, 0);
+      }
+      open.from(tree, { xPercent: 25, opacity: 0, duration: 1.6, ease: 'power3.out' }, 0.7);
     }
 
-    /* depth: the arch drifts against the page */
+    /* depth: the arch drifts against the page, the two prints at their own pace */
     if (DESK && arch) {
       gsap.fromTo(arch, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: scrub(sec) });
       gsap.fromTo($('.hp-flowlines', fx), { y: 40 }, { y: -40, ease: 'none', scrollTrigger: scrub(sec) });
       gsap.fromTo(sky, { y: 30 }, { y: -30, ease: 'none', scrollTrigger: scrub(sec) });
+      var hall = $('.hp-snap--hall', sec), room = $('.hp-snap--room', sec);
+      if (hall) gsap.fromTo(hall, { y: 46 }, { y: -46, ease: 'none', scrollTrigger: scrub(sec) });
+      if (room) gsap.fromTo(room, { y: -24 }, { y: 30, ease: 'none', scrollTrigger: scrub(sec) });
     }
+  }
+
+  /* About: a short tour of the resort's grounds in the arch. Five photos (the
+     first is the page's own; the others load as they are needed) cross-fade
+     with a slow zoom; the place's name changes at the foot of the arch, a gold
+     line times each photo, and the round thumbnails pick one. It rests while
+     About is off screen; with reduced motion the thumbnails still switch. */
+  function aboutTour(sec) {
+    var card = $('.bus-card', sec);
+    var thumbs = $$('.hp-tour__thumbs button', sec);
+    if (!card || !thumbs.length) return null;
+    var slides = [$('img', card)].concat($$('.hp-tour__slide', card));
+    var N = Math.min(slides.length, thumbs.length);
+    var capN = $('.hp-tour__cap b', card), capT = $('.hp-tour__cap span', card);
+    var line = $('.hp-tour__time i', card);
+    var HOLD = 5.5, FADE = 1.4;
+    var cur = 0, live = false, started = false, flip = false;
+
+    sec.classList.add('hp-tour-on');
+    gsap.set(slides[0], { position: 'relative', zIndex: 1 });
+
+    function load(i) {
+      var s = slides[i], u = s && s.getAttribute('data-tour');
+      if (u) { s.src = u; s.removeAttribute('data-tour'); }
+    }
+    load(1);
+
+    function mark(n) {
+      thumbs.forEach(function (t, i) {
+        var on = i === n;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+    }
+
+    function caption(n) {
+      var num = (n < 9 ? '0' : '') + (n + 1), txt = slides[n].getAttribute('data-cap') || '';
+      if (!capN || !capT) return;
+      if (REDUCE) { capN.textContent = num; capT.textContent = txt; return; }
+      gsap.killTweensOf([capN, capT]);
+      gsap.timeline()
+        .to([capN, capT], { yPercent: -70, opacity: 0, duration: 0.3, ease: 'power2.in' })
+        .add(function () { capN.textContent = num; capT.textContent = txt; })
+        .fromTo([capN, capT], { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power3.out', stagger: 0.06 });
+    }
+
+    /* a slow zoom, in on one photo and out on the next, and the timer line: both
+       CSS animations (css/home.css), so they run on the GPU with no work on the
+       page's main thread; they rest with the section (--hp-ps) */
+    function restart(node, cls) {
+      node.classList.remove('is-zin', 'is-zout', 'is-run');
+      void node.offsetWidth;            /* so the same animation can start again */
+      node.classList.add(cls);
+    }
+    function zoom(s) {
+      if (REDUCE) return;
+      flip = !flip;
+      restart(s, flip ? 'is-zin' : 'is-zout');
+    }
+
+    function run() {
+      if (REDUCE || !started || !line) return;
+      restart(line, 'is-run');
+    }
+    if (line) line.addEventListener('animationend', function () { if (started && !REDUCE) go(cur + 1); });
+
+    function go(n) {
+      n = (n + N) % N;
+      if (n === cur) return;
+      var prev = cur;
+      cur = n;
+      load(n);
+      load((n + 1) % N);
+      mark(n);
+      caption(n);
+      var s = slides[n];
+      slides.forEach(function (o, i) {
+        if (i !== n && i !== prev) { gsap.killTweensOf(o, 'opacity'); gsap.set(o, { opacity: 0, zIndex: 0 }); }
+      });
+      gsap.set(slides[prev], { zIndex: 1 });
+      gsap.set(s, { zIndex: 2 });
+      gsap.killTweensOf(s, 'opacity');
+      gsap.fromTo(s, { opacity: 0 }, {
+        opacity: 1, duration: REDUCE ? 0.01 : FADE, ease: 'power2.inOut',
+        onComplete: function () {
+          if (cur === n && prev !== n) { gsap.set(slides[prev], { opacity: 0, zIndex: 0 }); slides[prev].classList.remove('is-zin', 'is-zout'); }
+        }
+      });
+      zoom(s);
+      run();
+    }
+
+    thumbs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+    $('.hp-tour__thumbs', sec).addEventListener('keydown', function (e) {
+      var k = e.key, i = cur;
+      if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+      else return;
+      e.preventDefault();
+      go(i);
+      thumbs[(i + N) % N].focus();
+    });
+
+    return {
+      start: function () {
+        if (started) return;
+        started = true;
+        zoom(slides[cur]);
+        run();
+      },
+      live: function (on) { live = on; }   /* the CSS loops rest through --hp-ps */
+    };
   }
 
   /* ------------------------------------------------------------------
@@ -2273,7 +2404,7 @@
     if (!hero || !about) return;
     var spacer = hero.parentElement && hero.parentElement.classList.contains('pin-spacer') ? hero.parentElement : null;
     var pinned = spacer && window.matchMedia('(min-width: 992px)').matches;
-    /* the pin lasts 85% of the viewport height (js/redesign.js) */
+    /* the pin lasts 85% of the viewport height (js/hero.js) */
     var lift = pinned ? Math.round(window.innerHeight * 0.85 * RISE) : 0;
     /* The pull-up lives on an empty marker just before About, never on About
        itself: About is pinned later and ScrollTrigger moves a pinned element's
@@ -2386,6 +2517,10 @@
       /* before the sections are built there is nothing below the banner to
          measure, and while they are being built the build refreshes once at its end */
       if (building || !started) return;
+      /* never in the middle of a scroll: a refresh re-measures every section and
+         pin, which shows as a jolt. Wait until the page has come to rest. */
+      var L = window.jjjLenis;
+      if (L && L.isScrolling) { settle(); return; }
       var h = document.documentElement.scrollHeight;
       if (Math.abs(h - lastH) > 2) { lastH = h; ST.refresh(); }
     }, 400);

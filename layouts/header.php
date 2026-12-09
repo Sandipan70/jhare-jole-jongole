@@ -95,14 +95,21 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600&display=swap&text=%E0%A6%9B%E0%A7%8B%E0%A6%9F%E0%A7%81%E0%A6%BF%E0%A6%A4%E0%A7%87%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A7%80%E0%A6%B6" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500;600&display=swap&text=%E0%A6%9B%E0%A7%8B%E0%A6%9F%E0%A7%81%E0%A6%BF%E0%A6%A4%E0%A7%87%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A7%80%E0%A6%B6"></noscript>
   <link rel="stylesheet" href="css/redesign.css?v=7">
-  <link rel="preload" as="style" id="hp-css" href="css/home.css?v=31" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/home.css?v=31"></noscript>
+  <?php if (basename($_SERVER["SCRIPT_NAME"]) === "index.php"): ?>
+  <!-- homepage banner (css/hero.css): its title font, and the resort artwork it opens on -->
+  <link rel="stylesheet" href="css/hero.css?v=23">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"></noscript>
+  <link rel="preload" as="image" href="images/hero/resort.svg?v=2" fetchpriority="high">
+  <?php endif; ?>
+  <link rel="preload" as="style" id="hp-css" href="css/home.css?v=35" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/home.css?v=35"></noscript>
   <!-- homepage sections below the banner only (built after the first interaction): not render-blocking -->
   <link rel="preload" as="style" id="hp-fx-css" href="css/home-fx.css?v=61" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="css/home-fx.css?v=61"></noscript>
   <link rel="stylesheet" href="css/header.css?v=4">
-  <link rel="preload" as="style" id="bk-css" href="css/booking.css?v=11" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/booking.css?v=11"></noscript>
+  <link rel="preload" as="style" id="bk-css" href="css/booking.css?v=14" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/booking.css?v=14"></noscript>
   <script>
     /* Marks JS as available so intro animations can start from hidden states.
        Falls back to fully visible content if the animation library fails to load. */

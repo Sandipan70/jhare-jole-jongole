@@ -2,114 +2,62 @@
 
 </div>
 
-<section class="banner-sec jjj-hero" id="jjj-hero">
-    <!-- Cinematic Sundarban scene (decorative layers only) -->
-    <div class="jh-scene" aria-hidden="true">
-        <div class="jh-layer jh-sky">
-            <div class="jh-sky__glow"></div>
-            <div class="jh-cloud jh-cloud--1"></div>
-            <div class="jh-cloud jh-cloud--2"></div>
-            <div class="jh-cloud jh-cloud--3"></div>
-            <div class="jh-rays"></div>
-            <div class="jh-sun"></div>
+<section class="jjj-hero jb" id="jjj-hero" aria-label="Jhore Jole Jongole, Eco Heritage Resort, Jharkhali, Sundarbans">
+    <!-- Golden-hour river scene, drawn in layers (decorative only). The resort
+         on the far bank is the focal point. Styles: css/hero.css, motion: js/hero.js -->
+    <div class="jb-scene" aria-hidden="true">
+        <div class="jb-layer jb-far" data-px="5">
+            <div class="jb-sky"></div>
+            <!-- the low sun between the forest and the resort: its glow and soft
+                 rays breathe, it rises into place on load and sinks as you scroll -->
+            <div class="jb-sunlight"><span class="jb-glow"></span><img class="jb-rays" src="images/hero/rays.svg" alt="" width="1000" height="500" decoding="async"></div>
+            <span class="jb-sun"></span>
+            <!-- a few birds crossing the evening sky (css/hero.css) -->
+            <div class="jb-birds"><div class="jb-flock"><i></i><i></i><i></i><i></i><i></i></div><div class="jb-flock jb-flock--b"><i></i><i></i><i></i></div></div>
+            <div class="jb-water"></div>
+            <!-- the sun's light on the river: a warm band and a glittering path -->
+            <div class="jb-sunlight jb-sunlight--water"><span class="jb-sunpath"></span><span class="jb-glitter"><img src="images/hero/glitter-a.svg" alt="" width="490" height="270" decoding="async"><img src="images/hero/glitter-b.svg" alt="" width="490" height="270" decoding="async"></span></div>
+            <img class="jb-forest" src="images/hero/treeline-mid.svg" alt="" width="1920" height="330" decoding="async">
+            <span class="jb-mist"></span>
+            <img class="jb-tiger" src="images/hero/tiger.svg" alt="" width="814" height="432" loading="lazy" decoding="async">
         </div>
-        <div class="jh-layer jh-water">
-            <div class="jh-glitter"><i></i><i></i></div>
+        <div class="jb-layer jb-resort" data-px="9">
+            <img class="jb-resort__refl" src="images/hero/resort.svg?v=2" alt="" width="1000" height="400" decoding="async">
+            <div class="jb-shimmer"><i></i><i></i></div>
+            <img class="jb-resort__img" src="images/hero/resort.svg?v=2" alt="Jhore Jole Jongole resort on the riverbank at golden hour" width="1000" height="400" fetchpriority="high" decoding="async">
+            <!-- the resort flag with the logo, waving on the main roof -->
+            <div class="jb-flag"><span class="jb-flag__pole"></span><div class="jb-flag__cloth"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div></div>
         </div>
-        <div class="jh-layer jh-far">
-            <img class="jh-tl" src="images/hero/treeline-far.svg" alt="" width="1920" height="220" fetchpriority="high">
-            <img class="jh-tl jh-tl--refl" src="images/hero/treeline-far.svg" alt="" width="1920" height="220">
-        </div>
-        <div class="jh-mist jh-mist--far"></div>
-        <div class="jh-layer jh-ships">
-            <div class="jh-ship">
-                <div class="jh-ship__bob">
-                    <span class="jh-smoke"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                    <img src="images/hero/ship.svg" alt="" width="240" height="90">
-                    <img class="jh-ship__refl" src="images/hero/ship.svg" alt="" width="240" height="90">
-                </div>
+        <!-- fish: shadows gliding under the surface, and now and then one leaps (js/hero.js) -->
+        <div class="jb-layer jb-fish" data-px="12"></div>
+        <div class="jb-layer jb-river" data-px="14">
+            <div class="jb-boat">
+                <img src="images/hero/boat-dinghy.svg" alt="" width="420" height="170" loading="lazy" decoding="async">
+                <img class="jb-boat__refl" src="images/hero/boat-dinghy.svg" alt="" width="420" height="170" loading="lazy" decoding="async">
             </div>
         </div>
-        <div class="jh-layer jh-mid">
-            <img class="jh-tl" src="images/hero/treeline-mid.svg" alt="" width="1920" height="330" fetchpriority="high">
-            <img class="jh-tl jh-tl--refl" src="images/hero/treeline-mid.svg" alt="" width="1920" height="330">
+        <div class="jb-layer jb-bank" data-px="22">
+            <img src="images/hero/bank-left.svg?v=2" alt="" width="1200" height="560" loading="lazy" decoding="async">
         </div>
-        <div class="jh-layer jh-ripples">
-            <div class="jh-ripples__band"></div>
-            <div class="jh-ripples__band jh-ripples__band--b"></div>
-        </div>
-        <div class="jh-layer jh-birds"></div>
-        <div class="jh-layer jh-boats">
-            <div class="jh-boat jh-boat--far">
-                <div class="jh-boat__bob">
-                    <img src="images/hero/boat-far.svg" alt="" width="240" height="90">
-                    <img class="jh-boat__refl" src="images/hero/boat-far.svg" alt="" width="240" height="90">
-                </div>
-            </div>
-            <div class="jh-boat jh-boat--main">
-                <div class="jh-boat__bob">
-                    <span class="jh-wake"><i></i><i></i><i></i></span>
-                    <img src="images/hero/boat-dinghy.svg" alt="" width="420" height="170">
-                    <img class="jh-boat__refl" src="images/hero/boat-dinghy.svg" alt="" width="420" height="170">
-                </div>
-            </div>
-        </div>
-        <div class="jh-layer jh-bank">
-            <div class="jh-bank__inner">
-                <img class="jh-bank__refl" src="images/hero/bank-left.svg?v=2" alt="" width="1200" height="560">
-                <img class="jh-bank__img" src="images/hero/bank-left.svg?v=2" alt="" width="1200" height="560">
-                <div class="jh-tiger">
-                    <div class="jh-tiger__turn">
-                        <span class="jh-tiger__shadow"></span>
-                        <img class="jh-tiger__img" src="images/hero/tiger-rig.svg?v=3" alt="" width="400" height="200">
-                    </div>
-                </div>
-                <img class="jh-bank__front" src="images/hero/bank-front.svg" alt="" width="1200" height="560">
-            </div>
-        </div>
-        <div class="jh-layer jh-swim">
-            <div class="jh-croc">
-                <div class="jh-croc__dir">
-                    <span class="jh-croc__wake"><i></i><i></i><i></i></span>
-                    <img class="jh-croc__under" src="images/hero/croc-body.svg?v=2" alt="" width="600" height="130">
-                    <div class="jh-croc__above">
-                        <img class="jh-croc__body" src="images/hero/croc-body.svg?v=2" alt="" width="600" height="130">
-                        <img class="jh-croc__jaw" src="images/hero/croc-jaw.svg?v=2" alt="" width="600" height="130">
-                    </div>
-                    <span class="jh-croc__line"></span>
-                </div>
-            </div>
-        </div>
-        <div class="jh-layer jh-fish"></div>
-        <div class="jh-mist jh-mist--near"></div>
-        <div class="jh-layer jh-fg jh-fg--left"><img src="images/hero/fg-left.svg?v=2" alt="" width="900" height="700"></div>
-        <div class="jh-layer jh-fg jh-fg--right"><img src="images/hero/fg-right.svg?v=2" alt="" width="900" height="700"></div>
-        <div class="jh-motes"></div>
-        <div class="jh-grade"></div>
-        <div class="jh-shade"></div>
+        <span class="jb-veil"></span>
+        <!-- darkens a little as the banner zooms away on scroll -->
+        <span class="jb-shade"></span>
     </div>
 
-    <div class="container jh-content">
-        <div class="banner-content">
-            <span class="banner-spn">
-                ছোট ছুটিতে
-                সুন্দরীদের দেশে
-            </span>
-            <h1>
-                Jhore
-                Jole
-                Jongole
-            </h1>
-
-            <div class="follow-us">
-                <h4>No river can stop you from reaching us <span class="follow-span">– Drive all the
-                        way.</span> </h4>
+    <div class="jb-copy">
+        <div class="jb-copy__in">
+            <p class="jb-tag jb-anim" style="--i:0">ছোট ছুটিতে সুন্দরীদের দেশে</p>
+            <h1 class="jb-title jb-anim" style="--i:1">Jhore Jole Jongole</h1>
+            <p class="jb-sub jb-anim" style="--i:2">No river can stop you from reaching us <span>– Drive all the way.</span></p>
+            <div class="jb-cta jb-anim" style="--i:3">
+                <a href="https://reservations.hotel-spider.com/03m67c56482208c5" class="jb-btn jb-btn--gold" data-bk="hero"
+                   target="_blank" rel="noopener">Book Your Stay</a>
+                <a href="rooms.php" class="jb-btn jb-btn--line">Explore Rooms</a>
             </div>
         </div>
     </div>
-
-    <a href="#about" class="jh-scroll" aria-label="Scroll down"><span></span></a>
 </section>
+
 <section class="about-sec hp-sec hp-about" id="about" style="min-height: 600px;">
     <div class="container">
         <div class="row">
@@ -137,13 +85,45 @@
                         
                     </div>
                 </div>
+                <!-- Book Now under the About text (styles: css/booking.css .bk-inline) -->
+                <div class="bk-inline bk-inline--about" data-bk-reveal>
+                    <a class="bk-btn bk-btn--lg" href="https://reservations.hotel-spider.com/03m67c56482208c5"
+                       target="_blank" rel="noopener" data-bk="about"><span>Book Now</span><svg class="bk-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></a>
+                </div>
                 <div class="col-12">
                      <!-- <img class="lazy holi_banner" data-src="images/holi_banner.png" alt=""> -->
+                    <!-- The arch: a short tour of the resort grounds behind green heritage
+                         shutters that open when About comes into view, with two small prints
+                         beside it (a room, and Jalsaghar's arched door at night).
+                         Motion: js/home.js (aboutTour); styles: css/home.css. -->
                     <div class="bus-section">
                         <div class="bus-card">
-                            <img class="lazy" data-src="images/home/rest-10-1200.webp" alt="">
-
+                            <img class="lazy" data-src="images/home/rest-10-1200.webp" data-cap="Lakeside Evenings"
+                                 alt="Palm-lined island garden in the resort lake at dusk">
+                            <img class="hp-tour__slide" data-tour="images/home/hero/walkway-960.webp" data-cap="Lily Pond Walk"
+                                 alt="White walkway over the lily pond to the resort cottages" decoding="async">
+                            <img class="hp-tour__slide" data-tour="images/home/hero/pool-960.webp" data-cap="Swimming Pool"
+                                 alt="The resort's swimming pool with palm trees and cottages" decoding="async">
+                            <img class="hp-tour__slide" data-tour="images/home/hero/resort-960.webp" data-cap="The Resort"
+                                 alt="Resort cottages with palm trees around the pond at golden hour" decoding="async">
+                            <img class="hp-tour__slide" data-tour="images/home/hero/sunset-960.webp" data-cap="Sunset by the Pond"
+                                 alt="Sun setting over the resort pond, with palm trees and cottages" decoding="async">
+                            <div class="hp-tour__cap" aria-live="polite"><b>01</b><span>Lakeside Evenings</span></div>
+                            <span class="hp-tour__time" aria-hidden="true"><i></i></span>
+                            <span class="hp-shutter hp-shutter--l" aria-hidden="true"></span>
+                            <span class="hp-shutter hp-shutter--r" aria-hidden="true"></span>
                         </div>
+                        <figure class="hp-snap hp-snap--hall"><span class="hp-snap__in"><img src="images/home/about/hall-560.webp"
+                            alt="Jalsaghar's arched door lit up at night" width="560" height="372" loading="lazy" decoding="async"></span></figure>
+                        <figure class="hp-snap hp-snap--room"><span class="hp-snap__in"><img src="images/home/about/room-560.webp"
+                            alt="A guest room at Jhore Jole Jongole" width="560" height="420" loading="lazy" decoding="async"></span></figure>
+                    </div>
+                    <div class="hp-tour__thumbs" role="tablist" aria-label="Resort photos">
+                        <button type="button" class="is-on" role="tab" aria-selected="true" aria-label="Lakeside Evenings"><img src="images/home/hero/lake-320.webp" alt="" loading="lazy" decoding="async"></button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="Lily Pond Walk" tabindex="-1"><img src="images/home/hero/walkway-320.webp" alt="" loading="lazy" decoding="async"></button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="Swimming Pool" tabindex="-1"><img src="images/home/hero/pool-320.webp" alt="" loading="lazy" decoding="async"></button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="The Resort" tabindex="-1"><img src="images/home/hero/resort-320.webp" alt="" loading="lazy" decoding="async"></button>
+                        <button type="button" role="tab" aria-selected="false" aria-label="Sunset by the Pond" tabindex="-1"><img src="images/home/hero/sunset-320.webp" alt="" loading="lazy" decoding="async"></button>
                     </div>
                 </div>
 </section>
@@ -429,6 +409,12 @@
 
 
 
+        </div>
+
+        <!-- Book Now under the banana-leaf feast (styles: css/booking.css .bk-inline) -->
+        <div class="bk-inline" data-bk-reveal>
+            <a class="bk-btn bk-btn--lg" href="https://reservations.hotel-spider.com/03m67c56482208c5"
+               target="_blank" rel="noopener" data-bk="cuisine"><span>Book Now</span><svg class="bk-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></a>
         </div>
     </div>
 </section>

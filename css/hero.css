@@ -1,0 +1,908 @@
+/* =====================================================================
+   Homepage banner (index.php only): a calm golden-hour river scene with
+   the resort on the far bank as the focal point.
+   Every rule is scoped to the banner (.jb); nothing here touches the
+   header, the other sections or the footer. Motion: js/hero.js.
+   Palette: mangrove #1F3A2E, river teal #2F6F6A, muted gold #C9A45C,
+   off-white #F7F3EA.
+
+   Layers (back to front), each a full-size box that js/hero.js leans
+   with the mouse and zooms on scroll:
+     .jb-far     sky, sun (glow, rays, disc), birds, river, the sun's path
+                 on the water, far forest, mist, tiger
+     .jb-resort  the resort island, its reflection, shimmer and flag
+     .jb-fish    fish shadows and the leaping fish (built by js/hero.js)
+     .jb-river   the boatman's boat
+     .jb-bank    the near riverbank, bottom left
+   then the veil (shade behind the words + light black overlay), the
+   scroll shade, and the words.
+   ===================================================================== */
+
+.jjj-hero.jb {
+  --jb-green: #1f3a2e;
+  --jb-teal: #2f6f6a;
+  --jb-gold: #c9a45c;
+  --jb-white: #f7f3ea;
+  --jb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hz: 62%;                                   /* horizon line */
+  --rw: clamp(600px, 54vw, 1040px);            /* resort artwork width */
+  --rr: 2vw;                                   /* how far it runs past the right edge */
+  /* the sun sets in the notch between the far forest (which ends at about
+     51% of the width) and the low left point of the resort island, but
+     never closer than 14px to the right of the buttons (about 420px wide) */
+  --sun-x: max(min(50%, calc(100% + var(--rr) - var(--rw) * 0.98)), calc(clamp(20px, 6vw, 110px) + 420px + var(--sun-w) * 0.5 + 14px));
+  --sun-w: clamp(60px, min(6.2vw, 9.9vh), 128px);
+  /* the sun's centre: just above the treeline, so it touches the trees */
+  --sun-y: calc(var(--hz) - var(--sun-w) * 1.05);
+
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 1400px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--jb-green);
+}
+
+.jb .jb-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.jb .jb-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.jb img {
+  display: block;
+  max-width: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ---- sky ---------------------------------------------------------------- */
+.jb .jb-sky {
+  position: absolute;
+  left: -60px;
+  right: -60px;
+  top: -14%;
+  height: calc(var(--hz) + 14% + 1px);
+  background: linear-gradient(180deg,
+      #1f3a2e 0%,
+      #33493a 16%,
+      #6a6544 36%,
+      #b4844d 60%,
+      #dfa865 80%,
+      #f2c886 100%);
+}
+
+/* ---- the sun: warm glow and soft rays that breathe, and the disc ---------- */
+.jb .jb-sunlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.jb .jb-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(56% 30% at var(--sun-x) var(--sun-y), rgba(255, 222, 150, 0.8) 0%, rgba(245, 180, 90, 0.34) 30%, rgba(245, 180, 90, 0) 70%),
+    radial-gradient(28% 15% at var(--sun-x) var(--sun-y), rgba(255, 240, 200, 0.75) 0%, rgba(255, 240, 200, 0) 70%);
+  animation: jbGlow 5.5s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes jbGlow {
+  to { opacity: 0.82; }
+}
+
+/* the rays fan upwards from the sun; their fade is drawn into the picture
+   (images/hero/rays.svg), so no CSS mask has to be redrawn every frame */
+.jb .jb-rays {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 102vmax;
+  height: 51vmax;
+  margin: -51vmax 0 0 -51vmax;
+  opacity: 0.6;
+  animation: jbRays 7s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes jbRays {
+  to { opacity: 0.32; }
+}
+
+/* low over the trees: its lower edge goes behind the forest and the island */
+.jb .jb-sun {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: var(--sun-w);
+  height: var(--sun-w);
+  /* centred with margins, not `translate`: GSAP moves the sun, and it would
+     turn a translate into fixed pixels */
+  margin: calc(var(--sun-w) * -0.5) 0 0 calc(var(--sun-w) * -0.5);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fffbea 0%, #ffeec2 38%, #ffd47e 70%, rgba(255, 196, 102, 0.85) 100%);
+  /* the glow scales with the sun */
+  font-size: var(--sun-w);
+  box-shadow:
+    0 0 0.34em 0.15em rgba(255, 214, 140, 0.55),
+    0 0 0.95em 0.48em rgba(255, 190, 100, 0.3),
+    0 0 1.9em 1em rgba(255, 170, 80, 0.15);
+  will-change: transform;
+}
+
+/* ---- the river ------------------------------------------------------------ */
+.jb .jb-water {
+  position: absolute;
+  left: -60px;
+  right: -60px;
+  top: var(--hz);
+  bottom: -12%;
+  background: linear-gradient(180deg,
+      #d6a96a 0%,
+      #8c8b66 4%,
+      #4f7a6c 12%,
+      var(--jb-teal) 26%,
+      #285c56 55%,
+      var(--jb-green) 100%);
+}
+
+/* the sun's light on the water: a warm band, and a glittering path that
+   widens towards us, its sparkles flickering */
+.jb .jb-sunpath {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hz);
+  bottom: 0;
+  background: radial-gradient(40% 60% at var(--sun-x) 0%, rgba(255, 220, 150, 0.5), rgba(255, 220, 150, 0) 70%);
+}
+
+.jb .jb-glitter {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--hz);
+  width: 34%;
+  height: calc((100% - var(--hz)) * 0.78);
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  opacity: 0.8;
+  animation: jbGlitter 4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes jbGlitter {
+  to { transform: scaleX(1.08); }
+}
+
+/* two layers of sparkle dashes (images/hero/glitter-a/b.svg: the trapezoid and
+   the fade are drawn in), flickering out of step */
+.jb .jb-glitter img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: jbGlint 1.1s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+.jb .jb-glitter img + img {
+  opacity: 0.4;
+  animation: jbGlint2 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes jbGlint {
+  to { opacity: 0.3; transform: translateY(2px); }
+}
+
+@keyframes jbGlint2 {
+  from { opacity: 0.4; }
+  to { opacity: 1; transform: translateY(-2px); }
+}
+
+/* the light comes up with the sun after the page opens */
+.js .jb .jb-sunlight {
+  opacity: 0;
+}
+
+.js .jb.is-in .jb-sunlight {
+  opacity: 1;
+  transition: opacity 3s ease 0.2s;
+}
+
+/* ---- far forest (one band) with haze ------------------------------------------ */
+.jb .jb-forest {
+  position: absolute;
+  left: -60px;
+  bottom: calc(100% - var(--hz) - 2px);
+  width: calc(100% + 120px);
+  height: clamp(70px, 8.2vw, 150px);
+  object-fit: cover;
+  object-position: 30% 100%;
+  opacity: 0.8;
+  filter: saturate(0.7);
+}
+
+.jb .jb-mist {
+  position: absolute;
+  left: -60px;
+  right: -60px;
+  bottom: calc(100% - var(--hz) - 4px);
+  height: 16%;
+  background: linear-gradient(180deg, rgba(242, 200, 134, 0) 0%, rgba(242, 200, 134, 0.45) 65%, rgba(236, 196, 132, 0.62) 100%);
+}
+
+/* the tiger, small and far away, at the edge of the forest */
+.jb .jb-tiger {
+  position: absolute;
+  left: 24%;
+  bottom: calc(100% - var(--hz) + 0.4%);
+  width: clamp(34px, 2.6vw, 52px);
+  height: auto;
+  filter: saturate(0.75) brightness(0.82) contrast(0.92);
+  opacity: 0.92;
+}
+
+/* ---- the resort island (focal point) and its reflection ---------------------- */
+.jb .jb-resort__img,
+.jb .jb-resort__refl {
+  position: absolute;
+  right: calc(var(--rr) * -1);
+  width: var(--rw);
+  height: auto;
+}
+
+/* its waterline (86.5% down the artwork) sits on the horizon */
+.jb .jb-resort__img {
+  bottom: calc(100% - var(--hz) - var(--rw) * 0.054);
+}
+
+.jb .jb-resort__refl {
+  top: calc(var(--hz) - var(--rw) * 0.054);
+  transform: scaleY(-1);
+  opacity: 0.34;
+  filter: blur(1.2px);
+  -webkit-mask-image: linear-gradient(0deg, #000 14%, rgba(0, 0, 0, 0.45) 40%, transparent 72%);
+  mask-image: linear-gradient(0deg, #000 14%, rgba(0, 0, 0, 0.45) 40%, transparent 72%);
+}
+
+/* slow shimmer on the reflection: two still layers of light ripple lines, a
+   little apart, glinting in turn. Each keeps its own fixed mask and only its
+   opacity changes, so the browser reuses the masked picture every frame. */
+.jb .jb-shimmer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hz);
+  height: 32%;
+}
+
+.jb .jb-shimmer i {
+  position: absolute;
+  inset: 0;
+  background: url("../images/hero/ripples.svg") 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: radial-gradient(60% 90% at 70% 0%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  mask-image: radial-gradient(60% 90% at 70% 0%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  opacity: 0.75;
+  animation: jbShimmer 6s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+.jb .jb-shimmer i + i {
+  background-position: -140px 7px;
+  opacity: 0.15;
+  animation-name: jbShimmer2;
+}
+
+@keyframes jbShimmer {
+  to { opacity: 0.2; }
+}
+
+@keyframes jbShimmer2 {
+  to { opacity: 0.7; }
+}
+
+/* ---- the resort flag: deep green, gold edge, the logo, waving ----------------- */
+.jb .jb-flag {
+  --fw: calc(var(--rw) * 0.1);          /* cloth width */
+  --ph: calc(var(--rw) * 0.12);         /* pole height */
+  position: absolute;
+  /* x 51.2% / ridge y 152 of the 1000 x 400 artwork */
+  left: calc(100% + var(--rr) - var(--rw) + var(--rw) * 0.512);
+  bottom: calc(100% - var(--hz) - var(--rw) * 0.054 + var(--rw) * 0.4 * 0.62);
+  width: 0;
+  height: var(--ph);
+}
+
+.jb .jb-flag__pole {
+  position: absolute;
+  left: -1.75px;
+  bottom: 0;
+  width: 3.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8a6a2c, #f1d48d 45%, #a9843b);
+}
+
+.jb .jb-flag__pole::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0c2, #c9a45c 60%, #8a6a2c);
+  box-shadow: 0 0 10px rgba(255, 214, 140, 0.8);
+}
+
+.jb .jb-flag__cloth {
+  position: absolute;
+  left: 1px;
+  top: 3px;
+  display: flex;
+  width: var(--fw);
+  height: calc(var(--fw) * 0.66);
+}
+
+/* 12 strips; each shows its own slice of the flag and rises and falls a
+   little later than the one before it, so a wave runs along the cloth */
+.jb .jb-flag__cloth i {
+  --a: calc(var(--i) * 0.32px + 0.2px);
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+  background:
+    url("../images/foot-logo.png") no-repeat,
+    linear-gradient(180deg, #c9a45c 0 6%, transparent 6% 94%, #c9a45c 94%),
+    linear-gradient(160deg, #2a5a46, #1f3a2e 60%, #17302a);
+  background-size: calc(var(--fw) * 0.5) auto, var(--fw) 100%, var(--fw) 100%;
+  background-position:
+    calc(var(--fw) * 0.25 - var(--fw) / 12 * var(--i)) 50%,
+    calc(var(--fw) / -12 * var(--i)) 0,
+    calc(var(--fw) / -12 * var(--i)) 0;
+  animation: jbWave 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.16s);
+  /* a soft shadow under each strip (a filter on the cloth would be redrawn every frame) */
+  box-shadow: 0 5px 6px -4px rgba(0, 0, 0, 0.35);
+}
+
+.jb .jb-flag__cloth i:last-child {
+  box-shadow: inset -2px 0 0 #c9a45c;
+}
+
+/* light and shade travelling with the wave */
+.jb .jb-flag__cloth i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: jbWaveShade 2.6s ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+@keyframes jbWave {
+  0%, 100% { transform: translateY(calc(var(--a) * -1)); }
+  50% { transform: translateY(var(--a)); }
+}
+
+@keyframes jbWaveShade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.22; }
+}
+
+/* ---- fish (js/hero.js): shadows under the surface, a leaper with splashes ------ */
+.jb .jb-fish {
+  overflow: hidden;
+}
+
+.jb .jb-fish img,
+.jb .jb-fish .jb-splash {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+}
+
+.jb .jb-fish img {
+  height: auto;
+}
+
+/* images/hero/fish-shadow.svg is already dark and soft: no filter. Each glides
+   right to left across the river (CSS, on the GPU); js/hero.js sets --hw (the
+   banner's width), --fy (its depth), --fd / --fdl / --fwd (pace, start, wiggle) */
+.jb .jb-fish .is-shadow {
+  opacity: 0.3;
+  animation:
+    jbSwim var(--fd, 30s) linear var(--fdl, 0s) infinite backwards,
+    jbWiggle var(--fwd, 1.6s) ease-in-out infinite alternate;
+}
+
+@keyframes jbSwim {
+  from { translate: calc(var(--hw, 100vw) + 80px) var(--fy, 0px); }
+  to { translate: -120px var(--fy, 0px); }
+}
+
+@keyframes jbWiggle {
+  from { rotate: 0deg; }
+  to { rotate: 4deg; }
+}
+
+.jb .jb-splash {
+  width: 60px;
+  height: 14px;
+  margin: -7px 0 0 -30px;
+  border: 1.5px solid rgba(255, 244, 220, 0.85);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* ---- the boatman's country boat: rows slowly to the left, near the far bank ---- */
+.jb .jb-boat {
+  position: absolute;
+  left: 0;
+  top: calc(var(--hz) + 3.2%);
+  width: clamp(64px, 5.4vw, 100px);
+  transform: translateX(32vw);
+  opacity: 0;
+}
+
+.jb .jb-boat img {
+  width: 100%;
+  height: auto;
+}
+
+.jb .jb-boat__refl {
+  margin-top: -6%;
+  transform: scaleY(-1);
+  opacity: 0.18;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 70%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 70%);
+}
+
+.jb.is-in .jb-boat {
+  animation: jbRow 120s linear 0.4s infinite;
+}
+
+@keyframes jbRow {
+  0% { transform: translateX(32vw); opacity: 0; }
+  6% { opacity: 0.95; }
+  88% { opacity: 0.95; }
+  100% { transform: translateX(-8vw); opacity: 0; }
+}
+
+/* ---- birds: a small loose V, then a pair, crossing now and then ----------------- */
+.jb .jb-birds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.jb .jb-flock {
+  position: absolute;
+  left: 0;
+  top: 24%;
+  width: 90px;
+  height: 40px;
+  transform: translateX(-12vw);
+  animation: jbFlock 52s linear 3s infinite;
+}
+
+.jb .jb-flock--b {
+  top: 15%;
+  width: 50px;
+  transform: translateX(-12vw) scale(0.75);
+  animation: jbFlockB 64s linear 24s infinite;
+}
+
+@keyframes jbFlock {
+  0% { transform: translate(-12vw, 0); }
+  55%, 100% { transform: translate(112vw, -6vh); }
+}
+
+@keyframes jbFlockB {
+  0% { transform: translate(-12vw, 0) scale(0.75); }
+  50%, 100% { transform: translate(112vw, 4vh) scale(0.75); }
+}
+
+.jb .jb-flock i {
+  position: absolute;
+  width: 18px;
+  height: 8px;
+  /* the bird is a picture, not a mask: nothing to redraw as it flaps */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath fill='%231c2a22' d='M0,8.5C5,3 11,1.8 17,6.4L20,8.6L23,6.4C29,1.8 35,3 40,8.5C34.5,5.6 28.5,6 23.5,10.2L20,12.2L16.5,10.2C11.5,6 5.5,5.6 0,8.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.8;
+  animation: jbFlap 0.55s ease-in-out infinite alternate;
+}
+
+/* a loose V; each bird beats its wings at its own pace */
+.jb .jb-flock i:nth-child(1) { left: 60px; top: 14px; }
+.jb .jb-flock i:nth-child(2) { left: 40px; top: 4px; animation-duration: 0.6s; animation-delay: -0.2s; }
+.jb .jb-flock i:nth-child(3) { left: 38px; top: 26px; animation-duration: 0.5s; animation-delay: -0.35s; }
+.jb .jb-flock i:nth-child(4) { left: 16px; top: 0; width: 15px; animation-duration: 0.65s; animation-delay: -0.1s; }
+.jb .jb-flock i:nth-child(5) { left: 12px; top: 32px; width: 15px; animation-duration: 0.58s; animation-delay: -0.45s; }
+
+@keyframes jbFlap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.45); }
+}
+
+/* ---- the near riverbank (foreground, bottom left) ------------------------------- */
+.jb .jb-bank img {
+  position: absolute;
+  left: -4vw;
+  bottom: -3%;
+  width: clamp(520px, 44vw, 880px);
+  height: auto;
+}
+
+/* ---- shade behind the words and under the menu, and a light black overlay
+        that leaves the sun bright -------------------------------------------------- */
+.jb .jb-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 32, 26, 0.55) 0%, rgba(15, 32, 26, 0) 22%),
+    radial-gradient(48% 54% at 22% 42%, rgba(15, 32, 26, 0.6) 0%, rgba(15, 32, 26, 0.3) 50%, rgba(15, 32, 26, 0) 100%),
+    radial-gradient(34% 40% at var(--sun-x) var(--sun-y), rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* darkens a little as the banner zooms away on scroll (js/hero.js) */
+.jb .jb-shade {
+  position: absolute;
+  inset: 0;
+  background: #062621;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ---- the words ---------------------------------------------------------------- */
+.jb .jb-copy {
+  position: absolute;
+  /* the words sit in the sky, above the horizon */
+  inset: 0 0 calc(100% - var(--hz) + 9vh) 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 96px clamp(20px, 6vw, 110px) 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.jb .jb-copy__in {
+  max-width: min(640px, 46vw);
+  pointer-events: auto;
+}
+
+.jb .jb-tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 clamp(10px, 1.6vh, 18px);
+  font: 500 clamp(1rem, 0.85rem + 0.5vw, 1.35rem)/1.4 "Noto Serif Bengali", var(--jj-serif, serif);
+  letter-spacing: 0.02em;
+  color: var(--jb-gold);
+}
+
+.jb .jb-tag::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 44px;
+  height: 1px;
+  background: var(--jb-gold);
+}
+
+.jb .jb-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3.4rem, min(6.8vw, calc(100svh * 0.115)), 8rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: var(--jb-white);
+  text-shadow: 0 2px 30px rgba(10, 24, 19, 0.45);
+}
+
+.jb .jb-sub {
+  margin: clamp(14px, 2.2vh, 24px) 0 0;
+  max-width: 30em;
+  font: 400 clamp(0.95rem, 0.85rem + 0.35vw, 1.18rem)/1.6 var(--jj-sans, "Poppins", sans-serif);
+  letter-spacing: 0.01em;
+  color: rgba(247, 243, 234, 0.92);
+}
+
+.jb .jb-sub span {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.18em;
+  color: var(--jb-gold);
+}
+
+/* ---- buttons -------------------------------------------------------------------- */
+.jb .jb-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(22px, 3.6vh, 38px);
+}
+
+.jb .jb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 30px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font: 500 0.78rem/1 var(--jj-sans, "Poppins", sans-serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.jb .jb-btn--gold {
+  background: var(--jb-gold);
+  border-color: var(--jb-gold);
+  color: var(--jb-green);
+}
+
+.jb .jb-btn--gold:hover,
+.jb .jb-btn--gold:focus-visible {
+  background: #d8b878;
+  border-color: #d8b878;
+  color: var(--jb-green);
+  text-decoration: none;
+}
+
+.jb .jb-btn--line {
+  border-color: rgba(247, 243, 234, 0.7);
+  color: var(--jb-white);
+}
+
+.jb .jb-btn--line:hover,
+.jb .jb-btn--line:focus-visible {
+  background: var(--jb-white);
+  border-color: var(--jb-white);
+  color: var(--jb-green);
+  text-decoration: none;
+}
+
+.jb .jb-btn:focus-visible {
+  outline: 2px solid var(--jb-gold);
+  outline-offset: 3px;
+}
+
+/* ---- the words fade up once (js/hero.js adds .is-in) ------------------------------ */
+.js .jb .jb-anim {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js .jb.is-in .jb-anim {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.6s var(--jb-ease);
+  transition-delay: calc(var(--i, 0) * 0.08s);
+}
+
+/* ---- off screen: every CSS loop rests (js/hero.js adds .is-off) ------------------- */
+.jb.is-off .jb-glow,
+.jb.is-off .jb-rays,
+.jb.is-off .jb-glitter,
+.jb.is-off .jb-glitter img,
+.jb.is-off .jb-shimmer i,
+.jb.is-off .jb-boat,
+.jb.is-off .jb-flock,
+.jb.is-off .jb-flock i,
+.jb.is-off .jb-fish .is-shadow,
+.jb.is-off .jb-flag__cloth i,
+.jb.is-off .jb-flag__cloth i::after {
+  animation-play-state: paused;
+}
+
+/* ---- wide screens (1500px and up): the name on one line, and the words sit a
+        little lower, nearer the middle of the sky ------------------------------------ */
+@media (min-width: 1500px) {
+  .jb .jb-copy {
+    padding-top: 150px;
+    inset: 0 0 calc(100% - var(--hz) + 4vh) 0;
+  }
+
+  .jb .jb-copy__in {
+    max-width: none;
+  }
+
+  .jb .jb-title {
+    font-size: clamp(4.6rem, min(5vw, calc(100svh * 0.1)), 7rem);
+    white-space: nowrap;
+  }
+}
+
+/* ---- smaller computers: the sun stands a little higher, clear of the island's
+        trees, beside the buttons -------------------------------------------------- */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .jjj-hero.jb {
+    --sun-y: calc(var(--hz) - var(--sun-w) * 1.6);
+  }
+}
+
+/* ---- tablets and phones: a compact banner --------------------------------------------
+   Here the banner is only as tall as its words plus the resort strip under them
+   (no more a whole tall screen of river): the words are in the flow at the top,
+   and the horizon is measured up from the bottom:
+     --top    the island and its flag above the waterline
+     --below  the river shown under the waterline
+   The section's bottom padding makes room for both. */
+@media (max-width: 991px) {
+  .jjj-hero.jb {
+    --rw: clamp(560px, 78vw, 760px);
+    --top: calc(var(--rw) * 0.32 + 6px);
+    --below: calc(var(--rw) * 0.17 + 40px);
+    --hz: calc(100% - var(--below));
+    /* the words are at the top here: the sun keeps to the notch, above the trees */
+    --sun-x: min(50%, calc(100% + var(--rr) - var(--rw) * 0.98));
+    --sun-y: calc(var(--hz) - var(--sun-w) * 1.6);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: calc(var(--top) + 28px + var(--below));
+  }
+
+  .jb .jb-copy {
+    position: relative;
+    inset: auto;
+    display: block;
+    padding: 128px clamp(20px, 6vw, 110px) 0;
+  }
+
+  .jb .jb-copy__in {
+    max-width: min(560px, 70vw);
+  }
+
+  .jb .jb-bank img {
+    width: 52vw;
+    min-width: 0;
+  }
+
+  .jb .jb-tiger {
+    display: none;
+  }
+}
+
+/* ---- phones: the sky, the sun, the resort, the river and the words ------------------ */
+@media (max-width: 767px) {
+  .jjj-hero.jb {
+    --rw: 128vw;
+    --rr: 12vw;                    /* the main building sits in the middle */
+    --top: calc(var(--rw) * 0.28 + 6px);
+    --below: calc(var(--rw) * 0.16 + 44px);
+    /* the island fills the horizon here: the sun stands just over its trees,
+       left of the main building */
+    --sun-x: 18%;
+    --sun-y: calc(var(--hz) - var(--rw) * 0.2);
+    --sun-w: clamp(44px, 12vw, 60px);
+    padding-bottom: calc(var(--top) + 14px + var(--below));
+  }
+
+  .jb .jb-forest,
+  .jb .jb-mist,
+  .jb .jb-tiger,
+  .jb .jb-fish,
+  .jb .jb-river,
+  .jb .jb-bank {
+    display: none;
+  }
+
+  .jb .jb-veil {
+    background:
+      linear-gradient(180deg, rgba(15, 32, 26, 0.6) 0%, rgba(15, 32, 26, 0.35) 45%, rgba(15, 32, 26, 0) 62%),
+      radial-gradient(40% 22% at var(--sun-x) var(--sun-y), rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.22) 100%);
+  }
+
+  .jb .jb-copy {
+    padding: 100px 22px 0;
+    text-align: center;
+  }
+
+  .jb .jb-copy__in {
+    max-width: 100%;
+  }
+
+  .jb .jb-tag {
+    justify-content: center;
+  }
+
+  .jb .jb-tag::before,
+  .jb .jb-tag::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 28px;
+    height: 1px;
+    background: var(--jb-gold);
+  }
+
+  .jb .jb-title {
+    font-size: clamp(2.9rem, 14vw, 4rem);
+  }
+
+  .jb .jb-sub {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.92rem;
+  }
+
+  .jb .jb-cta {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .jb .jb-btn {
+    padding: 14px 18px;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+  }
+
+  .jb .jb-flag {
+    --fw: calc(var(--rw) * 0.07);
+    --ph: calc(var(--rw) * 0.08);
+  }
+
+  /* the birds cross over the island, by the sun */
+  .jb .jb-flock {
+    top: calc(var(--hz) - var(--rw) * 0.34);
+    animation-duration: 30s;
+  }
+
+  .jb .jb-flock--b {
+    display: none;
+  }
+}
+
+/* ---- reduced motion: a still picture, the boat resting, no fish or birds ----------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .jb .jb-anim,
+  .js .jb .jb-sunlight {
+    opacity: 1;
+    transform: none;
+  }
+
+  .jb .jb-glow,
+  .jb .jb-rays,
+  .jb .jb-glitter,
+  .jb .jb-glitter img,
+  .jb .jb-shimmer i,
+  .jb .jb-flag__cloth i,
+  .jb .jb-flag__cloth i::after {
+    animation: none;
+  }
+
+  .jb .jb-boat,
+  .jb.is-in .jb-boat {
+    animation: none;
+    opacity: 0.95;
+    transform: translateX(14vw);
+  }
+
+  .jb .jb-birds,
+  .jb .jb-fish {
+    display: none;
+  }
+}

@@ -2,7 +2,8 @@
    Jhore Jole Jongole — Book Now helpers (js/booking.js), every page
    ===================================================================== */
 .bk-btn,
-.bk-dock,
+.bk-bar,
+.bk-inline,
 .bk-band {
   --bk-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -79,44 +80,6 @@
 }
 
 /* ---------------------------------------------------------------------
-   Wide screens: the floating pill (bottom right)
-   --------------------------------------------------------------------- */
-.bk-pill {
-  position: fixed;
-  right: 28px;
-  bottom: 26px;
-  z-index: 950;
-  border-radius: 999px;
-  transform: translateY(calc(100% + 40px));
-  opacity: 0;
-  visibility: hidden;
-  transition: transform 0.6s var(--hp-ease, ease), opacity 0.4s ease, visibility 0s linear 0.6s;
-}
-
-.bk-pill.is-on {
-  transform: none;
-  opacity: 1;
-  visibility: visible;
-  transition: transform 0.6s var(--hp-ease, ease), opacity 0.4s ease, visibility 0s;
-}
-
-/* a slow golden ring breathing out from the pill so the eye finds it */
-.bk-pill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  animation: bk-breathe 2.8s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes bk-breathe {
-  0% { box-shadow: 0 0 0 0 rgba(252, 205, 82, 0.5); }
-  70%, 100% { box-shadow: 0 0 0 16px rgba(252, 205, 82, 0); }
-}
-
-/* ---------------------------------------------------------------------
    The "Book your stay" band before the footer
    --------------------------------------------------------------------- */
 .bk-band {
@@ -180,7 +143,7 @@
 }
 
 .bk-band__call svg,
-.bk-dock svg {
+.bk-bar__call svg {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
@@ -196,68 +159,9 @@
 }
 
 /* ---------------------------------------------------------------------
-   Phones and tablets: the dock (Call / Book Now)
+   Phones and tablets: the band stacks
    --------------------------------------------------------------------- */
-.bk-dock {
-  display: none;
-}
-
 @media (max-width: 991.98px) {
-  .bk-pill {
-    display: none;
-  }
-
-  .bk-dock {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    z-index: 950;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 8px;
-    padding: 6px;
-    border-radius: 999px;
-    background: rgba(7, 33, 29, 0.9);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(252, 205, 82, 0.35);
-    transform: translateY(calc(100% + 30px));
-    transition: transform 0.5s var(--bk-ease);
-  }
-
-  .bk-dock.is-on {
-    transform: none;
-  }
-
-  .bk-dock__call {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 46px;
-    padding: 0 20px;
-    border: 1px solid rgba(252, 205, 82, 0.45);
-    border-radius: 999px;
-    font: 600 0.72rem/1 var(--hp-sans, "Poppins", sans-serif);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: #fffaf0;
-  }
-
-  .bk-dock .bk-dock__book {
-    height: 46px;
-    padding: 0 20px;
-    font-size: 0.74rem;
-    box-shadow: none;
-  }
-
-  /* room at the end of the page so the dock never hides the last lines */
-  html.has-bk-dock body {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
-  }
-
   .bk-band__card {
     flex-direction: column;
     align-items: stretch;
@@ -269,14 +173,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk-pill::after {
-    animation: none;
+  .bk-bar__book::after,
+  .bk-bar.is-on .bk-bar__in::before,
+  .bk-bar.is-on .bk-bar__book::before {
+    animation: none !important;
   }
 
   .bk-btn,
   .bk-btn::before,
-  .bk-pill,
-  .bk-dock {
+  .bk-bar,
+  .bk-bar__in,
+  .bk-inline,
+  .bk-inline::before,
+  .bk-inline::after,
+  .bk-inline .bk-btn {
     transition-duration: 0.01ms !important;
   }
 }
@@ -291,15 +201,7 @@ body:not(:has(.jjj-hero)) .bk-band {
   padding-bottom: clamp(28px, 3vw, 48px) !important;
 }
 
-/* a size smaller: the floating pill on wide screens, and the band's button,
-   title and inner spacing */
-@media (min-width: 992px) {
-  .bk-pill .bk-btn {
-    padding: 13px 22px 13px 24px;
-    font-size: 0.7rem;
-  }
-}
-
+/* a size smaller: the band's button, title and inner spacing */
 .bk-btn.bk-btn--lg {
   padding: 16px 26px 16px 30px;
   font-size: 0.74rem;
@@ -319,5 +221,475 @@ body:not(:has(.jjj-hero)) .bk-band {
 @media (min-width: 1501px) {
   .bk-band .bk-band__title.bk-band__title {
     margin-top: 24px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   The floating booking bar (every screen size), after the banner:
+   logo and name on the left, call, then the gold Book Now.
+   A dark-glass capsule with a gold hairline; a gold light runs along its
+   top edge as it arrives, and a gleam crosses the button now and then.
+   --------------------------------------------------------------------- */
+.bk-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 950;
+  width: min(860px, calc(100vw - 40px));
+  translate: -50% 0;
+  transform: translateY(calc(100% + 40px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.8s var(--bk-ease), opacity 0.45s ease, visibility 0s linear 0.8s;
+}
+
+.bk-bar.is-on {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.8s var(--bk-ease), opacity 0.45s ease, visibility 0s;
+}
+
+.bk-bar__in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 9px 9px 10px;
+  border-radius: 999px;
+  background: linear-gradient(115deg, rgba(16, 58, 51, 0.9) 0%, rgba(9, 34, 30, 0.93) 55%, rgba(6, 24, 21, 0.95) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.7),
+    0 10px 24px -14px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(252, 205, 82, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.bk-bar__in::before {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(252, 205, 82, 0), #fccd52 50%, rgba(252, 205, 82, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bk-bar.is-on .bk-bar__in::before {
+  animation: bk-edge 1.8s 0.35s var(--bk-ease) both;
+}
+
+@keyframes bk-edge {
+  0% { opacity: 0; transform: scaleX(0.1); }
+  45% { opacity: 1; }
+  100% { opacity: 0.6; transform: scaleX(1); }
+}
+
+.bk-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bk-bar__logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1d4d45, #0a2622 75%);
+  box-shadow: inset 0 0 0 1px rgba(252, 205, 82, 0.5), 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+.bk-bar__logo img {
+  display: block;
+  width: 70%;
+  height: auto;
+}
+
+.bk-bar__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bk-bar__txt b {
+  overflow: hidden;
+  padding-bottom: 0.14em;   /* room for the J's tail (Playfair) */
+  margin-bottom: -0.14em;
+  font: 500 1.1rem/1.15 var(--hp-serif, "Playfair Display", Georgia, serif);
+  letter-spacing: 0.01em;
+  color: #fffaf0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bk-bar__txt small {
+  overflow: hidden;
+  font: 500 0.6rem/1.2 var(--hp-sans, "Poppins", sans-serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hp-honey, #fccd52);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bk-bar__call {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex: 0 0 auto;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 245, 220, 0.14);
+  font: 500 0.86rem/1 var(--hp-sans, "Poppins", sans-serif);
+  letter-spacing: 0.04em;
+  color: rgba(255, 250, 240, 0.88);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.bk-bar__call svg {
+  box-sizing: content-box;
+  padding: 11px;
+  border: 1px solid rgba(252, 205, 82, 0.45);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.bk-bar__call:hover,
+.bk-bar__call:focus-visible {
+  color: var(--hp-honey, #fccd52);
+  text-decoration: none;
+}
+
+.bk-bar__call:hover svg {
+  border-color: var(--hp-honey, #fccd52);
+  background: rgba(252, 205, 82, 0.12);
+}
+
+.bk-bar__call:focus-visible {
+  outline: 2px solid var(--hp-honey, #fccd52);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.bk-bar .bk-bar__book {
+  flex: 0 0 auto;
+  padding: 17px 28px 17px 32px;
+  font-size: 0.76rem;
+  box-shadow: 0 10px 24px -12px rgba(205, 141, 3, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* the gleam crosses the gold every few seconds while the bar is up */
+.bk-bar.is-on .bk-bar__book::before {
+  animation: bk-gleam 5.5s 1.4s ease-in-out infinite;
+}
+
+@keyframes bk-gleam {
+  0% { transform: translateX(-120%); }
+  22%, 100% { transform: translateX(120%); }
+}
+
+/* tablets: a touch tighter */
+@media (max-width: 991.98px) {
+  .bk-bar__txt small {
+    letter-spacing: 0.14em;
+  }
+}
+
+/* phones: full width, the call is a round button, the place line shortens */
+@media (max-width: 767.98px) {
+  .bk-bar {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 20px);
+  }
+
+  .bk-bar__in {
+    gap: 8px;
+    padding: 7px;
+    border-radius: 24px;
+  }
+
+  .bk-bar__brand {
+    gap: 9px;
+  }
+
+  .bk-bar__logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* narrow phones: the full name matters more than the logo */
+  @media (max-width: 429.98px) {
+    .bk-bar__logo {
+      display: none;
+    }
+
+    .bk-bar__brand {
+      padding-left: 10px;
+    }
+  }
+
+  .bk-bar__txt b {
+    font-size: 0.9rem;
+  }
+
+  .bk-bar__txt small {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  .bk-bar__where {
+    display: none;
+  }
+
+  .bk-bar__call {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .bk-bar__call span {
+    display: none;
+  }
+
+  .bk-bar .bk-bar__book {
+    gap: 8px;
+    padding: 15px 16px 15px 18px;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+
+  .bk-bar .bk-bar__book .bk-arrow {
+    width: 16px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .bk-bar__txt {
+    display: none;
+  }
+
+  .bk-bar__brand {
+    flex: 0 0 auto;
+  }
+
+  .bk-bar .bk-bar__book {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   A Book Now placed in a section (.bk-inline), between two gold rules
+   that draw outwards as it rises in (js/booking.js adds .is-wait / .is-in)
+   --------------------------------------------------------------------- */
+.bk-inline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.4vw, 34px);
+  margin-top: clamp(28px, 3.6vw, 56px);
+}
+
+.bk-inline::before,
+.bk-inline::after {
+  content: "";
+  flex: 0 1 clamp(48px, 18vw, 260px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(252, 205, 82, 0), rgba(252, 205, 82, 0.75));
+  transform-origin: 100% 50%;
+  transition: transform 1.2s var(--bk-ease) 0.15s;
+}
+
+.bk-inline::after {
+  background: linear-gradient(90deg, rgba(252, 205, 82, 0.75), rgba(252, 205, 82, 0));
+  transform-origin: 0 50%;
+}
+
+.bk-inline.is-wait::before,
+.bk-inline.is-wait::after {
+  transform: scaleX(0);
+}
+
+.bk-inline.is-wait .bk-btn {
+  opacity: 0;
+}
+
+.bk-inline.is-in::before,
+.bk-inline.is-in::after {
+  transform: none;
+}
+
+.bk-inline.is-in .bk-btn {
+  opacity: 1;
+  animation: bk-rise 0.9s var(--bk-ease) backwards;
+}
+
+@keyframes bk-rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/* a soft gold halo behind the button */
+.bk-inline .bk-btn:not(:hover):not(:focus-visible) {
+  box-shadow: 0 18px 40px -16px rgba(205, 141, 3, 0.95), 0 0 0 6px rgba(252, 205, 82, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* the About section's Book Now: left, under the words, one rule running
+   out to the right (the About layout is a grid, css/home.css) */
+.bk-inline--about {
+  justify-content: flex-start;
+  margin-top: clamp(22px, 2.6vw, 36px);
+}
+
+.bk-inline--about::before {
+  display: none;
+}
+
+.bk-inline--about::after {
+  flex-basis: clamp(60px, 12vw, 200px);
+}
+
+@media (min-width: 992px) {
+  .hp-about > .container > .row > .col-12 {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .hp-about .row > .col-12 > .col-12 {
+    grid-row: 1 / span 3;
+  }
+
+  .hp-about .bk-inline--about {
+    grid-column: 1 / 7;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hp-about .bk-inline--about {
+    order: 4;
+    justify-content: center;
+  }
+
+  .bk-inline--about::before {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Back to top (js/booking.js): a round dark-glass button, bottom right,
+   whose gold ring fills as the page is read
+   --------------------------------------------------------------------- */
+.bk-top {
+  --bk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  right: 28px;
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  z-index: 951;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(24, 70, 62, 0.95), rgba(7, 28, 25, 0.95) 75%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(252, 205, 82, 0.18);
+  color: #fffaf0;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.85);
+  transition: transform 0.6s var(--bk-ease), opacity 0.4s ease, visibility 0s linear 0.6s, bottom 0.6s var(--bk-ease), box-shadow 0.4s ease;
+}
+
+.bk-top.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: transform 0.6s var(--bk-ease), opacity 0.4s ease, visibility 0s, bottom 0.6s var(--bk-ease), box-shadow 0.4s ease;
+}
+
+.bk-top__ring {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  transform: rotate(-90deg);
+}
+
+.bk-top__ring circle {
+  fill: none;
+  stroke: rgba(255, 245, 220, 0.14);
+  stroke-width: 2;
+}
+
+.bk-top__ring .bk-top__fill {
+  stroke: #fccd52;
+  stroke-linecap: round;
+}
+
+.bk-top__arrow {
+  width: 12px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s var(--bk-ease);
+}
+
+.bk-top:hover {
+  color: #fccd52;
+  box-shadow: 0 22px 40px -16px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(252, 205, 82, 0.4);
+}
+
+.bk-top:hover .bk-top__arrow {
+  transform: translateY(-3px);
+}
+
+.bk-top:focus-visible {
+  outline: 2px solid #fccd52;
+  outline-offset: 3px;
+}
+
+/* the booking bar is centred (860px wide): where the screen is too narrow
+   for both side by side, the button stands just above the bar */
+@media (max-width: 1079.98px) {
+  html.bk-bar-on .bk-top {
+    bottom: calc(18px + 72px + 14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .bk-top {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+  }
+
+  html.bk-bar-on .bk-top {
+    bottom: calc(10px + 58px + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-top,
+  .bk-top.is-on {
+    transition-duration: 0.01ms;
   }
 }

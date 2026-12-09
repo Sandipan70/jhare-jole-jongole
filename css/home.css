@@ -1726,3 +1726,375 @@ html.hp-wait .footer {
 .hp-sec .room_dtls.hp-room-link .slider-nav .slick-slide {
   cursor: pointer;
 }
+
+/* =====================================================================
+   About: a short tour of the resort in the arch (js/home.js aboutTour)
+   - the arch holds five photos of the grounds: a slow crossfade with a
+     gentle zoom, the place's name and a gold timer line at its foot;
+   - green heritage shutters (like the resort's own windows) open onto it
+     the first time About comes into view;
+   - two small prints beside it, a round one of a room and a tilted one of
+     Jalsaghar's arched door at night, float gently;
+   - round thumbnails under the arch pick a photo.
+   Before js/home.js builds the section, only the first photo shows.
+   ===================================================================== */
+.hp-about .bus-card::after {
+  z-index: 3;                       /* the foot shade stays above the photos */
+}
+
+.hp-about .bus-card .hp-tour__slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  opacity: 0;
+}
+
+.hp-about .bus-card .hp-tour__slide[data-cap="Lily Pond Walk"] { object-position: 56% 50%; }
+.hp-about .bus-card .hp-tour__slide[data-cap="Swimming Pool"] { object-position: 38% 50%; }
+.hp-about .bus-card .hp-tour__slide[data-cap="The Resort"] { object-position: 40% 50%; }
+.hp-about .bus-card .hp-tour__slide[data-cap="Sunset by the Pond"] { object-position: 58% 50%; }
+
+/* the place's name and the timer line, at the foot of the arch */
+.hp-tour__cap,
+.hp-tour__time {
+  display: none;
+}
+
+.hp-tour-on .hp-tour__cap {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 56px 26px 28px;
+  overflow: hidden;
+  background: linear-gradient(0deg, rgba(6, 22, 19, 0.82) 0%, rgba(6, 22, 19, 0.45) 55%, rgba(6, 22, 19, 0) 100%);
+  pointer-events: none;
+}
+
+.hp-tour__cap b,
+.hp-tour__cap span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hp-tour__cap b {
+  font: 500 1.05rem/1 var(--hp-serif);
+  letter-spacing: 0.04em;
+  color: var(--hp-honey);
+}
+
+.hp-tour__cap span {
+  font: italic 500 clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem)/1.2 var(--hp-serif);
+  color: #fffaf0;
+}
+
+.hp-tour-on .hp-tour__time {
+  position: absolute;
+  z-index: 5;
+  left: 26px;
+  right: 26px;
+  bottom: 16px;
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 245, 220, 0.22);
+}
+
+.hp-tour__time i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--hp-gold), var(--hp-honey));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ---- the green heritage shutters (shown only while they open) ---- */
+.hp-shutter {
+  display: none;
+}
+
+.hp-shut .hp-shutter {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  bottom: 0;
+  display: block;
+  width: 50%;
+  background:
+    repeating-linear-gradient(180deg,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      rgba(0, 0, 0, 0) 1px 9px,
+      rgba(8, 28, 22, 0.5) 9px 11px),
+    linear-gradient(90deg, #2c5546 0%, #3d6c59 50%, #2c5546 100%);
+  box-shadow: inset 0 0 0 7px #24463a, inset 0 0 0 8px rgba(201, 164, 92, 0.65);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.hp-shutter--l {
+  left: 0;
+  transform-origin: 0 50%;
+}
+
+.hp-shutter--r {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+/* a small brass handle on each inner edge */
+.hp-shut .hp-shutter::after {
+  content: "";
+  position: absolute;
+  top: 54%;
+  width: 7px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f1d48d, #a9843b);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.hp-shutter--l::after { right: 9px; }
+.hp-shutter--r::after { left: 9px; }
+
+/* ---- two small prints beside the arch ---- */
+.hp-snap {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hp-snap__in {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  background: #fffdf5;
+  box-shadow: 0 26px 44px -24px rgba(8, 40, 35, 0.65), 0 0 0 1px rgba(205, 141, 3, 0.28);
+  transition: opacity 0.9s ease, scale 1.1s var(--hp-ease);
+  animation: hp-snapfloat 7s ease-in-out infinite alternate;
+  animation-play-state: var(--hp-ps, running);
+}
+
+.hp-snap__in img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Jalsaghar at night: a tilted print over the gold sun, top left */
+.hp-snap--hall {
+  left: -9%;
+  top: 9%;
+  width: 31%;
+  aspect-ratio: 4 / 5;
+}
+
+.hp-snap--hall .hp-snap__in {
+  rotate: -6deg;
+  border-radius: 4px;
+  animation-duration: 8.5s;
+  animation-delay: -3s;
+}
+
+.hp-snap--hall img {
+  border-radius: 2px;
+  object-position: 50% 40%;
+}
+
+/* a room: a round print, lower left, over the gold outline */
+.hp-snap--room {
+  left: -13%;
+  bottom: 25%;
+  width: 37%;
+  aspect-ratio: 1;
+}
+
+.hp-snap--room .hp-snap__in,
+.hp-snap--room img {
+  border-radius: 50%;
+}
+
+.hp-snap--room .hp-snap__in {
+  box-shadow: 0 26px 44px -24px rgba(8, 40, 35, 0.65), 0 0 0 1px rgba(205, 141, 3, 0.28), 0 0 0 7px rgba(205, 141, 3, 0.16);
+}
+
+@keyframes hp-snapfloat {
+  from { translate: 0 0; }
+  to { translate: 0 -10px; }
+}
+
+/* they wait (hidden) once the section is built, until the shutters open */
+.hp-snaps-wait .hp-snap__in {
+  opacity: 0;
+  scale: 0.82;
+}
+
+/* ---- round thumbnails under the arch ---- */
+.hp-tour__thumbs {
+  display: none;
+}
+
+.hp-tour-on .hp-tour__thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 440px;
+  margin: 26px 0 0 auto;
+  padding-left: 22px;              /* under the arch (its outline sits down-left) */
+}
+
+.hp-tour__thumbs button {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  padding: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.35s ease, transform 0.45s var(--hp-ease);
+}
+
+.hp-tour__thumbs button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(205, 141, 3, 0.4);
+  transition: box-shadow 0.35s ease;
+}
+
+.hp-tour__thumbs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hp-tour__thumbs button:hover {
+  opacity: 0.9;
+}
+
+.hp-tour__thumbs button.is-on {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.hp-tour__thumbs button.is-on::after {
+  box-shadow: inset 0 0 0 2px var(--hp-gold), 0 10px 20px -10px rgba(8, 40, 35, 0.6);
+}
+
+.hp-tour__thumbs button:focus-visible {
+  outline: 2px solid var(--hp-gold);
+  outline-offset: 2px;
+}
+
+/* ---- smaller screens: the arch is centred, the prints tuck in ---- */
+@media (max-width: 991.98px) {
+  .hp-tour-on .hp-tour__thumbs {
+    max-width: 340px;
+    margin: 20px auto 0;
+    gap: 8px;
+  }
+
+  .hp-tour__thumbs button {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hp-snap--hall {
+    left: -3%;
+    top: 7%;
+    width: 30%;
+  }
+
+  .hp-snap--room {
+    left: -5%;
+    bottom: 24%;
+    width: 34%;
+  }
+
+  .hp-tour-on .hp-tour__cap {
+    padding: 46px 20px 24px;
+  }
+
+  .hp-tour-on .hp-tour__time {
+    left: 20px;
+    right: 20px;
+    bottom: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hp-tour__thumbs button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-snap__in {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* smooth: the photos zoom and the timer line grows on their own GPU layers, so
+   neither repaints the section on every frame */
+.hp-tour-on .bus-card img,
+.hp-tour__time i {
+  will-change: transform;
+}
+
+/* the tour's slow zoom and its timer line run as CSS animations (on the GPU);
+   js/home.js only switches the classes. They rest with the section (--hp-ps). */
+.hp-tour-on .bus-card img.is-zin {
+  animation: hp-tourin 8.3s linear both;
+  animation-play-state: var(--hp-ps, running);
+}
+
+.hp-tour-on .bus-card img.is-zout {
+  animation: hp-tourout 8.3s linear both;
+  animation-play-state: var(--hp-ps, running);
+}
+
+.hp-tour__time i.is-run {
+  animation: hp-tourtime 5.5s linear forwards;
+  animation-play-state: var(--hp-ps, running);
+}
+
+@keyframes hp-tourin {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes hp-tourout {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+@keyframes hp-tourtime {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-tour-on .bus-card img.is-zin,
+  .hp-tour-on .bus-card img.is-zout,
+  .hp-tour__time i.is-run {
+    animation: none;
+  }
+}

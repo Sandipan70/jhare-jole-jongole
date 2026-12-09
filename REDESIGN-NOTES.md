@@ -26,7 +26,7 @@ Do not upload this file to the live server (it sits in the web root only for loc
 
 ## 0. Standing rules (from the user, apply to everything)
 
-- DO NOT touch the hero banner: `.jjj-hero`, its CSS in `css/redesign.css`, its JS/GSAP in `js/redesign.js`. Not even for performance.
+- The hero banner (2026-12-09, latest): a calm golden-hour scene with an ILLUSTRATED resort as the focal point (`.jjj-hero.jb`, css/hero.css v6, js/hero.js v3 vanilla, images/hero/resort.svg). See "Banner v3" at the end. js/redesign.js is no longer loaded. Change it only when the user asks.
 - Do not change PHP logic or backend (form actions, input names, PHP vars, DB, URLs).
 - Keep existing content: no new text, no fake reviews or ratings. Keep the colour palette (forest green, teal, gold `#cd8d03`, honey `#fccd52`, cream `#fffff2`).
 - Do not change existing image paths unless needed. Optimised copies go in `images/home/`, originals stay (lightbox links point to the originals).
@@ -338,3 +338,209 @@ At 4× slowdown Lenis removes the big hitches but costs more per frame.
 - redesign.js v12: ship/croc/birds/fish/motes built 40ms apart (nextPart) instead of one long frame.
 - Homepage loader: layouts/loader.php (included from header.php on index.php only), once per session; redesign.js calls jjjLoaderClose() and starts the intro after window.jjjLoader resolves. MIN 2300ms / MAX 5000ms. It costs Speed Index; shorten MIN if PSI needs it.
 - Pass 3: About photo -> images/home/rest-10-1200.webp (was a 404 KB jpeg loaded at start); banquet background not loaded while html.hp-wait; Noto Serif Bengali loaded as a text= subset (banner line only); .htaccess mod_deflate block. PSI desktop was 83 before this pass.
+
+## Photo banner (2026-12-09)
+
+The user: "amader main priority holo resort ta highlights kora ... banner e resort ta dekha ... banner ta aro attractive kor". The client liked the site but wants the resort itself shown more. The user picked "Full photo banner" over keeping the illustration.
+
+- Markup: `index.php` top, `section#jjj-hero.jjj-hero.jjj-hero--photo`. Six `.jh-slide` figures, then the same copy (Bengali line, h1, tagline), plus `.jh-cta` (Book Now with `data-bk="hero"` for GTM, View Gallery) and `.jh-nav` (counter, caption, 6 thumbnails with a timer line).
+- Photos: `images/home/hero/{resort,pool,walkway,lake,heritage,sunset}-{1600,960,320}.webp`, made from `recent/rest-4`, `gallery/main-pool`, `banq-16`, `recent/rest-10`, `recent/rest-12`, `recent/rest-6` (quality ~0.75). Sources are only 1600px wide, so there is no 2400 size.
+- Only the first photo is in the HTML (`fetchpriority=high`, preloaded from `layouts/header.php` on index.php only). The others use `data-srcset`, and the thumbnails `data-src`; `js/hero.js` loads them after the intro starts.
+- CSS: `css/hero.css` (index.php only, after redesign.css). Copy bottom-left, lined up with the menu `.container` (max 1490px) via `--hx`. Below 992px the Call/Book Now dock is fixed at the bottom: `--dock` lifts the bar above it and the hero's own Book Now is hidden there (the dock and the menu have it). Phones: thumbnails become thin timer bars.
+- JS: `js/hero.js` replaces `js/redesign.js` in `layouts/footer.php`. It does the loader handshake (`jjjLoaderClose` / `jjjLoader`), the intro, Ken Burns plus a 1.6s crossfade (6.5s per photo), the timer line, thumbnails, arrow keys, swipe, and pointer drift. It pauses off screen or when the tab is hidden. Desktop pin is `+=85%`, which `riseOverHero()` in `js/home.js` depends on. Reduced motion: still photos, the thumbnails still switch, no pin.
+- Testing without Node: VS Code's Electron runs as Node: `ELECTRON_RUN_AS_NODE=1 "/e/Software installation/Microsoft VS Code/Code.exe" shot.js <w> <h> <out> <waitMs> [mobile] [js] [url]` (a small CDP script, no puppeteer). Chrome is in `C:/Program Files (x86)/Google/Chrome/Application/`. Headless runs GSAP at about half speed, so wait longer.
+- Not committed or pushed.
+
+## Floating booking bar + Book Now in Aranyer Ahar (2026-12-09)
+
+The user: "akta book now button 'Aranyer Ahar' ei section e hbe", and "banner er por ... sundor design er book now screen er niche float korbe ... jemon premium site e".
+
+- **The floating bar replaces the old pill (desktop) and dock (phones).** It is `.bk-bar`, made in `js/booking.js` v5 with CSS in `css/booking.css` v12.
+  - Every screen size. It appears once the first screen has been scrolled past (`> 0.85 × innerHeight`), so it never sits over the homepage banner.
+  - It steps aside near the band and the footer, and while the phone menu (`html.nav-open`) or a lightbox is open. `html.bk-bar-on` is set while it is shown.
+  - Contents: the logo in a gold ring, "Jhore Jole Jongole" with "Eco Heritage Resort · Jharkhali, Sundarbans" (the place part is `.bk-bar__where`, hidden on phones), a call button (the footer's tel; the number is hidden on phones), and the gold Book Now (`data-bk="floating"`).
+  - A gold light runs along its top edge when it arrives, and a gleam crosses the button every 5.5s.
+  - Below 430px the logo is hidden so the full name fits. Below 360px the name is hidden too.
+  - `html.has-bk-dock` no longer exists. `css/hero.css` v3 no longer hides the banner's Book Now on phones.
+- **Aranyer Ahar:** `index.php` has a `.bk-inline[data-bk-reveal]` after the cuisine `.row`, holding a `bk-btn bk-btn--lg` with `data-bk="cuisine"`. It sits centred under the banana leaf, between two gold rules that draw outwards as the button rises in (booking.js adds `.is-wait` / `.is-in`). It can be reused in other sections.
+- **Banner on phones and tablets** (not pinned there): `--dock: clamp(30px, 5vw, 46px)` keeps the photo bar above the About wave (`.hp-seam`).
+- Not committed or pushed.
+- About (2026-12-09): `.bk-inline.bk-inline--about` (`data-bk="about"`) after the About text. On desktop it is grid row 3 under the words: the grid is `auto auto 1fr` and the photo arch spans 3 rows, both rules in `css/booking.css` v13. Below 992px it comes after the text (`order: 4`), centred.
+- Back to top (2026-12-09): `.bk-top` is made in `js/booking.js` v6, with CSS in `css/booking.css` v14. It is on every page.
+  - A round dark-glass button at the bottom right. It shows past the first screen and hides while the phone menu or a lightbox is open.
+  - Its gold SVG ring fills with how far down the page you are.
+  - Click scrolls to the top: `jjjLenis.scrollTo(0, {duration: 1.6})`, or native scrolling with reduced motion. Focus then moves to the header's first link.
+  - Below 1080px, while the bar is shown (`html.bk-bar-on`), it moves up to sit above the booking bar.
+
+## Banner: scene + resort window (2026-12-09, replaces the full photo banner)
+
+The user: "banner ta ami chaichi ager screen thakuk, animation kichu kom ... bt resort tao focus pak ... premium & professional combination". So the illustrated Sundarban scene is back, and the resort is "seen across the river" through a window.
+
+- **Markup** (`index.php`): the original scene markup from git, minus the croc (`.jh-swim`), `.jh-fish` and `.jh-motes`. The section is `.jjj-hero.jjj-hero--combo`. Added: `.jh-window` (outside `.jh-scene`) and `.jh-cta` (Book Now `data-bk="hero"` and View Gallery) under the tagline.
+- **The window:** a gold arch (4:5) bottom right, with a second offset gold arch line (like About) and a warm glow under it. Inside are the 6 resort photos (`images/home/hero/*-960/1600.webp`), a caption ("01 — 06 · name"), a gold time line, and dots under it.
+  - Size: `--win-w: clamp(230px, min(24vw, hh × 0.4), 420px)`. Tablet 30vw. Phone `min(50vw, 220px)` at the right.
+- **`js/redesign.js` v17** (file now LF):
+  - Parts are ship + one flock of birds; phones get the ship only. No croc, fish or motes.
+  - The intro fades in `.jh-cta` (2.05s) and the window (1.3s), then dispatches `jjj:hero-in` (2.4s).
+  - On scroll the window fades up (`fromTo` at 0.01, `immediateRender: false`).
+  - Swim/fish references are removed from the scroll and pointer code.
+- **`js/hero.js` v2:** only the window: lazy-load, Ken Burns plus crossfade (6s), time line, dots, keys, swipe, and pause off screen. Starts on `jjj:hero-in` (fallback 9s). Reduced motion: still, the dots still switch.
+- The preload in `header.php` is now `resort-960.webp`.
+- The full-photo version is backed up in the scratchpad (`*.bak-photo*`) and in git history once committed.
+
+## Banner v3: calm scene, illustrated resort (2026-12-09, replaces "scene + resort window")
+
+The user pasted a brief and said "lets try this". The brief:
+- Change the banner only; keep the layered SVG style.
+- Remove the croc, the ship and the extra boats. Keep one country boat. The tiger becomes a small, distant silhouette.
+- Three layers: far forest, river, near bank.
+- An illustrated resort as the focal point, at golden hour.
+- Minimal motion: a water shimmer, the boat drifting across once, gentle parallax, and the text fading up once in about 0.6s. Respect reduced motion.
+- H1 in Cormorant Garamond.
+- Buttons "Book Your Stay" (solid muted gold) and "Explore Rooms" (outline, rooms.php).
+- Palette #1F3A2E / #2F6F6A / #C9A45C / #F7F3EA.
+- Phones show only the resort, the river and the text, at 85vh.
+
+What was built:
+- **Markup** (`index.php`): `section#jjj-hero.jjj-hero.jb`.
+  - Layers, each with a `data-px` mouse depth:
+    - `.jb-far`: sky and sun, the water, `treeline-mid.svg` as a hazy far forest band, mist, and `tiger.svg` as a dark silhouette.
+    - `.jb-resort`: `resort.svg` plus a flipped, blurred reflection and the `ripples.svg` shimmer.
+    - `.jb-river`: `boat-dinghy.svg` plus its reflection.
+    - `.jb-bank`: `bank-left.svg`.
+  - Then `.jb-veil`, and `.jb-copy` holding `.jb-tag`, `h1.jb-title`, `.jb-sub` and `.jb-cta`, each `.jb-anim` with `--i`.
+  - The old `.banner-sec`, `.banner-content` and `.follow-us` classes are not used, so the legacy styles don't apply.
+- **`images/hero/resort.svg`** (~22 KB, viewBox 1000×400, waterline at y=346 = 86.5%):
+  - Content: a heritage main building (terracotta hip roof, teal band, arched glowing windows, portico), a left wing, two cottages, a teal two-storey block, palms, lamps, a stone ghat and a jetty.
+  - Generated by `mkresort.js` in the scratchpad (seeded random). Change the script and rerun it rather than hand-editing the file.
+- **CSS:** `--hz` is the horizon (62% desktop, 64% tablet, 74% phone) and `--rw` the resort width.
+  - The resort's bottom is `calc(100% - hz - rw*0.054)` so its waterline sits on the horizon.
+  - The copy box is `inset: 0 0 calc(100% - hz + 9vh) 0` (above the horizon).
+  - Phones hide the forest, mist, tiger, boat and bank.
+- **JS:**
+  - Waits for the visible images and the Cormorant font, then `jjjLoaderClose()` → `jjjLoader` → `.is-in` (the text fades up and the boat drifts 22vw→50vw over 60s, once).
+  - Parallax: mouse lean `data-px` px, scroll sink `y*(0.22 - d*0.008)`, copy `y*0.1`.
+  - `.is-off` pauses the CSS animations off screen.
+  - Reduced motion: no parallax and no animation; the boat rests at 50vw.
+- **Fonts:** Cormorant Garamond 500 and italic 500 (Google Fonts, non-blocking, index.php only). The resort.svg preload replaces the webp preload.
+- No pin any more: `riseOverHero()` in home.js gets lift 0, which is fine.
+- The About section's `.hp-seam` (wave and mist) still rises over the banner's last ~300px, as before.
+- Backups in the scratchpad: `*.bak-combo` (the window version) and `*.bak-photo*` (the full-photo version).
+- **Real photo on the right (2026-12-09).** The user: "dan dike banq-16.jpeg ei resort r image ta dile kmn lagbe".
+  - `.jb-photo` (`walkway-1600/960.webp`, the optimised banq-16) replaces the drawn resort and its reflection/shimmer in `.jb-resort`.
+  - Size and place: `--pw: clamp(640px, 62vw, 1200px)`. The cottages' base (42% down the photo) sits on `--hz`.
+  - Its edges fade into the painting: left 0→30% and top/bottom, using an intersected mask.
+  - Light grade: `sepia(.12)`.
+  - The sun is now only a soft glow (a disc showed through the faded edge). The tiger moved to 29%, and the boat drifts 22→36vw.
+  - Phones: 150vw, centred under the words.
+  - `resort.svg` is kept on disk. The preload in `header.php` is now `walkway`. Backup: `*.bak-v3`.
+- **Round 2 (2026-12-09)**, all in `css/hero.css` v9 (appended block) plus a `.jb-birds` div in `.jb-far`:
+  1. A light black overlay (`rgba(0,0,0,.22)`) as the bottom layer of `.jb-veil`.
+  2. The tiger is now in colour, small (34–52px), at the forest edge at 24%, slightly hazy.
+  3. The boat is distant and small (56–86px) at `hz + 2.2%`. It rows right→left (`jbRow`: 52vw → -10vw over 170s), fading in and out, and loops.
+  4. Birds:
+     - a flock of 5 (`jbFlock`, 52s) and a pair (`jbFlockB`, 64s) crossing left→right;
+     - the wings are CSS-mask shapes, and each flaps (`jbFlap`) at its own pace;
+     - they pause with `.is-off`. Reduced motion: no birds, and the boat rests at 30vw.
+- **Back to the drawn resort, plus a flag (2026-12-09).** The user: "actual resort na diye ... ager resort ta de; resort er upore flag e logo thakbe, flag ta urbe".
+  - `.jb-photo` was removed. `resort.svg`, its reflection and the shimmer are back, and the preload is `resort.svg` again.
+  - `.jb-flag` sits on the main ridge, at artwork x 51.2% / y 152 (`--rr` is the resort's right overhang: 2vw, or 30vw on phones).
+  - The pole is gold with a glowing finial. The cloth is 12 strips (`--i`), each showing its slice of a deep-green flag with a gold edge and `foot-logo.png`.
+  - `jbWave` (translateY, amplitude grows toward the free end, delay `-0.16s × i`) plus `jbWaveShade` give the wave. It pauses with `.is-off`; reduced motion stops it.
+  - Flag size: `--fw = rw × 0.1`; phones `0.07`, with `--hz: 78%`.
+  - Short phones (max-height 780px) get tighter copy so the flag clears the buttons.
+  - The sun disc is back at 70%. css/hero.css is v14.
+- **Middle seam fixed (2026-12-09).** The user: "majher jayga ta thik meleni ... 2toi complete lagbe half half na".
+  - `resort.svg` v2 (from `mkresort.js`): the left end tapers into a low point of land, with reeds at the tip. Crowns shrink and drop toward the ends, and the tree mass slopes down. The left cottage and palm moved right.
+  - The horizontal fade mask on `.jb-resort__img` is removed, so the resort reads as a whole island beside the painted river.
+  - `css/hero.css` v15. `resort.svg?v=2` in `index.php` and the preload.
+
+## Banner: the old sun, fish and scroll zoom back + compact tablet/phone (2026-12-09)
+
+The user: "mach and sun ta ager effect ta chai ... smooth; scroll korle ager ta jemon zoom hochilo ... about us ... opor diye jache sei rokom smooth chai". Then: "complete it and tab and mobile e jeno height besi na hoy compact hbe".
+
+- **css/hero.css (v20).** Rewritten in one piece; the accumulated override blocks are gone.
+  - **The sun** (`.jb-far`, all in banner-box coordinates), ported from the original `redesign.css`:
+    - `.jb-sunlight` > `.jb-glow` (radial, breathing `jbGlow` 5.5s) + `.jb-rays` (repeating-conic rays clipped to the upper half, breathing `jbRays` 7s);
+    - the disc `.jb-sun` (layered glow box-shadow in `em` of `--sun-w`);
+    - on the water `.jb-sunlight--water` > `.jb-sunpath` (warm band) + `.jb-glitter` (trapezoid of flickering sparkle lines: `jbGlitter`, `jbGlint`, `jbGlint2`);
+    - both `.jb-sunlight` fade in on `.is-in`.
+  - **Where the sun is:**
+    - `--sun-x = max(min(50%, island tip), copy edge + 420px + w/2 + 14px)`: the notch between the far forest (ends at ~51%) and the island's low point, but clear of the buttons.
+    - `--sun-y = hz - 1.05w`: just above the treeline. It is `hz - 1.6w` at 992–1199px and on tablets. Phones use `--sun-x: 18%` and `--sun-y: hz - rw*0.2`.
+    - The disc is centred with MARGINS, not `translate`: GSAP 3.13 converts the CSS `translate` property into fixed px.
+    - The black overlay in `.jb-veil` is now a radial that stays clear around the sun.
+  - **Fish CSS:** `.jb-fish` layer, `.is-shadow` (`brightness(0) blur(1px)`), `.jb-splash` rings.
+  - **`.jb-shade`:** a scroll darkening element.
+  - **Compact tablet/phone (≤991px):**
+    - `height: auto`. The words `.jb-copy` are in the flow at the top.
+    - The section's `padding-bottom` = `--top` (island + flag above the waterline) + gap + `--below` (river under it), and `--hz: calc(100% - var(--below))`.
+    - Tablets: rw `clamp(560, 78vw, 760)`, top `rw*.32+6`, below `rw*.17+40`.
+    - Phones: rw 128vw, rr 12vw (the main building centred), top `rw*.28+6`, below `rw*.16+44`.
+    - Heights now: 390×844 → 653px (was 717), 820×1180 → 749px (was 1180).
+    - The old "short phones" block was removed (the flow layout can't collide).
+- **js/hero.js (v5)** now uses GSAP + ScrollTrigger (already on the page):
+  - It builds the scroll right away, so `home.js` `riseOverHero()` finds the pin at load.
+  - **Desktop:** pin `+=85%`, scrub 1; mobile/tablet: no pin, end `bottom top`, scrub .6. `invalidateOnRefresh`.
+  - **The zoom** has its vanishing point at the sun on the horizon (`transformOrigin` from `sun.offsetLeft`/`water.offsetTop`, re-aimed on `refreshInit`). Layer scales: far 1.06, resort 1.14, fish 1.22, river 1.2, bank 1.32 (+ x -8%, y +5%). The sun sinks `yPercent 35`, the copy lifts `yPercent -30` and fades, the shade goes to .5 (.35 small screens).
+  - **Intro:** the sun rises `y 90 → 0` over 3.6s; the mouse lean uses `quickTo` x/y (`data-px`).
+  - **Fish** (not on phones): 3 shadows glide right→left, plus a leaper with 2 splash rings every 6–11s. The lanes are fractions of the river below `water.offsetTop`, so they work at any banner height.
+  - **Rest:** loops pause off screen or when the tab is hidden; CSS loops get `.is-off`. Reduced motion: no pin, zoom, fish or pointer; a still sun.
+- Verified (headless): pin present, About rise -574px at 1440×900, About top 861→631→401 at scroll 230/460/690. No JS errors on index or the inner pages.
+- Backups in the scratchpad: `hero.css.bak-flag`, `hero.js.bak-flag` (before this round).
+- **Wide screens (2026-12-09).** The user: "banner heading ta 1500px er oporer screen e ak line e kor and boddo upore ache ota ektu niche hbe".
+  - The `@media (min-width: 1500px)` block in `css/hero.css` (v21) holds it:
+    - the title is on one line (`nowrap`), at `clamp(4.6rem, min(5vw, 10svh), 7rem)`;
+    - `.jb-copy__in` has no max-width;
+    - the copy box is `padding-top: 150px`, bottom `hz - 4vh`, so the words sit lower.
+  - Checked at 1536, 1920 and 2560: the title stays clear of the sun and the island.
+
+## About: resort tour in the arch, heritage shutters, two prints (2026-12-09)
+
+The user: "banner er porer section about us ta akn valo ache, ami chaichi aro resort related kono pic ba creative kichu dekha".
+
+- **Markup** (`index.php`, About right column), inside `.bus-section` > `.bus-card`:
+  - the original first img (`rest-10-1200.webp`, now with `data-cap` "Lakeside Evenings" and an alt);
+  - four `.hp-tour__slide` imgs with `data-tour` (loaded by JS when needed): walkway, pool, resort, sunset, from `images/home/hero/*-960.webp`;
+  - the caption `.hp-tour__cap` (b = number, span = name) and the timer `.hp-tour__time i`;
+  - two `.hp-shutter` panels (`--l`, `--r`).
+- **Beside the card**, in `.bus-section`: `figure.hp-snap--hall` (`images/home/about/hall-560.webp`, from rest-23, Jalsaghar's arched door at night) and `figure.hp-snap--room` (`room-560.webp`, from rest-1). Each has an inner `.hp-snap__in` (frame, float and tilt are all on the inner element, so GSAP never touches CSS `translate`/`rotate` there).
+- **After `.bus-section`:** `.hp-tour__thumbs` (5 round buttons using the `-320.webp` images).
+- **css/home.css v33** (end of file):
+  - slides are absolute with per-photo `object-position`, and `.bus-card::after` gets z 3;
+  - the caption, timer and thumbnails show only with `.hp-tour-on`, the shutters only with `.hp-shut`; `.hp-snaps-wait` hides the prints until the shutters open;
+  - the shutters are louvres from a repeating gradient, with a gold inner frame and brass handles (`::after`);
+  - the prints: hall at top -9%/9%, width 31%, tilted -6°; room as a circle, left -13%, bottom 25%, width 37%; both float (`hp-snapfloat`, paused through `--hp-ps`).
+  - Small screens: thumbnails 46px, prints tucked in.
+- **js/home.js v68:**
+  - In `buildAbout`, `aboutTour(sec)` is created before `liveZone` and live-toggled by its `extra` callback.
+  - The arch reveal is now: `.hp-shut` + `.hp-snaps-wait` → shutters `rotationY ∓104` (`transformPerspective` 900) → hidden; the photo settles from scale 1.2; the prints come up at 0.95s; the tour starts in `onComplete`. The old clip-path reveal is kept as the fallback when there are no shutters.
+  - Desktop parallax: hall y 46→-46, room -24→30 (scrubbed on the section).
+  - `aboutTour`: HOLD 5.5s, FADE 1.4s, a zoom that alternates in and out, captions swap (y ±70%), thumbnails and arrow keys pick a photo, and it pauses off screen. Reduced motion: no shutters, no autoplay, the thumbnails switch instantly.
+
+## Smoothness pass: banner + About (2026-12-09)
+
+The user: "2to section jeno smooth hoy eta dekhe ne". The measuring tools are in the scratchpad: `trace.js` (CDP trace summary), `prof.js` / `prof2.js` (JS profile plus the callers of forced layout reads), and frame stats measured with an inline rAF recorder through `shot.js`.
+
+- **Found:**
+  - **GPU render passes** from CSS masks, filters and clip-path on animated things: the 150vmax masked conic rays, the masked/clipped glitter and its masked children, the moving masked shimmer, the blur/brightness filter on the fish shadows, a drop-shadow filter on the waving flag, and masked birds.
+  - **A forced layout every frame:** my back-to-top button read `pageYOffset` + `scrollHeight` in rAF after GSAP had written styles.
+  - **`ST.refresh()` during scrolls:** home.js's `settle()` (a ResizeObserver) ran it while the user was scrolling.
+  - **Continuous GSAP loops writing styles every frame:** the About tour zoom and timer, and the fish shadows.
+- **Fixed:**
+  - **Baked into SVGs** (`mkfx.js` in the scratchpad): `images/hero/rays.svg` (fade inside; the img is 102×51vmax), `glitter-a.svg` / `glitter-b.svg` (trapezoid and fade inside; two imgs flicker by CSS), `fish-shadow.svg` (dark and blurred inside, no CSS filter).
+  - **Masks and filters:**
+    - The shimmer is two still layers, each with a fixed mask, crossfading opacity (`jbShimmer` / `jbShimmer2`).
+    - The flag has no filter; each strip has a `box-shadow`.
+    - The birds use a `background` data-SVG instead of a mask.
+  - **booking.js v7:** the back-to-top button uses `jjjLenis.animatedScroll` / `limit` from `lenis.on('scroll')`, with no DOM reads (the page height is measured on resize/load only without Lenis).
+  - **home.js v70:**
+    - `settle()` postpones `ST.refresh()` while `jjjLenis.isScrolling`.
+    - The About tour zoom and timer are CSS animations (`is-zin` / `is-zout`, `hp-tourin` / `hp-tourout`; the timer is `is-run` with `animationend` → next), paused through `--hp-ps`.
+    - The tour images and the timer get `will-change: transform` (css/home.css v35).
+  - **hero.js v7:** the fish shadows are CSS (`jbSwim` on `translate`, `jbWiggle` on `rotate`; vars `--hw`, `--fy`, `--fd`, `--fdl`, `--fwd` set on measure/resize). Only the leaper is GSAP. `css/hero.css` v23.
+- **Result** (headless, software GPU, so absolute numbers are pessimistic):
+  - p90 frame 16.8ms steady (was ~33ms p95 with 26 frames >25ms; now 15–18).
+  - Forced style recalc in ScrollTrigger's own tick ~363ms per 6.5s (was 515).
+  - Remaining spikes are the first raster/decode when About comes into view.
+- **Left as is:** ScrollTrigger's own `_updateAll` still reads `pageYOffset` after the GSAP tweens of other sections (About birds and leaves) have written in the same tick. Fixing it would need a scrollerProxy for every pin, which is risky.

@@ -3,11 +3,14 @@
 
    The resort books through its own booking engine, so every button here
    simply opens the same Book Now link as the header (new tab):
-   - a floating Book Now pill on wide screens, once the banner has scrolled
-     away (the header slips away while reading down the page);
-   - a bottom dock on phones and tablets: Call / Book Now;
+   - a floating booking bar along the bottom of the screen (every screen
+     size), once the banner has scrolled away: the resort's name, a call
+     button and a gold Book Now;
+   - Book Now buttons placed in the page itself (.bk-inline, e.g. under the
+     homepage feast), which rise in when they come into view;
    - a "Book your stay" band just before the footer.
-   The pill and the dock step aside while the band or the footer is in view.
+   The bar steps aside while the band or the footer is in view, and while
+   the phone menu or a lightbox is open.
    Each click on one of these pushes a "book_now_click" event to the GTM
    dataLayer, so the buttons can be measured.
    ===================================================================== */
@@ -59,16 +62,31 @@
     if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') band.style.backgroundColor = bg;
   }
 
-  /* wide screens: the floating pill */
-  var pill = el('div', 'bk-pill', bookLink('bk-btn', 'floating'));
-  document.body.appendChild(pill);
+  /* the floating booking bar (all screen sizes): logo and name, call, Book Now.
+     The name and the place are the ones the site already uses. */
+  var bar = el('div', 'bk-bar',
+    '<div class="bk-bar__in">' +
+      '<div class="bk-bar__brand">' +
+        '<span class="bk-bar__logo"><img src="images/foot-logo.png" alt="" width="215" height="166" decoding="async"></span>' +
+        '<span class="bk-bar__txt"><b>Jhore Jole Jongole</b><small>Eco Heritage Resort<span class="bk-bar__where">&nbsp;&middot; Jharkhali, Sundarbans</span></small></span>' +
+      '</div>' +
+      (tel ? '<a class="bk-bar__call" href="' + tel + '" data-bk="call" aria-label="Call ' + telText + '">' + PHONE + '<span>' + telText + '</span></a>' : '') +
+      bookLink('bk-btn bk-bar__book', 'floating') +
+    '</div>');
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Book your stay');
+  document.body.appendChild(bar);
 
-  /* phones and tablets: the dock */
-  var dock = el('div', 'bk-dock',
-    (tel ? '<a class="bk-dock__call" href="' + tel + '" data-bk="call">' + PHONE + '<span>Call</span></a>' : '') +
-    bookLink('bk-btn bk-dock__book', 'dock'));
-  document.body.appendChild(dock);
-  root.classList.add('has-bk-dock');
+  /* Book Now buttons placed in the page rise in when they come into view */
+  var reveals = document.querySelectorAll('[data-bk-reveal]');
+  if (reveals.length && 'IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    Array.prototype.forEach.call(reveals, function (r) { r.classList.add('is-wait'); rio.observe(r); });
+  }
 
   /* measure the clicks */
   document.addEventListener('click', function (e) {
@@ -76,12 +94,15 @@
     if (a && window.dataLayer) window.dataLayer.push({ event: a.getAttribute('data-bk') === 'call' ? 'call_click' : 'book_now_click', placement: a.getAttribute('data-bk') });
   });
 
-  /* when the pill and the dock show */
+  /* when the bar shows: past the banner (the first screen), and not over the
+     band, the footer, the open phone menu or a lightbox */
   var past = false, near = false;
   function show() {
     var free = !near && !root.classList.contains('nav-open') && !document.body.classList.contains('fancybox-active');
-    pill.classList.toggle('is-on', past && free);
-    dock.classList.toggle('is-on', free);
+    var on = past && free;
+    if (on === bar.classList.contains('is-on')) return;
+    bar.classList.toggle('is-on', on);
+    root.classList.toggle('bk-bar-on', on);
   }
   function onScroll() {
     var p = (window.pageYOffset || 0) > window.innerHeight * 0.85;
@@ -104,4 +125,61 @@
   }
   onScroll();
   show();
+
+  /* ------------------------------------------------------------------
+     Back to top: a round button at the bottom right, once the first screen
+     has scrolled away. Its gold ring fills as the page is read. It sits
+     beside the booking bar, or just above it where the screen is narrow.
+     ------------------------------------------------------------------ */
+  var R = 22, C = 2 * Math.PI * R;
+  var top = el('button', 'bk-top',
+    '<svg class="bk-top__ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="' + R + '"/><circle class="bk-top__fill" cx="25" cy="25" r="' + R + '"/></svg>' +
+    '<svg class="bk-top__arrow" viewBox="0 0 12 24" aria-hidden="true"><path d="M6 22V2M1 7l5-5 5 5"/></svg>');
+  top.type = 'button';
+  top.setAttribute('aria-label', 'Back to top');
+  document.body.appendChild(top);
+  var fill = top.querySelector('.bk-top__fill');
+  fill.style.strokeDasharray = C.toFixed(2);
+  fill.style.strokeDashoffset = C.toFixed(2);
+
+  /* The position and the page's length come from Lenis (the smooth scroller,
+     js/site.js), which already knows them: reading them from the page here,
+     in the same frame as the scroll animations write their styles, made the
+     browser lay the whole page out again on every frame. Without Lenis
+     (reduced motion) the length is measured only on load and resize. */
+  var lenis = window.jjjLenis;
+  var topQueued = false, docMax = 0, lastP = -1, vh = window.innerHeight;
+  function measureMax() { docMax = document.documentElement.scrollHeight - window.innerHeight; vh = window.innerHeight; }
+  function topUpdate() {
+    topQueued = false;
+    var y = lenis ? lenis.animatedScroll : (window.pageYOffset || 0);
+    var max = lenis ? lenis.limit : docMax;
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    if (Math.abs(p - lastP) > 0.0005) {
+      lastP = p;
+      fill.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
+    }
+    var on = y > vh * 0.85 && !root.classList.contains('nav-open') && !document.body.classList.contains('fancybox-active');
+    if (on !== top.classList.contains('is-on')) top.classList.toggle('is-on', on);
+  }
+  function topQueue() { if (!topQueued) { topQueued = true; requestAnimationFrame(topUpdate); } }
+  if (lenis) {
+    lenis.on('scroll', topUpdate);
+  } else {
+    measureMax();
+    window.addEventListener('scroll', topQueue, { passive: true });
+    window.addEventListener('load', measureMax);
+  }
+  window.addEventListener('resize', function () { measureMax(); topQueue(); });
+  if ('MutationObserver' in window) new MutationObserver(topQueue).observe(root, { attributes: true, attributeFilter: ['class'] });
+
+  top.addEventListener('click', function () {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.jjjLenis && !still) window.jjjLenis.scrollTo(0, { duration: 1.6 });
+    else window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    /* keyboard users land at the top of the page too */
+    var first = document.querySelector('.header-sec a');
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, still ? 0 : 900);
+  });
+  topUpdate();
 })();

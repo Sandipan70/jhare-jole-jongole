@@ -119,11 +119,12 @@
     var spn = $('.banner-spn', content);
     var follow = $('.follow-us', content);
     var cue = $('.jh-scroll', hero);
+    var win = $('.jh-window', hero);
     var tiger = $('.jh-tiger', hero);
     var tigerImg = $('.jh-tiger__img', hero);
 
     if (reduceMotion) {
-      gsap.set([scene, spn, follow, cue, tiger, h1], { opacity: 1 });
+      gsap.set([scene, spn, follow, cue, tiger, h1, win, '.jh-cta'], { opacity: 1 });
       /* the still loader stays until the pictures and fonts are in, so the banner
          is never seen half drawn or in a stand-in font */
       if (window.jjjLoaderClose) waitForImages(hero, 12000).then(window.jjjLoaderClose);
@@ -190,6 +191,9 @@
         .fromTo(spn, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.6, ease: 'power2.out' }, 0.8)
         .to(words, { yPercent: 0, duration: 1.6, stagger: 0.14, ease: 'power4.out' }, 1.0)
         .fromTo(follow, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.3, ease: 'power2.out' }, 1.75)
+        .fromTo('.jh-cta', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power2.out' }, 2.05)
+        .fromTo(win, { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 1.8, ease: 'power3.out' }, 1.3)
+        .add(function () { hero.dispatchEvent(new CustomEvent('jjj:hero-in')); }, 2.4)
         .fromTo(cue, { opacity: 0 }, { opacity: 1, duration: 1.2 }, 2.6)
         .add(startTiger, 1.2)
         .add(startAmbient, 0.5);
@@ -353,7 +357,9 @@
       /* phones: no birds or jumping fish (the ship, croc, boats, tiger, water and
          the whole intro stay), so the banner opens smoothly on slower phones */
       var phone = window.matchMedia('(max-width: 767.98px)').matches;
-      var parts = phone ? [buildShip, buildCroc] : [buildShip, buildCroc, buildBirds, buildFish, function () { buildMotes(14); }];
+      /* calmer banner (2026-12-09): no crocodile, fish or light motes, one flock of
+         birds; the resort window (js/hero.js) is the focus now */
+      var parts = phone ? [buildShip] : [buildShip, buildBirds];
       (function nextPart() {
         var part = parts.shift();
         if (!part) return;
@@ -489,8 +495,7 @@
         }
         gsap.delayedCall(firstDelay, fly);
       }
-      flock(7, 0.5, 1);
-      flock(4, 17, 0.75);
+      flock(6, 4, 1);
     }
 
     /* ---------------- fish ---------------- */
@@ -594,7 +599,7 @@
         gsap.set('.jh-sky', { transformOrigin: vp });
         gsap.set(['.jh-far', '.jh-mid'], { transformOrigin: '63% 100%' });
         gsap.set(['.jh-water', '.jh-ripples'], { transformOrigin: '63% 0%' });
-        gsap.set(['.jh-ships', '.jh-birds', '.jh-boats', '.jh-bank', '.jh-swim', '.jh-fish'], { transformOrigin: vp });
+        gsap.set(['.jh-ships', '.jh-birds', '.jh-boats', '.jh-bank'], { transformOrigin: vp });
 
         var tl = gsap.timeline({
           defaults: { ease: 'none' },
@@ -621,12 +626,11 @@
           .to(['.jh-water', '.jh-ripples'], { scale: 1.1 }, 0)
           .to('.jh-boats', { scale: 1.2 }, 0)
           .to('.jh-bank', { scale: 1.32 }, 0)
-          .to('.jh-swim', { scale: 1.3 }, 0)
           .to('.jh-birds', { scale: 1.06 }, 0)
-          .to('.jh-fish', { scale: 1.25 }, 0)
           .to('.jh-fg--left', { xPercent: -34, yPercent: 6, scale: 1.35 }, 0)
           .to('.jh-fg--right', { xPercent: 34, yPercent: 6, scale: 1.35 }, 0)
           .to('.jh-mist--near', { yPercent: -40, opacity: 0.95 }, 0)
+          .fromTo(win, { opacity: 1, y: 0 }, { opacity: 0, y: -50, duration: 0.5, immediateRender: false }, 0.01)
           .to('.jh-shade', { opacity: desk ? 0.5 : 0.35 }, 0.25);
 
         return function () { /* matchMedia reverts automatically */ };
@@ -637,8 +641,8 @@
     function buildPointer() {
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       var layers = [
-        ['.jh-sky', 6], ['.jh-birds', 9], ['.jh-far', 10], ['.jh-ships', 13], ['.jh-mid', 16], ['.jh-boats', 22], ['.jh-swim', 32],
-        ['.jh-bank', 28], ['.jh-fish', 26], ['.jh-fg--left', 46], ['.jh-fg--right', 46]
+        ['.jh-sky', 6], ['.jh-birds', 9], ['.jh-far', 10], ['.jh-ships', 13], ['.jh-mid', 16], ['.jh-boats', 22],
+        ['.jh-bank', 28], ['.jh-fg--left', 46], ['.jh-fg--right', 46]
       ].map(function (l) {
         var el = $(l[0], hero);
         return el ? { x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.4, ease: 'power3' }), d: l[1] } : null;

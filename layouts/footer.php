@@ -126,6 +126,7 @@
 <!-- Smooth scrolling (Lenis, self-hosted) + header behaviour, every page -->
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/site.js?v=5" defer></script>
-<script src="js/booking.js?v=4" defer></script>
-<script src="js/redesign.js?v=16" defer></script>
-<script src="js/home.js?v=67" defer></script>
+<script src="js/booking.js?v=7" defer></script>
+<!-- homepage banner motion (vanilla JS; js/redesign.js, the old scene, is no longer loaded) -->
+<script src="js/hero.js?v=7" defer></script>
+<script src="js/home.js?v=70" defer></script>
