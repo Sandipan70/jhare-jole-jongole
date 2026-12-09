@@ -18,6 +18,19 @@
    scroll shade, and the words.
    ===================================================================== */
 
+/* the homepage does not load css/redesign.css (the old banner): the two font
+   stacks and the scroll rule the banner took from it */
+:root {
+  --jj-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --jj-sans: "Poppins", "poppinsregular", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Bootstrap turns smooth scrolling on; it fights the scroll animations */
+:root,
+html {
+  scroll-behavior: auto !important;
+}
+
 .jjj-hero.jb {
   --jb-green: #1f3a2e;
   --jb-teal: #2f6f6a;
@@ -131,15 +144,33 @@
   /* centred with margins, not `translate`: GSAP moves the sun, and it would
      turn a translate into fixed pixels */
   margin: calc(var(--sun-w) * -0.5) 0 0 calc(var(--sun-w) * -0.5);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #fffbea 0%, #ffeec2 38%, #ffd47e 70%, rgba(255, 196, 102, 0.85) 100%);
   /* the glow scales with the sun */
   font-size: var(--sun-w);
+  will-change: transform;
+}
+
+/* the disc itself. On load it rises from behind the river into place: a CSS
+   transition (on the GPU), so it stays smooth even while the page is busy.
+   The scroll sinks the box above (js/hero.js), so the two never clash. */
+.jb .jb-sun::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fffbea 0%, #ffeec2 38%, #ffd47e 70%, rgba(255, 196, 102, 0.85) 100%);
   box-shadow:
     0 0 0.34em 0.15em rgba(255, 214, 140, 0.55),
     0 0 0.95em 0.48em rgba(255, 190, 100, 0.3),
     0 0 1.9em 1em rgba(255, 170, 80, 0.15);
-  will-change: transform;
+}
+
+.js .jb .jb-sun::before {
+  translate: 0 90px;
+}
+
+.js .jb.is-in .jb-sun::before {
+  translate: 0 0;
+  transition: translate 3.6s cubic-bezier(0.25, 0.6, 0.35, 1);
 }
 
 /* ---- the river ------------------------------------------------------------ */
@@ -882,6 +913,11 @@
   .js .jb .jb-sunlight {
     opacity: 1;
     transform: none;
+  }
+
+  .js .jb .jb-sun::before {
+    translate: 0 0;
+    transition: none;
   }
 
   .jb .jb-glow,

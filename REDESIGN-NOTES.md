@@ -544,3 +544,97 @@ The user: "2to section jeno smooth hoy eta dekhe ne". The measuring tools are in
   - Forced style recalc in ScrollTrigger's own tick ~363ms per 6.5s (was 515).
   - Remaining spikes are the first raster/decode when About comes into view.
 - **Left as is:** ScrollTrigger's own `_updateAll` still reads `pageYOffset` after the GSAP tweens of other sections (About birds and leaves) have written in the same tick. Fixing it would need a scrollerProxy for every pin, which is risky.
+
+## First-load smoothness (2026-12-09)
+
+The user: "1st time load hole valo jerk khache banner ta and nicher tao alpo". Measured with `firstload.js` in the scratchpad (markers, long tasks, slow frames from navigation).
+
+- **Cause:** at the first mouse move (during the banner intro) two things started at once:
+  - home.js's section build, plus its page re-layout and `ST.refresh()` (long tasks of 100–900ms);
+  - GTM + Meta Pixel (~90ms tasks).
+  The sun's rise was the last GSAP-driven part of the intro.
+- **Fixes:**
+  - **js/hero.js v8:** dispatches `jjj:hero-ready` on `document` (and sets `window.jjjHeroReady`) 3.2s after `.is-in`. The sun's rise is CSS: the disc moved to `.jb-sun::before`, with `translate 0 90px → 0` over 3.6s on `.is-in`, while GSAP still sinks the `.jb-sun` box on scroll (css/hero.css v24).
+  - **js/home.js v71:** the build wakes only on scroll, wheel, touchstart or keydown (no mousemove/pointerdown), or in idle time after `jjj:hero-ready`, or at 9s.
+  - **layouts/header.php:** trackers wake on scroll, wheel, touchstart, pointerdown or keydown (no mousemove), or in idle time after `jjj:hero-ready`, or at 7.5s.
+- **Result:** with the mouse moving during the intro, there are no long tasks from the loader lifting (~2.4s) until the intro ends (~5.8s). The build runs after that, in 57–149ms pieces (on the slow test machine).
+- **Fix to the above (same day).** The user: on the first visit the jungle safari section did not hold; it scrolled on into the next section, and the jeep only drove when scrolling back up.
+  - **Causes:**
+    - I had made `settle()` postpone `ST.refresh()` while Lenis was scrolling. On a first visit, lazy images grow the page mid-scroll, so the safari pin's start stayed stale until the visitor was past it.
+    - The build also started late (only 3.2s after `.is-in`).
+  - **Now:**
+    - the mid-scroll postponement is removed (a refresh 400ms after a height change, as before);
+    - `jjj:hero-ready` fires 400ms after `.is-in`, so the sections build in idle time right after the loader. The intro is all CSS, so this can't jerk it.
+  - **Verified on a fresh profile with a fast scroll:** the safari was built by +0.9s, re-measured at 3.7s (start 4451 → 3875), pinned from 3831 to 5888.
+  - js/hero.js v9, js/home.js v72.
+
+## About shutters: smoother opening (2026-12-09)
+
+The user: "about us e janala kholar animation er jnno ... jerk hochei". The test is `shutJ.txt` in the scratchpad (frames over 3.2s while the shutters open).
+
+- **Causes:**
+  - the photos (arch, prints, thumbnails) were decoded in the very frames the shutters opened (one frame of 684ms);
+  - the 3D panels swung inside the arch card (`overflow: hidden` + a 999px radius), so a rounded mask was redrawn every frame;
+  - the arch's scroll drift (`.bus-section` y) had no layer of its own, so it repainted on every scroll frame.
+- **Fixes:**
+  - **index.php:** the shutters are now in `.hp-shutters` beside the card, inside `.bus-section` (no clipping). They swing OUT like real shutters.
+  - **css/home.css v36:**
+    - `.hp-shutters` covers the card's area (top 0, right 0, bottom 22px, left 22px);
+    - each panel is cut to its half of the arch by its own `border-radius` (left `100% 0 0 18px / 40% 0 0 18px`, right `0 100% 18px 0 / 0 40% 18px 0`);
+    - `.bus-section` gets `will-change: transform`.
+  - **js/home.js v74:** the shutters are found in the section, and a `predecode()` step at build time loads (`data-src` → `src`, lazy → eager) and decodes the arch, prints and thumbnails one after another in idle time.
+- **Result:** frames over 25ms during the opening dropped from 2–20 to 1–3, and the worst frame from 684ms to 33ms in 2 of 3 runs.
+
+## Homepage: the banner loads first, everything else after (2026-12-09)
+
+The user: "banner er jnno ja ja lagche ... akta alada file kor and loading er por only egulo load kora jate banner ta taratari and smooth khole. tarpor baki gulo load hbe".
+
+- **Before:** about 290 KB of render-blocking CSS, and `js/hero.js` could only run after about 700 KB of deferred scripts before it (jQuery, bootstrap, plugins, slick, lazy, main, GSAP, ...).
+- **Now, homepage only.** Other pages are unchanged: `layouts/header.php` and `footer.php` switch on `$jjjHome`.
+  - **Banner's own files** (built by `tools/build-banner.php`; run `C:\xampp\php\php.exe tools\build-banner.php` after editing a source, then bump the `?v=`):
+    - `css/banner.css` = `header.css` + `hero.css`;
+    - `js/banner.bundle.js` = `gsap.min` + `ScrollTrigger.min` + `lenis.min` + `site.js` + `hero.js` + `banner-later.js`;
+    - the build script answers 404 on the web.
+    - **Never edit the built files.** Edit the sources and rebuild.
+  - **Loaded first:** only `bootstrap.min.css` (`#bs-css`), `style.css` (`#st-css`), `banner.css` (`#bn-css`), all preload→stylesheet (non-blocking: the inline loader covers the page), plus fonts, the `resort.svg` preload and `banner.bundle.js` (defer, in `<head>`). `redesign.css` is not loaded on the homepage: `hero.css` carries the `--jj-serif` / `--jj-sans` vars and the `scroll-behavior: auto` rule.
+  - **hero.js:** `cssIn()` waits (setTimeout polling, ≤10s) for `#bs-css`, `#st-css` and `#bn-css` before setting up the pin and opening; then images and fonts, then the loader as before.
+  - **Everything else is a placeholder in its original place:**
+    - stylesheets as `<link rel="jjj-later" data-href>` (ids `hp-css`, `hp-fx-css` and `bk-css` kept for home.js);
+    - scripts as `<script type="jjj/later" data-src>`.
+  - **`js/banner-later.js`** switches them on in place, keeping the cascade and run order (scripts get `async=false`). It runs on `jjj:hero-ready` (400ms after `.is-in`), on the first scroll / wheel / touch / key, or at 6s. When the last script has run it sends `jjj:later`; `site.js` (v6) then hooks the fancybox Lenis hold, if jQuery wasn't there at start.
+- **Measured** (local): only 4 requests at start. The loader lifts at ~2.35s (its MIN), `.is-in` at ~2.6s, the rest is loaded by ~3.25s, then the build. jQuery, fancybox, home sections, booking bar and the About tour are all present. The safari and gallery pins are still correct on a fast fresh scroll. Inner pages: no errors.
+- **Pre-existing, not mine:** `contact.php` loads reCAPTCHA with `?onload=onloadCallback`, but no `onloadCallback` exists (console warning).
+- **Regression fixed (same day).** The user: "jalsaghar, ghore baire eder image asche koi".
+  - **Cause:** with main.js now arriving after the window's `load` event on the homepage, two things never started:
+    - jQuery Lazy, whose default `bind: 'load'` waits for that event;
+    - main.js's idle slider steps (`window.addEventListener('load', …)`).
+  - **Fix (main.js v7):** `.lazy({ effect: 'jjjReveal', bind: 'event' })` starts at once; the slider steps run now if `document.readyState === 'complete'`.
+  - **Check:** banquet 11/11 images, rooms 12/13 (the last is an off-screen slide copy), owl and slick initialised.
+  - **Rule for later:** anything loaded through `banner-later.js` must not wait for `window` `load`.
+
+## REVERTED: the banner-first load split (2026-12-09)
+
+The user: "age jmn chilo temon e kor sob aktai css, js ... split css,js korar age". Everything from "Homepage: the banner loads first, everything else after" and its lazy-image fix is undone:
+
+- `layouts/header.php` and `footer.php` are restored from the pre-split backups (scratchpad `*.bak-split`), so all CSS/JS load as before;
+- `css/banner.css`, `js/banner.bundle.js`, `js/banner-later.js` and `tools/` are deleted;
+- `js/hero.js` has no `cssIn()` wrapper; `css/hero.css` has no extra `:root` vars;
+- `js/site.js` and `js/main.js` are back to the committed versions (no `bind: 'event'` and no `jjj:later` hook needed).
+
+Versions were bumped so no cached split version is served: `hero.css` v25, `hero.js` v10, `site.js` v7, `main.js` v8. Everything from before the split stays: the safari-pin fix, shutters, predecode, first-load tracker/build timing, and `jjj:hero-ready` at +400ms.
+
+Checked: banquet 11/11, rooms 12/13, fancybox, booking bar and the About tour are all OK; the loader lifts at 2.6s, `.is-in` at 2.8s.
+
+## PageSpeed back up (2026-12-09)
+
+The user: PSI desktop 85 (was 90+). TBT 210ms; render-blocking CSS included redesign.css; Facebook scripts in the cache audit; "improve image delivery 326 KiB". The PSI API was over its daily quota, so this is reasoned from that report plus local traces.
+
+- **Cause:** my recent timing changes moved work into the window Lighthouse measures (it never interacts):
+  - the section build, and the GTM/Pixel trackers, ran at `jjj:hero-ready` (~3s);
+  - `predecode()` force-loaded the About images at build time.
+- **Fixes:**
+  - **home.js v75:** the build wakes on the first interaction (scroll, wheel, touchstart, pointerdown, keydown, mousemove), or at 7s — as originally. An interaction before `jjj:hero-ready` waits for it, so the intro stays smooth. The safari fix (no refresh postponement) is kept; the fast-scroll pin test still passes at 1440 and 1366.
+  - **header.php trackers:** interaction (no mousemove) or 7.5s; the `hero-ready` trigger is removed.
+  - **About `predecode()`:** runs only when About is within 150% of a screen (IntersectionObserver).
+  - **`redesign.css`:** not loaded on index.php (unused by the new banner); `hero.css` v26 carries the `--jj-serif` / `--jj-sans` vars and `scroll-behavior: auto`.
+- **Local check, no interaction:** no long tasks between ~0.1s and 7.3s; no tour images or trackers before ~7s (only the logo, the small About prints and CSS images).

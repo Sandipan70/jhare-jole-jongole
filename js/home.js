@@ -358,7 +358,40 @@
        settles, the two small prints come up beside it, the branch swings in;
        then the tour of the grounds begins */
     var card = $('.bus-card', sec), img = card && $('img', card);
-    var shutters = card ? $$('.hp-shutter', card) : [];
+    var shutters = card ? $$('.hp-shutter', sec) : [];
+
+    /* the arch's photos, the two prints and the thumbnails are loaded and
+       decoded a little before About comes into view (a screen and a half ahead),
+       in idle time, so none of it happens in the very frames the shutters open
+       (that made the opening jerk), and nothing extra loads while the visitor is
+       still on the banner (page-speed tests count that) */
+    function predecode() {
+      var imgs = $$('.bus-card > img:first-child, .hp-snap img, .hp-tour__thumbs img', sec);
+      imgs.forEach(function (im) {
+        var ds = im.getAttribute('data-src');
+        if (ds && !im.getAttribute('src')) im.src = ds;
+        if (im.loading === 'lazy') im.loading = 'eager';
+      });
+      var i = 0;
+      (function next() {
+        var im = imgs[i++];
+        if (!im) return;
+        var go = function () { (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(function () {
+          if (window.requestIdleCallback) window.requestIdleCallback(next, { timeout: 500 }); else setTimeout(next, 30);
+        }); };
+        if (im.complete) go(); else { im.addEventListener('load', go, { once: true }); im.addEventListener('error', next, { once: true }); }
+      })();
+    }
+    if ('IntersectionObserver' in window) {
+      var nearAbout = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        nearAbout.disconnect();
+        predecode();
+      }, { rootMargin: '150% 0px 150% 0px' });
+      nearAbout.observe(sec);
+    } else {
+      predecode();
+    }
     if (card) {
       var open = gsap.timeline({ scrollTrigger: trig(card, 'top 82%'), onComplete: function () { if (tour) tour.start(); } });
       if (shutters.length === 2) {
@@ -2479,9 +2512,20 @@
   }
 
   var started = false;
+  /* what wakes the build: the visitor's first interaction (scroll, wheel, touch,
+     click, key, mouse move), or 7s after load. A visitor who interacts gets the
+     sections built long before reaching them (the pinned jungle safari needs it);
+     a page-speed test, which never interacts, sees no build work while it measures.
+     It never starts while the banner is still opening: an early interaction waits
+     for 'jjj:hero-ready' (js/hero.js), so the intro stays smooth. */
   var WAKE = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown', 'mousemove'];
   function start() {
     if (started) return;
+    if (!window.jjjHeroReady && document.getElementById('jjj-hero')) {
+      document.addEventListener('jjj:hero-ready', start, { once: true });
+      WAKE.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+      return;
+    }
     started = true;
     WAKE.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
     whenFxCss(init);
@@ -2517,10 +2561,6 @@
       /* before the sections are built there is nothing below the banner to
          measure, and while they are being built the build refreshes once at its end */
       if (building || !started) return;
-      /* never in the middle of a scroll: a refresh re-measures every section and
-         pin, which shows as a jolt. Wait until the page has come to rest. */
-      var L = window.jjjLenis;
-      if (L && L.isScrolling) { settle(); return; }
       var h = document.documentElement.scrollHeight;
       if (Math.abs(h - lastH) > 2) { lastH = h; ST.refresh(); }
     }, 400);

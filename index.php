@@ -110,9 +110,10 @@
                                  alt="Sun setting over the resort pond, with palm trees and cottages" decoding="async">
                             <div class="hp-tour__cap" aria-live="polite"><b>01</b><span>Lakeside Evenings</span></div>
                             <span class="hp-tour__time" aria-hidden="true"><i></i></span>
-                            <span class="hp-shutter hp-shutter--l" aria-hidden="true"></span>
-                            <span class="hp-shutter hp-shutter--r" aria-hidden="true"></span>
                         </div>
+                        <!-- green heritage shutters over the arch; they swing open (outwards)
+                             the first time About comes into view -->
+                        <div class="hp-shutters" aria-hidden="true"><span class="hp-shutter hp-shutter--l"></span><span class="hp-shutter hp-shutter--r"></span></div>
                         <figure class="hp-snap hp-snap--hall"><span class="hp-snap__in"><img src="images/home/about/hall-560.webp"
                             alt="Jalsaghar's arched door lit up at night" width="560" height="372" loading="lazy" decoding="async"></span></figure>
                         <figure class="hp-snap hp-snap--room"><span class="hp-snap__in"><img src="images/home/about/room-560.webp"

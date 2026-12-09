@@ -119,14 +119,14 @@
 <script src="js/plugins.min.js" defer></script>
 <script src="js/slick.min.js" defer></script>
 <script src="js/jquery.lazy.plugins.min.js" defer></script>
-<script src="js/main.js?v=6" defer></script>
+<script src="js/main.js?v=8" defer></script>
 <!-- Redesign animations (GSAP + ScrollTrigger, self-hosted) -->
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <!-- Smooth scrolling (Lenis, self-hosted) + header behaviour, every page -->
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=5" defer></script>
+<script src="js/site.js?v=7" defer></script>
 <script src="js/booking.js?v=7" defer></script>
 <!-- homepage banner motion (vanilla JS; js/redesign.js, the old scene, is no longer loaded) -->
-<script src="js/hero.js?v=7" defer></script>
-<script src="js/home.js?v=70" defer></script>
+<script src="js/hero.js?v=10" defer></script>
+<script src="js/home.js?v=75" defer></script>

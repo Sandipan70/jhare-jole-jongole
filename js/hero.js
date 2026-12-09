@@ -55,8 +55,6 @@
     ST.config({ ignoreMobileResize: true });
     /* if the page stalls (third-party scripts while loading), resume gently */
     gsap.ticker.lagSmoothing(45, 33);
-    /* the sun waits below the horizon until the banner opens */
-    gsap.set(sun, { y: 90 });
     /* the pin is made at once, so js/home.js finds it when it lays out About */
     buildScroll();
     refreshHooks();
@@ -88,12 +86,19 @@
     requestAnimationFrame(function () {
       hero.classList.add('is-in');
       if (anim) intro();
+      /* tell js/home.js the banner is open, so it builds the sections below in
+         the browser's idle time now, well before the visitor scrolls down to
+         them (pinned sections such as the jungle safari need to be ready when
+         they arrive). The intro itself is all CSS, so this work can't jerk it. */
+      setTimeout(function () {
+        window.jjjHeroReady = true;
+        document.dispatchEvent(new CustomEvent('jjj:hero-ready'));
+      }, anim ? 400 : 0);
     });
   });
 
   function intro() {
-    /* the sun comes up from behind the river and settles, half set */
-    gsap.to(sun, { y: 0, duration: 3.6, ease: 'power2.out' });
+    /* the sun rises by CSS (css/hero.css .jb-sun::before), on the GPU */
     buildPointer();
     if (!phone.matches) gsap.delayedCall(1.2, buildFish);
   }

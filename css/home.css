@@ -2098,3 +2098,51 @@ html.hp-wait .footer {
     animation: none;
   }
 }
+
+/* ---- smoother shutters (2026-12-09) ----
+   The shutters sit over the arch in their own box (.hp-shutters, the card's
+   area: the section's padding leaves 22px left and below), each panel cut to
+   its half of the arch by its own corners. Nothing clips them while they
+   swing, so the browser needs no mask on every frame, and they open
+   outwards, like real window shutters. */
+.hp-shutters {
+  display: none;
+}
+
+.hp-shut .hp-shutters {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  bottom: 22px;
+  left: 22px;
+  display: block;
+  pointer-events: none;
+}
+
+.hp-shut .hp-shutters .hp-shutter {
+  z-index: auto;
+}
+
+/* the arch's round top is half the card's width: 100% of a panel's width
+   across, 40% of its height down (the card is 4:5) */
+.hp-shutters .hp-shutter--l {
+  border-radius: 100% 0 0 18px / 40% 0 0 18px;
+}
+
+.hp-shutters .hp-shutter--r {
+  border-radius: 0 100% 18px 0 / 0 40% 18px 0;
+}
+
+/* the arch drifts on scroll (js/home.js): on its own layer, it is moved, not
+   repainted, on every frame */
+.hp-about .bus-section {
+  will-change: transform;
+}
+
+@media (max-width: 991.98px) {
+  .hp-shut .hp-shutters {
+    bottom: 22px;
+    left: 22px;
+  }
+}
