@@ -34,7 +34,7 @@
 
                          <div class="col-12">
                              <div class="inner-heading" id="honey-img">
-                                 <h2>Photo Gallery <span></span></h2>
+                                 <h2>Photo Gallery</h2>
                              </div>
                          </div>
 
@@ -1098,123 +1098,123 @@
                                      <ul class="rooms-lists width-6">
 
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-1.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-1.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-1.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-1.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                              <a data-fancybox="gallery" href="/images/recent/rest-2.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-2.jpeg" alt="">
+                                              <a data-fancybox="gallery" href="images/recent/rest-2.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-2.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-3.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-3.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-3.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-3.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                              <a data-fancybox="gallery" href="/images/recent/rest-4.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-4.jpeg" alt="">
+                                              <a data-fancybox="gallery" href="images/recent/rest-4.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-4.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                              <a data-fancybox="gallery" href="/images/recent/rest-5.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-5.jpeg" alt="">
+                                              <a data-fancybox="gallery" href="images/recent/rest-5.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-5.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-6.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-6.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-6.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-6.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                              <a data-fancybox="gallery" href="/images/recent/rest-7.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-7.jpeg" alt="">
+                                              <a data-fancybox="gallery" href="images/recent/rest-7.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-7.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-8.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-8.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-8.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-8.jpeg" alt="">
                                              </a>
                                          </li>
 
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-10.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-10.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-10.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-10.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-11.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-11.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-11.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-11.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-12.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-12.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-12.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-12.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-13.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-13.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-13.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-13.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-14.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-14.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-14.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-14.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-15.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-15.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-15.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-15.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-16.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-16.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-16.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-16.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-17.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-17.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-17.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-17.jpeg" alt="">
                                              </a>
                                          </li>
                                         
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-19.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-19.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-19.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-19.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-20.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-20.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-20.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-20.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-21.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-21.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-21.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-21.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-22.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-22.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-22.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-22.jpeg" alt="">
                                              </a>
                                          </li>
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-23.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-23.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-23.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-23.jpeg" alt="">
                                              </a>
                                          </li>
                                        
                                          <li>
-                                             <a data-fancybox="gallery" href="/images/recent/rest-25.jpeg" alt="">
-                                                 <img class="lazy" data-src="/images/recent/rest-25.jpeg" alt="">
+                                             <a data-fancybox="gallery" href="images/recent/rest-25.jpeg" alt="">
+                                                 <img class="lazy" data-src="images/recent/rest-25.jpeg" alt="">
                                              </a>
                                          </li>
 
@@ -1229,7 +1229,7 @@
                              <div class="guest-info service-info">
 
                                  <div class="inner-heading">
-                                     <h2>Our Videos <span></span></h2>
+                                     <h2>Our Videos</h2>
                                  </div>
 
                                  <ul class="rooms-lists">

@@ -638,3 +638,15 @@ The user: PSI desktop 85 (was 90+). TBT 210ms; render-blocking CSS included rede
   - **About `predecode()`:** runs only when About is within 150% of a screen (IntersectionObserver).
   - **`redesign.css`:** not loaded on index.php (unused by the new banner); `hero.css` v26 carries the `--jj-serif` / `--jj-sans` vars and `scroll-behavior: auto`.
 - **Local check, no interaction:** no long tasks between ~0.1s and 7.3s; no tour images or trackers before ~7s (only the logo, the small About prints and CSS images).
+
+## 2026-12-10: walking tiger, inner pages, banner jerk fixed
+
+- **Far tiger walks:** `images/hero/tiger-walk.svg` is generated from `tiger-rig.svg` by `mktigerwalk.js` (scratchpad). It contains its own SMIL walk cycle (1.6s stride). In `css/hero.css` the `jbTigerWalk` animation (110s) strolls it about 9vw and back. Reduced motion uses `<picture>` to show the still `tiger.svg`.
+- **Banner jerk / boat restarting (fixed):** the GSAP pin re-parented `#jjj-hero` on every `ScrollTrigger.refresh()`. home.js refreshes ~4 times while building sections, and each one restarted every CSS animation in the banner (the boat vanished and reappeared at its start).
+  - Now `index.php` wraps the hero in `div.pin-spacer.jb-pin`. On ≥992px it is `height: banner + 85vh` and the hero is `position: sticky; top: 0` (css/hero.css). hero.js scrubs over `.jb-pin` (`bottom bottom`) with **no pin**. home.js `riseOverHero` still sees `.pin-spacer`.
+  - Sticky needed `body { overflow-x: clip; overflow-y: visible }` (css/header.css): style.css had `body { overflow: hidden }`, which made the body its own scroll box.
+  - The fish leap and its rings are now Web Animations (compositor), so they don't freeze while the sections are built.
+- **Inner pages:** `css/inner.css` + `js/inner.js`, loaded on every page except index.php.
+  - Shorter banner (320–420px desktop, 270 tablet, 220 phone) with a golden-hour grade, a Cormorant title, a "Jhore Jole Jongole" label, a Home • page breadcrumb, a slow photo drift and a soft cream wave at the bottom.
+  - Owl banners that never started (edutourism, privacy, terms, misti-madhu, food-beverage) now show their first slide.
+  - Scroll reveals via IntersectionObserver. Small pieces come first (gallery tiles, amenities, policy paragraphs), then the blocks around them. Headings get a gold line that grows. Reduced motion shows everything at once.

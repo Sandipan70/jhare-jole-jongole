@@ -9,7 +9,7 @@
    Infrastructure
    --------------------------------------------------------------------- */
 .hp-sec > .container,
-body:has(.jjj-hero) .footer > .container {
+body:not(.jj-nofx) .footer > .container {
   position: relative;
   z-index: 1;
 }
@@ -1318,7 +1318,7 @@ body:has(.jjj-hero) .footer > .container {
    Footer road — the forest edge at night, the road, and a safari jeep
    driving slowly across with its headlights on (js/home.js)
    --------------------------------------------------------------------- */
-body:has(.jjj-hero) .footer.hp-lane-on {
+body:not(.jj-nofx) .footer.hp-lane-on {
   --hp-lane-h: 120px;
   padding-bottom: calc(var(--hp-lane-h) + 16px);
 }
@@ -1469,7 +1469,7 @@ body:has(.jjj-hero) .footer.hp-lane-on {
 }
 
 @media (max-width: 767.98px) {
-  body:has(.jjj-hero) .footer.hp-lane-on {
+  body:not(.jj-nofx) .footer.hp-lane-on {
     --hp-lane-h: 94px;
   }
 
@@ -3226,5 +3226,275 @@ body:has(.jjj-hero) .footer.hp-lane-on {
 
   .hp-sec.hp-safari .hp-stop.is-here .root-details::before {
     opacity: 1;
+  }
+}
+
+/* ---- Aranyer Din Ratri on short screens (2026-12-10) ----------------------------------
+   Laptops 650-800px tall: the map leaves room at the bottom for the booking bar, and
+   the cards are drawn smaller (js/home.js sets --tz) so the Full Day card no longer
+   touches the heading and the Half Day card is not hidden under the bar. Before the
+   jeep arrives a card reads dimmer, but stays readable. */
+@media (min-width: 992px) {
+  .hp-trip {
+    height: calc(100vh - clamp(64px, 8vh, 100px) - 120px - clamp(0px, (900px - 100vh) * 0.6, 96px));
+    min-height: 420px;
+  }
+
+  .hp-sec.hp-safari .hp-stop .root-details {
+    zoom: var(--tz, 1);
+  }
+
+  .hp-safari.hp-trip-on .room-hed h2 {
+    text-shadow: 0 2px 18px rgba(4, 14, 12, 0.85);
+  }
+}
+
+.hp-sec.hp-safari .hp-stop .root-details {
+  opacity: 0.72;
+}
+
+.hp-stop:not(.is-reached) .root-details h4,
+.hp-stop:not(.is-reached) .root-details li {
+  opacity: 0.6;
+}
+
+.hp-sec.hp-safari .hp-stop.is-reached .root-details {
+  opacity: 1;
+}
+
+.hp-trip.is-fitting .hp-stop .root-details {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* =========================================================================
+   Tablets and phones (2026-12-10): less empty space between sections on every
+   page, and section headings at 30px on phones.
+   ========================================================================= */
+@media (max-width: 991.98px) {
+  .hp-sec:not(.jjj-hero) {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+
+  /* sections that open with no top space of their own keep it */
+  .hp-sec.pt-0,
+  .hp-sec.hp-cuisine {
+    padding-top: 0 !important;
+  }
+
+  .hp-sec .room-hed {
+    margin-bottom: 24px;
+  }
+
+  /* the Book band: the footer's treeline still rises over its foot */
+  body .bk-band.bk-band {
+    padding-bottom: 72px;
+  }
+
+  .hp-sec.hp-sec.hp-gallery.pt-0 {
+    padding-top: 0 !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hp-sec:not(.jjj-hero) {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .hp-sec.pt-0,
+  .hp-sec.hp-cuisine {
+    padding-top: 0 !important;
+  }
+
+  body .bk-band.bk-band {
+    padding-bottom: 60px;
+  }
+
+  /* section headings: 30px on phones, homepage and inner pages alike */
+  .hp-sec h2:not(.bk-band__title),
+  .inner-room .inner-heading > h2,
+  .inner-room h2.ih-title {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+  }
+}
+
+/* phones: the homepage's blocks a little closer together */
+@media (max-width: 767.98px) {
+  .hp-sec .heading { margin-bottom: 18px !important; }
+  .hp-sec .hp-tour__cap { padding-top: 28px !important; padding-bottom: 18px !important; }
+  .hp-sec .rooms-lists.img-padding { margin-top: 24px !important; }
+  .hp-sec .slider-nav.slick-slider { padding-top: 20px !important; }
+  .hp-sec .ahar-container { gap: 32px !important; }
+  .hp-sec .guest-info.service-info { margin-top: 28px !important; padding: 18px !important; }
+  .hp-sec .hp-bq-nav,
+  .hp-sec .bk-inline { margin-top: 20px !important; }
+}
+
+/* =========================================================================
+   Homepage section heads on tablets and phones (2026-12-10)
+   - "View All" sits on the right of the title, level with its last line, as on
+     wide screens (the title 2px smaller on narrow phones so both fit)
+   - the words in brackets after a title are smaller
+   - less space between the label and the title, and between the head and what
+     follows; no pencil line under Edutourism
+   ========================================================================= */
+@media (max-width: 991.98px) {
+  .hp-sec:not(.hp-safari):not(.hp-banquet) .room-hed {
+    position: relative;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    margin-bottom: 22px !important;
+  }
+
+  .hp-sec .room-hed .heading {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-bottom: 0 !important;
+  }
+
+  .hp-sec .room-hed .heading h2 {
+    margin-bottom: 0 !important;
+  }
+
+  .hp-sec .room-hed .view_btn,
+  .hp-sec.hp-rooms .room-hed .view_btn {
+    position: static !important;
+    flex: 0 0 auto;
+    margin: 0 0 2px !important;
+    padding: 10px 16px 10px 18px !important;
+    font-size: 0.66rem !important;
+    letter-spacing: 0.18em;
+  }
+
+  /* the label right above its title */
+  .hp-sec .head_spn {
+    margin-bottom: 10px !important;
+  }
+
+  /* the words in brackets: smaller than the title */
+  .hp-sec:not(.hp-about) h2 .light-grn-clr,
+  .hp-sec h2 .more-light-grn {
+    font-size: 0.64em !important;
+  }
+
+  /* no pencil line under Edutourism */
+  .hp-sec .hp-pencil {
+    display: none !important;
+  }
+
+  /* banquet: label, title and the slide arrows closer together */
+  .hp-sec.hp-banquet .inner-heading.room-hed {
+    gap: 0 !important;
+  }
+
+  .hp-sec.hp-banquet .bnqet-para {
+    margin-bottom: 10px !important;
+  }
+
+  .hp-sec.hp-banquet .hp-bq-nav {
+    margin-top: 16px !important;
+  }
+
+  /* safari: the map starts closer under its title */
+  .hp-sec.hp-safari .room-hed {
+    margin-bottom: 22px !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hp-sec:not(.hp-about) h2 .light-grn-clr,
+  .hp-sec h2 .more-light-grn {
+    font-size: 0.6em !important;
+  }
+
+  /* the cuisine bonfire stands above the button, clear of it */
+  .hp-sec.hp-cuisine .hp-fire {
+    right: 34px;
+    bottom: 46px;
+    width: 70px;
+    height: 112px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .hp-sec .room-hed:has(.view_btn) .heading h2 {
+    font-size: 28px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* rooms: the room card starts as close under the head as the other sections */
+  .hp-sec.hp-rooms:not(.hp-safari):not(.hp-banquet) .room-hed {
+    margin-bottom: 4px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* the smaller bracket words sit on the title's baseline, not up at its top */
+  .hp-sec h2 .light-grn-clr .hp-w,
+  .hp-sec h2 .more-light-grn .hp-w {
+    vertical-align: baseline;
+  }
+
+  /* the cuisine bonfire stands above the View All button, clear of the title */
+  .hp-sec.hp-cuisine .hp-fire {
+    right: 34px;
+    bottom: 46px;
+    width: 84px;
+    height: 136px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hp-sec.hp-cuisine .hp-fire {
+    width: 70px;
+    height: 112px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* safari on phones: the road's top end (and the jeep on it) rises a little above
+     the map, so the title keeps clear room over it */
+  .hp-sec.hp-safari .room-hed {
+    margin-bottom: 40px !important;
+  }
+}
+
+/* =========================================================================
+   Tablets and phones (2026-12-10): no section starts flush against the one above
+   - Gallery (its own paper colour) and Aranyer Ahar (the dark band with the
+     lights) get the same room above their heads as the other sections
+   - About sits a little closer under the banner
+   ========================================================================= */
+@media (max-width: 991.98px) {
+  .hp-sec.hp-sec.hp-gallery.pt-0 {
+    padding-top: 56px !important;
+  }
+
+  .hp-sec.hp-sec.hp-cuisine {
+    padding-top: 68px !important;   /* the label starts below the string of lights (64px) */
+  }
+
+  .hp-sec.hp-sec.hp-about {
+    padding-top: 34px !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hp-sec.hp-sec.hp-gallery.pt-0 {
+    padding-top: 40px !important;
+  }
+
+  .hp-sec.hp-sec.hp-cuisine {
+    padding-top: 68px !important;   /* the label starts below the string of lights (64px) */
+  }
+
+  .hp-sec.hp-sec.hp-about {
+    padding-top: 22px !important;
   }
 }

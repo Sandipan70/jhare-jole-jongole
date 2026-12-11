@@ -942,3 +942,487 @@ html {
     display: none;
   }
 }
+
+/* ---- the far tiger walks (2026-12-10) ------------------------------------------------
+   tiger-walk.svg carries its own leg/head/tail cycle; here it strolls slowly along the
+   forest edge for about 9vw, turns, and strolls back. Still small and far away: the
+   walking artwork has room around the animal, so the image is wider for the same tiger. */
+.jb .jb-tiger {
+  width: clamp(52px, 4vw, 80px);
+  --walk: 9vw;
+  animation: jbTigerWalk 110s linear infinite;
+  will-change: transform;
+}
+
+@keyframes jbTigerWalk {
+  0%   { transform: translateX(0) scaleX(1); }
+  49%  { transform: translateX(var(--walk)) scaleX(1); }
+  51%  { transform: translateX(var(--walk)) scaleX(-1); }
+  98%  { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+
+.jb.is-off .jb-tiger {
+  animation-play-state: paused;
+}
+
+/* reduced motion: the still tiger.svg (picture source), standing where it was */
+@media (prefers-reduced-motion: reduce) {
+  .jb .jb-tiger {
+    width: clamp(34px, 2.6vw, 52px);
+    animation: none;
+  }
+}
+
+/* ---- computers: the banner is held by CSS while you scroll (2026-12-10) -------------
+   .jb-pin (index.php) is as tall as the banner plus 85% of the screen, and the banner
+   sticks to the top inside it; js/hero.js scrubs the zoom across .jb-pin. This replaces
+   the ScrollTrigger pin, which moved the banner out of the page and back on every
+   refresh: all its CSS animations restarted (the boat vanished and reappeared at its
+   start) and the page jerked. */
+@media (min-width: 992px) {
+  .jb-pin {
+    position: relative;
+    height: calc(min(max(100vh, 560px), 1400px) + 85vh);
+    height: calc(min(max(100svh, 560px), 1400px) + 85vh);
+  }
+
+  .jb-pin > .jjj-hero.jb {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* ---- the boat: bigger, rows in from the far right with a Book Now sign (2026-12-10) ----
+   It starts just past the right edge, crosses the whole river in front of the resort and
+   leaves on the left, then comes again. The sign rides on a short pole, breathing a soft
+   gold glow; on hover the boat stops so the sign is easy to click. */
+.jb .jb-boat {
+  top: calc(var(--hz) + 6.5%);
+  width: clamp(120px, 10vw, 190px);
+  transform: translateX(102vw);
+  opacity: 1;
+}
+
+.jb.is-in .jb-boat {
+  animation: jbRowIn 95s linear 1.2s infinite;
+}
+
+@keyframes jbRowIn {
+  0%   { transform: translateX(102vw); }
+  100% { transform: translateX(-24vw); }
+}
+
+.jb .jb-boat:hover,
+.jb .jb-boat:focus-within {
+  animation-play-state: paused;
+}
+
+.jb .jb-veil {
+  pointer-events: none;
+}
+
+.jb .jb-boat__book {
+  position: absolute;
+  left: 44%;
+  bottom: 96%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px 9px 17px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f2d48b 0%, #c9a45c 55%, #a8813d 100%);
+  color: #1f3a2e;
+  font: 600 clamp(0.6rem, 0.45rem + 0.3vw, 0.74rem)/1 "Poppins", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: auto;
+  transform: translateX(-50%);
+  /* the scene's evening veil lies over the river: lift the sign back to full gold */
+  filter: brightness(1.28) saturate(1.1);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(242, 212, 139, 0.55);
+  animation: jbSignBob 3.2s ease-in-out infinite, jbSignGlow 2.6s ease-out infinite;
+  transition: background 0.3s, color 0.3s;
+}
+
+.jb .jb-boat__book svg {
+  width: 18px;
+  height: 9px;
+}
+
+/* the pole down to the boat */
+.jb .jb-boat__book::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: clamp(14px, 1.6vw, 26px);
+  margin-left: -1px;
+  background: linear-gradient(180deg, #c9a45c, #4a2f1b);
+}
+
+.jb .jb-boat__book:hover,
+.jb .jb-boat__book:focus-visible {
+  background: #f7f3ea;
+  color: #1f3a2e;
+  outline: none;
+}
+
+@keyframes jbSignBob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -3px; }
+}
+
+@keyframes jbSignGlow {
+  0%        { box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(242, 212, 139, 0.6); }
+  70%, 100% { box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55), 0 0 0 12px rgba(242, 212, 139, 0); }
+}
+
+.jb.is-off .jb-boat__book {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb .jb-boat,
+  .jb.is-in .jb-boat {
+    animation: none;
+    transform: translateX(48vw);
+  }
+
+  .jb .jb-boat__book {
+    animation: none;
+  }
+}
+
+/* ---- the Book Now sign as a flag on the boat's pole (2026-12-10) ----------------------
+   A pole stands on the boat; the cloth hangs from its top and streams back to the right
+   (the boat rows left), a swallow-tailed gold pennant that ripples in the wind with a
+   sheen running along it. Replaces the pill look above. */
+.jb .jb-boat__book {
+  left: 40%;
+  bottom: 65%;                                   /* the pole stands on the deck */
+  display: block;
+  padding: 0 0 clamp(36px, 3.6vw, 64px) 0;       /* room for the pole under the cloth */
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+  filter: none;
+}
+
+/* the pole: from the top of the cloth down to the boat */
+.jb .jb-boat__book::after {
+  left: 0;
+  top: -6px;
+  bottom: 0;
+  height: auto;
+  width: 2px;
+  margin-left: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f2d48b 0%, #8a6a35 40%, #3a2617 100%);
+}
+
+/* a small gold knob on top of the pole */
+.jb .jb-boat__book::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f2d48b;
+  box-shadow: 0 0 8px 2px rgba(242, 212, 139, 0.6);
+}
+
+.jb .jb-boat__cloth {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 2px;
+  padding: 8px 26px 8px 12px;
+  background: linear-gradient(180deg, #f6dc98 0%, #d8b468 45%, #b38a44 100%);
+  color: #1f3a2e;
+  /* swallow-tailed end */
+  clip-path: polygon(0 0, 100% 0, 86% 50%, 100% 100%, 0 100%);
+  transform-origin: 0 50%;
+  animation: jbPennant 2.4s ease-in-out infinite;
+  /* the scene's evening veil lies over the river: lift it back to full gold, and glow */
+  filter: brightness(1.22) saturate(1.1) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  transition: color 0.3s;
+}
+
+/* a sheen running along the cloth, like light on silk in the wind */
+.jb .jb-boat__cloth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 250, 230, 0.55) 50%, rgba(255, 255, 255, 0) 70%);
+  transform: translateX(-100%);
+  animation: jbPennantSheen 3.2s ease-in-out infinite;
+}
+
+.jb .jb-boat__cloth > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* the ripple: the free end lifts and drops more than the end at the pole */
+@keyframes jbPennant {
+  0%, 100% { transform: perspective(300px) rotateY(0deg) skewY(0deg); }
+  25%      { transform: perspective(300px) rotateY(-9deg) skewY(-2.5deg); }
+  50%      { transform: perspective(300px) rotateY(4deg) skewY(1.5deg); }
+  75%      { transform: perspective(300px) rotateY(-5deg) skewY(-1deg); }
+}
+
+@keyframes jbPennantSheen {
+  0%   { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+.jb .jb-boat__book:hover .jb-boat__cloth,
+.jb .jb-boat__book:focus-visible .jb-boat__cloth {
+  background: #f7f3ea;
+}
+
+.jb .jb-boat__book:hover,
+.jb .jb-boat__book:focus-visible {
+  background: none;
+}
+
+.jb.is-off .jb-boat__cloth,
+.jb.is-off .jb-boat__cloth::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb .jb-boat__cloth,
+  .jb .jb-boat__cloth::after {
+    animation: none;
+  }
+}
+
+/* ---- the boat on load, its wake, and resuming after Book Now (2026-12-10) -------------
+   - On load the boat is already on the river at the right (the loop starts part-way, by
+     a negative delay) and fades in; later loops still row in from beyond the right edge.
+   - The water it cuts: rings spreading at the bow and foam streaks trailing behind the
+     stern, flowing back (the boat rows left). Sizes in cqw = 1% of the boat's width.
+   - It stops only while the pointer is on it (or the sign has keyboard focus), not
+     because the sign kept focus after a click; js/hero.js adds .is-back when the page is
+     shown again, so it rows on at once. */
+.jb .jb-boat {
+  container-type: inline-size;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jb.is-in .jb-boat {
+    animation: jbRowIn 95s linear -17s infinite, jbBoatIn 1.4s ease-out 0.2s both;
+  }
+}
+
+@keyframes jbBoatIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.jb .jb-boat:focus-within {
+  animation-play-state: running;
+}
+
+.jb .jb-boat:hover,
+.jb .jb-boat:has(:focus-visible) {
+  animation-play-state: paused;
+}
+
+.jb:not(.is-off) .jb-boat.is-back,
+.jb:not(.is-off) .jb-boat.is-back:hover {
+  animation-play-state: running;
+}
+
+/* foam wake behind the stern */
+.jb .jb-boat__wake {
+  position: absolute;
+  left: 90cqw;
+  top: 32.5cqw;
+  width: 110cqw;
+  height: 7cqw;
+  overflow: visible;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 100%);
+}
+
+.jb .jb-boat__wake path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 16 12;
+  animation: jbWake 1.5s linear infinite;
+}
+
+.jb .jb-boat__wake path:nth-child(3) {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2.2;
+  stroke-dasharray: 26 18;
+  animation-duration: 2.2s;
+}
+
+@keyframes jbWake {
+  to { stroke-dashoffset: -56; }
+}
+
+.jb .jb-boat__wake path:nth-child(3) {
+  animation-name: jbWakeC;
+}
+
+@keyframes jbWakeC {
+  to { stroke-dashoffset: -88; }
+}
+
+/* rings spreading at the bow */
+.jb .jb-boat__bow {
+  position: absolute;
+  left: -4cqw;
+  top: 31cqw;
+  width: 22cqw;
+  height: 5cqw;
+  pointer-events: none;
+}
+
+.jb .jb-boat__bow i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  opacity: 0;
+  animation: jbBow 2.4s ease-out infinite;
+}
+
+.jb .jb-boat__bow i:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+@keyframes jbBow {
+  0%   { transform: scale(0.35); opacity: 0.8; }
+  100% { transform: scale(1.5, 1.8); opacity: 0; }
+}
+
+/* the water rests with the boat: off screen, or while it waits under the pointer */
+.jb.is-off .jb-boat__wake path,
+.jb.is-off .jb-boat__bow i,
+.jb .jb-boat:hover:not(.is-back) .jb-boat__wake path,
+.jb .jb-boat:hover:not(.is-back) .jb-boat__bow i {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb .jb-boat__wake path,
+  .jb .jb-boat__bow i {
+    animation: none;
+  }
+  .jb .jb-boat__bow { display: none; }
+}
+
+/* the wake, softer (2026-12-10): fine broken foam lines fanning out behind the stern,
+   slightly blurred, and a soft foam line along the hull where it meets the water */
+.jb .jb-boat__wake {
+  top: 30.5cqw;
+  height: 11cqw;
+  filter: blur(0.35px);
+}
+
+.jb .jb-boat__wake path {
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1;
+  stroke-dasharray: 9 5 3 7 14 6;
+  animation: jbWake 1.8s linear infinite;
+}
+
+.jb .jb-boat__wake path:nth-child(3),
+.jb .jb-boat__wake path:nth-child(4) {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-dasharray: 5 8 11 6;
+  animation: jbWakeB 2.4s linear infinite;
+}
+
+.jb .jb-boat__wake path:nth-child(5) {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2.4;
+  stroke-dasharray: 18 10 6 12;
+  animation: jbWakeC 3s linear infinite;
+}
+
+@keyframes jbWake  { to { stroke-dashoffset: -44; } }
+@keyframes jbWakeB { to { stroke-dashoffset: -60; } }
+@keyframes jbWakeC { to { stroke-dashoffset: -92; } }
+
+.jb .jb-boat::after {
+  content: "";
+  position: absolute;
+  left: 6cqw;
+  top: 33.6cqw;
+  width: 88cqw;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.1) 70%, transparent);
+  filter: blur(1.2px);
+  pointer-events: none;
+  animation: jbFoam 2.6s ease-in-out infinite;
+}
+
+@keyframes jbFoam {
+  0%, 100% { opacity: 0.55; transform: scaleX(0.97); }
+  50%      { opacity: 1;    transform: scaleX(1.02); }
+}
+
+.jb .jb-boat__bow {
+  left: -6cqw;
+  top: 31.6cqw;
+  width: 20cqw;
+  height: 4cqw;
+}
+
+.jb .jb-boat__bow i {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.jb.is-off .jb-boat::after,
+.jb .jb-boat:hover:not(.is-back)::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb .jb-boat::after { animation: none; }
+}
+
+/* ---- phones (2026-12-10): the boat rows on the phone river too -----------------------
+   The river layer (it holds only the boat) was hidden below 768px; it is shown again,
+   the boat a little smaller, on the water in front of the resort. */
+@media (max-width: 767px) {
+  .jb .jb-river {
+    display: block;
+  }
+
+  .jb .jb-boat {
+    width: clamp(84px, 24vw, 112px);
+  }
+
+  .jb .jb-boat__book .jb-boat__cloth {
+    font-size: 0.86em;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  /* on a narrow screen the boat starts further in, so its Book Now flag is not cut */
+  .jb.is-in .jb-boat {
+    animation-delay: -38s, 0.2s;
+  }
+}

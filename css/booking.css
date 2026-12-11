@@ -191,10 +191,8 @@
   }
 }
 
-/* inner pages: their footer has no treeline rising into the band, so less room below */
-body:not(:has(.jjj-hero)) .bk-band {
-  padding-bottom: clamp(40px, 4vw, 64px);
-}
+/* (inner pages now have the homepage footer, treeline included, so the band keeps
+   the same room below it everywhere) */
 
 /* the section just above the band (js/booking.js) */
 .bk-above {

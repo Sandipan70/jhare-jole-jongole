@@ -97,6 +97,12 @@
   /* when the bar shows: past the banner (the first screen), and not over the
      band, the footer, the open phone menu or a lightbox */
   var past = false, near = false;
+  /* how far down the bar and the back-to-top button appear: past the first screen
+     on the homepage; on the inner pages, whose banner is short, a little way into it */
+  var ib = document.querySelector('.inner-banner');
+  function firstScreen() { return ib ? Math.max(100, ib.offsetHeight * 0.4) : window.innerHeight * 0.85; }
+  var FIRST = firstScreen();
+  window.addEventListener('resize', function () { FIRST = firstScreen(); });
   function show() {
     var free = !near && !root.classList.contains('nav-open') && !document.body.classList.contains('fancybox-active');
     var on = past && free;
@@ -105,7 +111,7 @@
     root.classList.toggle('bk-bar-on', on);
   }
   function onScroll() {
-    var p = (window.pageYOffset || 0) > window.innerHeight * 0.85;
+    var p = (window.pageYOffset || 0) > FIRST;
     if (p !== past) { past = p; show(); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -159,7 +165,7 @@
       lastP = p;
       fill.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
     }
-    var on = y > vh * 0.85 && !root.classList.contains('nav-open') && !document.body.classList.contains('fancybox-active');
+    var on = y > FIRST && !root.classList.contains('nav-open') && !document.body.classList.contains('fancybox-active');
     if (on !== top.classList.contains('is-on')) top.classList.toggle('is-on', on);
   }
   function topQueue() { if (!topQueued) { topQueued = true; requestAnimationFrame(topUpdate); } }

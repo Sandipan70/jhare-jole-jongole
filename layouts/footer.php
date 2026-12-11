@@ -125,8 +125,11 @@
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <!-- Smooth scrolling (Lenis, self-hosted) + header behaviour, every page -->
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=7" defer></script>
-<script src="js/booking.js?v=7" defer></script>
+<script src="js/site.js?v=9" defer></script>
+<script src="js/booking.js?v=8" defer></script>
 <!-- homepage banner motion (vanilla JS; js/redesign.js, the old scene, is no longer loaded) -->
-<script src="js/hero.js?v=10" defer></script>
-<script src="js/home.js?v=75" defer></script>
+<script src="js/hero.js?v=14" defer></script>
+<script src="js/home.js?v=81" defer></script>
+<?php if (basename($_SERVER["SCRIPT_NAME"]) !== "index.php"): ?>
+<script src="js/inner.js?v=31" defer></script>
+<?php endif; ?>

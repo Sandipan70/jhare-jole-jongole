@@ -14,11 +14,15 @@
 (function () {
   'use strict';
 
-  /* homepage only, and only with GSAP: otherwise let the page render normally */
-  if (!document.querySelector('.hp-sec') || !window.gsap || !window.ScrollTrigger) {
+  /* the homepage sections, with GSAP. The inner pages get only the footer (the
+     same night road, lamps, car and fireflies as the homepage); without GSAP the
+     page renders normally */
+  var FOOTER_ONLY = !document.querySelector('.hp-sec');
+  if (!window.gsap || !window.ScrollTrigger || (FOOTER_ONLY && !document.querySelector('.footer'))) {
     document.documentElement.classList.remove('hp-wait');
     return;
   }
+  if (FOOTER_ONLY) document.documentElement.classList.remove('hp-wait');
 
   var gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
@@ -1035,17 +1039,17 @@
     });
   }
 
-  /* salt, half a lemon and two green chillies at the side of the leaf */
+  /* salt, half a lemon, a green chilli and a red one at the side of the leaf */
   function garnishSVG(g, id) {
     var seed = 3;
     var R = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     var salt = '', spokes = '';
     for (var i = 0; i < 12; i++) salt += '<circle cx="' + f1(-63 + R() * 22) + '" cy="' + f1(5 + R() * 11) + '" r="' + f1(0.6 + R() * 0.8) + '" fill="#fff"/>';
     for (var k = 0; k < 9; k++) spokes += 'M0,0L' + f1(Math.cos(k * 0.698) * 16) + ',' + f1(Math.sin(k * 0.698) * 16);
-    function chili(x, y, rot) {
+    function chili(x, y, rot, fill) {
       return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')">' +
-        '<path d="M0,-3C14,-7 36,-7 54,-2C60,0 66,3 70,7C62,5.5 55,5 48,5.5C32,7 14,6 0,3Z" fill="url(#' + id + 'P)"/>' +
-        '<path d="M6,-2.4C20,-5 36,-5 50,-1.6" stroke="#d6f5a8" stroke-opacity=".55" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
+        '<path d="M0,-3C14,-7 36,-7 54,-2C60,0 66,3 70,7C62,5.5 55,5 48,5.5C32,7 14,6 0,3Z" fill="url(#' + id + (fill || 'P') + ')"/>' +
+        '<path d="M6,-2.4C20,-5 36,-5 50,-1.6" stroke="' + (fill ? '#ffb4a0' : '#d6f5a8') + '" stroke-opacity=".55" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
         '<path d="M1,-3.4C-3,-4 -6,-2 -6.5,0.5C-6,3 -3,4 1,3Z" fill="#4d6b22"/>' +
         '<path d="M-6,0Q-12,-1 -15,-6" stroke="#6b8a33" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
     }
@@ -1057,7 +1061,9 @@
       '<ellipse cx="-52" cy="11" rx="16" ry="10" fill="url(#' + id + 'S)"/>' + salt +
       '<circle r="21" fill="#d4ac1f"/><circle r="18.3" fill="#fbf1bd"/><circle r="16" fill="#f4d64e"/>' +
       '<path d="' + spokes + '" stroke="#fdf3c4" stroke-width="1.5"/><circle r="2.4" fill="#fdf3c4"/>' +
-      chili(14, 26, 8) + chili(22, 40, -1) + '</g>';
+      /* one green chilli and one red one */
+      '<linearGradient id="' + id + 'Kr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a3a"/><stop offset=".5" stop-color="#d11f12"/><stop offset="1" stop-color="#8a0e07"/></linearGradient>' +
+      chili(14, 26, 8) + chili(22, 40, -1, 'Kr') + '</g>';
   }
 
   /* the banana leaf from its cut end p0 to its tip p1: midrib, fine slanted
@@ -1375,6 +1381,7 @@
         var gx = rb.x + end[0] / road.vb[0] * rb.w, gy = rb.y + end[1] / road.vb[1] * rb.h;
         resort.style.left = Math.round(gx - resort.offsetWidth * RESORT_GATE[0]) + 'px';
         resort.style.top = Math.round(gy - resort.offsetHeight * RESORT_GATE[1]) + 'px';
+        fitCards();
       } else {
         /* phones: the road runs down beside the cards and bends, so each stop's
            pin is slid sideways onto the middle of the road at its height */
@@ -1396,6 +1403,25 @@
         samples.forEach(function (s, idx) { var d = wide ? Math.abs(s[0] - px) : Math.abs(s[1] - py); if (d < bd) { bd = d; best = idx; } });
         return best / 300;
       });
+    }
+
+    /* short screens (laptops ~650-800px tall): the cards are drawn smaller (CSS zoom,
+       --tz) so each stays inside the map: none rises into the heading or sinks under
+       the booking bar. Each card hangs above or below its stop at a fixed distance, so
+       at zoom z it reaches stopY -/+ z x (its reach at zoom 1). */
+    function fitCards() {
+      stage.style.setProperty('--tz', '1');
+      stage.classList.add('is-fitting');            /* measure the cards at full size, unscaled */
+      var b = stage.getBoundingClientRect(), z = 1;
+      stops.forEach(function (stop) {
+        var s = stop.getBoundingClientRect().top - b.top;
+        var c = $('.root-details', stop).getBoundingClientRect();
+        var top = c.top - b.top, bot = c.bottom - b.top;
+        if (bot <= s) { if (s - top > 0) z = Math.min(z, (s - 24) / (s - top)); }
+        else if (bot - s > 0) z = Math.min(z, (b.height - 10 - s) / (bot - s));
+      });
+      stage.classList.remove('is-fitting');
+      stage.style.setProperty('--tz', Math.max(0.66, Math.min(1, z)).toFixed(3));
     }
 
     function plantForest() {
@@ -2548,6 +2574,19 @@
     ST.addEventListener('refreshInit', riseOverHero);
     WAKE.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
     setTimeout(start, 7000);
+  }
+  /* inner pages: build the footer once the page has loaded and the browser is idle */
+  function armFooter() {
+    var go = function () {
+      var foot = document.querySelector('.footer');
+      try { buildFooter(foot); } catch (err) { if (window.console) console.warn('footer', err); }
+      ST.refresh();
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200);
+  }
+  if (FOOTER_ONLY) {
+    if (document.readyState === 'complete') armFooter(); else window.addEventListener('load', armFooter);
+    return;
   }
   if (document.readyState === 'complete') arm();
   else window.addEventListener('load', arm);

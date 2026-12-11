@@ -518,9 +518,9 @@ html.lenis {
     display: flex;
     align-items: baseline;
     gap: 16px;
-    padding: 13px 0;
+    padding: 11px 0;
     border-bottom: 1px solid rgba(255, 248, 230, 0.08);
-    font: 500 clamp(1.45rem, 1.1rem + 2.2vw, 2rem)/1.15 var(--hp-serif, "Playfair Display", serif);
+    font: 500 clamp(1.12rem, 0.98rem + 0.9vw, 1.4rem)/1.2 var(--hp-serif, "Playfair Display", serif);
     color: #fbf6e8;
     transition: color 0.3s ease, padding 0.4s var(--hd-ease);
   }
@@ -607,3 +607,12 @@ html.hp-wait .footer {
 html.hp-wait .hp-sec.hp-banquet.banquet-section {
   background-image: none !important;
 }
+
+/* the page still never scrolls sideways, but with clip (not hidden) the body is not
+   a scroll box of its own, so position: sticky works (the homepage banner is held
+   that way while you scroll; css/hero.css). Browsers without clip keep hidden. */
+body {
+  overflow-x: clip;
+  overflow-y: visible;     /* style.css sets overflow: hidden on body */
+}
+

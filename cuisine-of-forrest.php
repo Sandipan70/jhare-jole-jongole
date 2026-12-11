@@ -34,7 +34,7 @@
 
                         <div class="col-12">
                             <div class="inner-heading">
-                                <h2>Aranyer Ahar (Cuisine of Forrest) <span></span></h2>
+                                <h2>Aranyer Ahar (Cuisine of Forrest)</h2>
                             </div>
                             
                         </div>
@@ -271,7 +271,7 @@
 
                         <div class="col-md-12">
                             <div class="inner-heading">
-                                <h2>Beverages <span></span></h2>
+                                <h2>Beverages</h2>
                             </div>
 
                             <div class="guest-info">

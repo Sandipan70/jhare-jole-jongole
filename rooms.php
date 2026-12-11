@@ -34,7 +34,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="inner-heading">
-                    <h2>Ghore Baire (Accommodation) <span></span></h2>
+                    <h2>Ghore Baire (Accommodation)</h2>
                 </div>
             </div>
             <div class="col-12">
@@ -418,7 +418,7 @@
                         <div class="col-12">
                             <div class="service-info">
                                 <div class="inner-heading">
-                                    <h3>Services <span></span></h3>
+                                    <h3>Services</h3>
                                 </div>
 
                                 <div class="check-service">
@@ -452,7 +452,7 @@
 
                         <div class="col-12">
                             <div class="inner-heading service-info">
-                                <h2>Amenities <span></span></h2>
+                                <h2>Amenities</h2>
                             </div>
 
                             <div class="activity-lists">
@@ -603,7 +603,7 @@
                         <div class="col-12">
                             <div class="service-info">
                                 <div class="inner-heading">
-                                    <h2>Facilities <span></span></h2>
+                                    <h2>Facilities</h2>
                                 </div>
 
                                 <div class="activity-lists white-img">

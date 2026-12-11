@@ -123,13 +123,14 @@
       var tl = gsap.timeline({
         defaults: { ease: 'none', duration: 0.5 },
         scrollTrigger: {
-          trigger: hero,
+          /* desktop: the banner is held by CSS (position: sticky inside .jb-pin,
+             css/hero.css), not by a ScrollTrigger pin. A pin is taken out of the page
+             and put back on every refresh, which restarted all the banner's CSS
+             animations (the boat jumped back to its start) and jerked it. */
+          trigger: desk ? (hero.closest('.jb-pin') || hero) : hero,
           start: 'top top',
-          end: desk ? '+=85%' : 'bottom top',
+          end: desk ? 'bottom bottom' : 'bottom top',
           scrub: desk ? 1 : 0.6,
-          pin: desk,
-          pinSpacing: true,          /* the body is a flex column, where ScrollTrigger would default to false */
-          anticipatePin: 1,
           invalidateOnRefresh: true
         }
       });
@@ -230,23 +231,63 @@
       return r;
     });
 
+    /* The leap and its rings are Web Animations of transform and opacity only, so
+       the browser plays them on the compositor: they stay smooth even while the
+       page is busy (the sections below are built a few seconds after load, and a
+       GSAP leap used to freeze mid-air right then). The arc is sampled into
+       keyframes: across at an even pace, up fast and down fast, turning over. */
+    var OUT = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
     function leap() {
-      if (!visible || document.hidden) { gsap.delayedCall(4, leap); return; }
+      if (!visible || document.hidden) { setTimeout(leap, 4000); return; }
       var x = hw * rand(0.42, 0.9);
       var y = deep(rand(0.2, 0.5));
       var dist = rand(70, 110), height = rand(48, 78), size = rand(32, 46);
-      gsap.set(leaper, { width: size, x: x, y: y, xPercent: -50, yPercent: -50, rotation: 38, opacity: 0 });
-      gsap.timeline({ onComplete: function () { gsap.delayedCall(rand(6, 11), leap); } })
-        .fromTo(rings[0], { x: x, y: y, scale: 0.2, opacity: 0.9 }, { scale: 1.7, opacity: 0, duration: 1.4, ease: 'power2.out' }, 0)
-        .set(leaper, { opacity: 1 }, 0.02)
-        .to(leaper, { x: x - dist, duration: 1.0, ease: 'none' }, 0.02)
-        .to(leaper, { y: y - height, duration: 0.5, ease: 'power2.out' }, 0.02)
-        .to(leaper, { y: y, duration: 0.5, ease: 'power2.in' }, 0.52)
-        .to(leaper, { rotation: -42, duration: 1.0, ease: 'sine.inOut' }, 0.02)
-        .set(leaper, { opacity: 0 }, 1.0)
-        .fromTo(rings[1], { x: x - dist, y: y, scale: 0.2, opacity: 0.95 }, { scale: 2.1, opacity: 0, duration: 1.6, ease: 'power2.out' }, 1.0);
+      leaper.style.width = size + 'px';
+      var frames = [];
+      for (var k = 0; k <= 16; k++) {
+        var t = k / 16;
+        var up = t < 0.5 ? 1 - Math.pow(1 - t / 0.5, 2) : 1 - Math.pow((t - 0.5) / 0.5, 2);
+        var rot = 38 - 80 * (1 - Math.cos(Math.PI * t)) / 2;
+        frames.push({
+          transform: 'translate(' + (x - dist * t).toFixed(1) + 'px,' + (y - height * up).toFixed(1) + 'px) translate(-50%,-50%) rotate(' + rot.toFixed(1) + 'deg)',
+          opacity: 1
+        });
+      }
+      leaper.animate(frames, { duration: 1000, delay: 20, easing: 'linear' });
+      rings[0].animate([
+        { transform: 'translate(' + x + 'px,' + y + 'px) scale(0.2)', opacity: 0.9 },
+        { transform: 'translate(' + x + 'px,' + y + 'px) scale(1.7)', opacity: 0 }
+      ], { duration: 1400, easing: OUT });
+      rings[1].animate([
+        { transform: 'translate(' + (x - dist) + 'px,' + y + 'px) scale(0.2)', opacity: 0.95 },
+        { transform: 'translate(' + (x - dist) + 'px,' + y + 'px) scale(2.1)', opacity: 0 }
+      ], { duration: 1600, delay: 1000, easing: OUT });
+      setTimeout(leap, 2600 + rand(6000, 11000));
     }
-    gsap.delayedCall(3.5, leap);
+    setTimeout(leap, 3500);
     rest();
   }
+})();
+
+/* The boat's Book Now sign opens the booking site in a new tab. Coming back, the boat
+   rows on at once: the sign loses the focus the click left on it (which used to keep
+   the boat waiting until a click elsewhere) and .is-back keeps it rowing even if the
+   pointer is still resting where it was; a fresh hover stops it again (css/hero.css). */
+(function () {
+  var boat = document.querySelector('.jb .jb-boat');
+  if (!boat) return;
+  var link = boat.querySelector('.jb-boat__book');
+  function back() {
+    if (document.hidden) return;
+    if (link && document.activeElement === link) link.blur();
+    boat.classList.add('is-back');
+  }
+  document.addEventListener('visibilitychange', back);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) back(); });
+  window.addEventListener('focus', back);
+  boat.addEventListener('pointerenter', function () { boat.classList.remove('is-back'); });
+  if (link) link.addEventListener('click', function () {
+    setTimeout(function () { link.blur(); }, 0);
+    boat.classList.add('is-back');
+  });
 })();

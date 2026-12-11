@@ -36,7 +36,7 @@
                         <div class="col-12">
                             <div class="service-info check-service content_page check-in">
                                 <div class="inner-heading">
-                                    <h2>Terms & Conditions <span></span></h2>
+                                    <h2>Terms & Conditions</h2>
 
                           <p>The Terms and Conditions set out below ("Conditions") apply to your use of this web site and related web sites (“Site”), including the use of the information &amp; services offered on the Site. In accessing and using the Site, you shall be deemed to have read each and all the Conditions without modification. If you do not agree, please cease use of the site and leave the site immediately.</p>
                           <p>These Conditions must be read in conjunction with any other applicable terms and conditions governing the use of the Site.</p>

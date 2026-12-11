@@ -1,5 +1,5 @@
 <?php
-/* Homepage loader: a safari jeep drives along a forest road, its headlights
+/* Page loader (every page; was homepage only until 2026-12-10): a safari jeep drives along a forest road, its headlights
    draw the logo in, a gold shine runs across it, then the curtain lifts and the
    hero's own intro starts. Shown on every load of the homepage; with reduced
    motion it stands still and fades out. Pure CSS animation (transform / opacity / clip-path) plus a tiny script;
@@ -103,5 +103,12 @@
       }, Math.max(0, MIN - (Date.now() - t0)));
     };
     setTimeout(window.jjjLoaderClose, MAX);
+    /* inner pages have no homepage banner to call jjjLoaderClose(): lift the curtain
+       once the page is built (its photos keep loading behind), at the latest after 4 s */
+    <?php if (basename($_SERVER['SCRIPT_NAME']) !== 'index.php'): ?>
+    if (document.readyState !== 'loading') window.jjjLoaderClose();
+    else document.addEventListener('DOMContentLoaded', window.jjjLoaderClose);
+    setTimeout(window.jjjLoaderClose, 4000);
+    <?php endif; ?>
   })();
 </script>

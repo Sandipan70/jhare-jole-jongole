@@ -2,6 +2,10 @@
 
 </div>
 
+<!-- holds the banner while you scroll on computers (css/hero.css: the banner is sticky inside
+     it). Not a ScrollTrigger pin: that moved the banner out of the page and back on every
+     refresh, restarting its animations. The pin-spacer class tells js/home.js it is held. -->
+<div class="pin-spacer jb-pin">
 <section class="jjj-hero jb" id="jjj-hero" aria-label="Jhore Jole Jongole, Eco Heritage Resort, Jharkhali, Sundarbans">
     <!-- Golden-hour river scene, drawn in layers (decorative only). The resort
          on the far bank is the focal point. Styles: css/hero.css, motion: js/hero.js -->
@@ -19,20 +23,28 @@
             <div class="jb-sunlight jb-sunlight--water"><span class="jb-sunpath"></span><span class="jb-glitter"><img src="images/hero/glitter-a.svg" alt="" width="490" height="270" decoding="async"><img src="images/hero/glitter-b.svg" alt="" width="490" height="270" decoding="async"></span></div>
             <img class="jb-forest" src="images/hero/treeline-mid.svg" alt="" width="1920" height="330" decoding="async">
             <span class="jb-mist"></span>
-            <img class="jb-tiger" src="images/hero/tiger.svg" alt="" width="814" height="432" loading="lazy" decoding="async">
+            <!-- the far tiger walks slowly along the forest edge (its stride is inside tiger-walk.svg;
+                 the walk across is css/hero.css). Reduced motion: the still picture -->
+            <picture class="jb-tiger-wrap"><source media="(prefers-reduced-motion: reduce)" srcset="images/hero/tiger.svg"><img class="jb-tiger" src="images/hero/tiger-walk.svg" alt="" width="400" height="200" loading="lazy" decoding="async"></picture>
         </div>
         <div class="jb-layer jb-resort" data-px="9">
-            <img class="jb-resort__refl" src="images/hero/resort.svg?v=2" alt="" width="1000" height="400" decoding="async">
+            <img class="jb-resort__refl" src="images/hero/resort.svg?v=4" alt="" width="1000" height="400" decoding="async">
             <div class="jb-shimmer"><i></i><i></i></div>
-            <img class="jb-resort__img" src="images/hero/resort.svg?v=2" alt="Jhore Jole Jongole resort on the riverbank at golden hour" width="1000" height="400" fetchpriority="high" decoding="async">
+            <img class="jb-resort__img" src="images/hero/resort.svg?v=4" alt="Jhore Jole Jongole resort on the riverbank at golden hour" width="1000" height="400" fetchpriority="high" decoding="async">
             <!-- the resort flag with the logo, waving on the main roof -->
             <div class="jb-flag"><span class="jb-flag__pole"></span><div class="jb-flag__cloth"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div></div>
         </div>
         <!-- fish: shadows gliding under the surface, and now and then one leaps (js/hero.js) -->
         <div class="jb-layer jb-fish" data-px="12"></div>
         <div class="jb-layer jb-river" data-px="14">
+            <!-- the boatman rows in from the far right carrying a Book Now sign (css/hero.css);
+                 it stops while the pointer is on it, so the sign is easy to click -->
             <div class="jb-boat">
+                <a class="jb-boat__book" href="https://reservations.hotel-spider.com/03m67c56482208c5" target="_blank" rel="noopener" data-bk="hero-boat"><span class="jb-boat__cloth"><span>Book Now</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M16 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
                 <img src="images/hero/boat-dinghy.svg" alt="" width="420" height="170" loading="lazy" decoding="async">
+                <!-- the water the boat cuts: ripples at the bow, a foam wake trailing behind -->
+                <span class="jb-boat__bow" aria-hidden="true"><i></i><i></i></span>
+                <svg class="jb-boat__wake" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11C50 10 130 6 240 1"/><path d="M0 13C50 14 130 18 240 23"/><path d="M2 11.6C70 11 150 9.5 230 8"/><path d="M2 12.4C70 13 150 14.5 230 16"/><path d="M0 12H160"/></svg>
                 <img class="jb-boat__refl" src="images/hero/boat-dinghy.svg" alt="" width="420" height="170" loading="lazy" decoding="async">
             </div>
         </div>
@@ -57,6 +69,7 @@
         </div>
     </div>
 </section>
+</div>
 
 <section class="about-sec hp-sec hp-about" id="about" style="min-height: 600px;">
     <div class="container">

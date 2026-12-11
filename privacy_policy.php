@@ -35,7 +35,7 @@
                         <div class="col-12">
                             <div class="service-info check-service content_page check-in">
                                 <div class="inner-heading">
-                                    <h2>Privacy Policy <span></span></h2>
+                                    <h2>Privacy Policy</h2>
 
                           <p>Jhore Jole Jongole respects your right to privacy. Any personal information that you share with us, like your name, date of birth, address, marital status, telephone number, credit card particulars and the like, shall be entitled to privacy and kept confidential.
                             assures you that your personal information shall not be permitted to be used/disclosed, save for the purpose of doing the intended business with you, or if required to be disclosed under the due process of law.

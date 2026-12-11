@@ -34,7 +34,7 @@
 
                     <div class="col-12">
                         <div class="inner-heading">
-                            <h2>Aranyer Din Ratri (Jungle Safari) <span></span></h2>
+                            <h2>Aranyer Din Ratri (Jungle Safari)</h2>
                         </div>
 
                         <div class="check-service safari-service">
@@ -120,7 +120,7 @@ the availability of permissions.</li>
                     <div class="col-12">
                         <div class="key-points">
                             <div class="inner-heading">
-                                <h2>Key Points for Wildlife Travellers <span></span></h2>
+                                <h2>Key Points for Wildlife Travellers</h2>
                             </div>
 
                             <ul class="check-in safari-inner-lists">

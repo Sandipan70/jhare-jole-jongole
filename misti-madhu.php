@@ -36,7 +36,7 @@
                             <div class="check-service "> 
                                 
                                 <div class="inner-heading">
-                                    <h2>Misti Madhu <span></span></h2>
+                                    <h2>Misti Madhu</h2>
                                 </div>
 
                                 <div class="guest-info">

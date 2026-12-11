@@ -34,7 +34,7 @@
 
                         <div class="col-12">
                             <div class="inner-heading" id="honey-img">
-                                <h2>Edutourism <span></span></h2>
+                                <h2>Edutourism</h2>
                             </div>                            
                         </div>
 

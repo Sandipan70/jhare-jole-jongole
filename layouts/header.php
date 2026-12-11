@@ -97,22 +97,28 @@
   <?php if (basename($_SERVER["SCRIPT_NAME"]) !== "index.php"): ?>
   <!-- the old homepage banner's styles; the homepage's new banner (css/hero.css) doesn't use them -->
   <link rel="stylesheet" href="css/redesign.css?v=7">
+  <!-- inner pages: the shorter golden-hour banner and the scroll reveals (css/inner.css, js/inner.js) -->
+  <link rel="stylesheet" href="css/inner.css?v=68">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap"></noscript>
+  <!-- numbers only (digits): Marcellus, lining figures, in place of Cormorant's old-style ones -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap&text=0123456789%2C.">
   <?php endif; ?>
   <?php if (basename($_SERVER["SCRIPT_NAME"]) === "index.php"): ?>
   <!-- homepage banner (css/hero.css): its title font, and the resort artwork it opens on -->
-  <link rel="stylesheet" href="css/hero.css?v=26">
+  <link rel="stylesheet" href="css/hero.css?v=36">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"></noscript>
-  <link rel="preload" as="image" href="images/hero/resort.svg?v=2" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero/resort.svg?v=4" fetchpriority="high">
   <?php endif; ?>
-  <link rel="preload" as="style" id="hp-css" href="css/home.css?v=36" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/home.css?v=36"></noscript>
+  <link rel="preload" as="style" id="hp-css" href="css/home.css?v=37" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/home.css?v=37"></noscript>
   <!-- homepage sections below the banner only (built after the first interaction): not render-blocking -->
-  <link rel="preload" as="style" id="hp-fx-css" href="css/home-fx.css?v=61" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/home-fx.css?v=61"></noscript>
-  <link rel="stylesheet" href="css/header.css?v=4">
-  <link rel="preload" as="style" id="bk-css" href="css/booking.css?v=14" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="css/booking.css?v=14"></noscript>
+  <link rel="preload" as="style" id="hp-fx-css" href="css/home-fx.css?v=75" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/home-fx.css?v=75"></noscript>
+  <link rel="stylesheet" href="css/header.css?v=10">
+  <link rel="preload" as="style" id="bk-css" href="css/booking.css?v=15" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/booking.css?v=15"></noscript>
   <script>
     /* Marks JS as available so intro animations can start from hidden states.
        Falls back to fully visible content if the animation library fails to load. */
@@ -299,7 +305,7 @@
 </head>
 
 <body>
-<?php if (basename($_SERVER['SCRIPT_NAME']) === 'index.php') include(__DIR__ . '/loader.php'); ?>
+<?php include(__DIR__ . '/loader.php'); /* the loader on every page (inner pages: it lifts on load) */ ?>
   <!-- (Optional) GTM noscript: keep for compliance; doesn't affect speed much -->
   <noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPXNRS7"

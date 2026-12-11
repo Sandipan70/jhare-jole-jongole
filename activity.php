@@ -37,7 +37,7 @@
                             <div class="check-service "> 
                                 
                                 <div class="inner-heading">
-                                    <h2>Activity <span></span></h2>
+                                    <h2>Activity</h2>
                                 </div>
 
                                 <div class="guest-info">

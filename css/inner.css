@@ -1,0 +1,4248 @@
+/* =========================================================================
+   Inner pages (every page except the homepage): a shorter banner in the
+   homepage banner's golden-hour colours, and light scroll reveals.
+   Loaded from layouts/header.php on inner pages only; motion: js/inner.js.
+   ========================================================================= */
+
+/* ---- the banner: shorter, photo with a warm evening grade ------------------ */
+.inner-banner {
+  position: relative;
+  overflow: hidden;
+  background: #1f3a2e;
+}
+
+/* some banners are an owl carousel that never starts (main.js looks for
+   .inner-banner1): show the first slide as a plain banner */
+.inner-banner .banner-slider,
+.inner-banner .owl-carousel {
+  display: block !important;
+}
+
+.inner-banner .banner-slider .item ~ .item {
+  display: none;
+}
+
+.inner-banner .banner-slider .item {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(320px, 13vw + 150px, 420px) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  isolation: isolate;
+}
+
+.gallery-banner .banner-slider .item {
+  background-position: center 42% !important;
+}
+
+/* the photo layer js/inner.js adds, so the photo can drift slowly without the words */
+.inner-banner .ib-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: inherit;
+  transform-origin: 60% 50%;
+  animation: ibDrift 24s ease-out both;
+}
+
+.gallery-banner .ib-photo {
+  background-position: center 42%;
+}
+
+@keyframes ibDrift {
+  from { transform: scale(1); }
+  to   { transform: scale(1.07); }
+}
+
+/* the grade: deep forest green at the top (under the header) and the bottom,
+   warm gold light from the upper right, like the homepage at golden hour */
+.inner-banner .item::after {
+  background:
+    radial-gradient(70% 90% at 78% 18%, rgba(201, 164, 92, 0.32), rgba(201, 164, 92, 0) 62%),
+    linear-gradient(180deg, rgba(14, 30, 24, 0.82) 0%, rgba(14, 30, 24, 0.35) 42%, rgba(20, 42, 33, 0.78) 100%) !important;
+}
+
+.inner-banner .item > .container {
+  position: relative;
+}
+
+/* bottom room clears the wave along the banner's edge */
+.inner-banner .banner-content.banner-content {
+  max-width: 760px;
+  padding-top: 0;
+  padding-bottom: clamp(48px, 4.4vw, 74px);
+}
+
+/* label above the title (added by js/inner.js) */
+.inner-banner .ib-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font: 600 0.72rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e3c27e;
+  animation: ibFade 0.9s 0.15s ease-out both;
+}
+
+.inner-banner .ib-eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  animation: ibLine 1s 0.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.inner-banner .banner-content h1 {
+  margin: 0;
+  font-family: "Marcellus", "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 1.6rem + 2.3vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: #f7f3ea;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+  animation: ibRise 1.1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Home / page (added by js/inner.js) */
+.inner-banner .ib-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font: 400 0.82rem/1.4 "Poppins", sans-serif;
+  letter-spacing: 0.04em;
+  color: rgba(247, 243, 234, 0.72);
+  animation: ibFade 0.9s 0.55s ease-out both;
+}
+
+.inner-banner .ib-crumbs a {
+  color: #e3c27e;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.inner-banner .ib-crumbs a:hover {
+  color: #f7f3ea;
+}
+
+.inner-banner .ib-crumbs i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c9a45c;
+}
+
+/* a soft wave in the page colour along the bottom: the banner flows into the page */
+.inner-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+  height: clamp(18px, 2.4vw, 36px);
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'><path fill='%23fffff2' d='M0 40V24C180 10 360 4 560 12S900 34 1100 30S1340 14 1440 10V40Z'/></svg>") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@keyframes ibRise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ibFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ibLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (max-width: 991px) {
+  .inner-banner .banner-slider .item {
+    height: 270px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .inner-banner .banner-slider .item {
+    height: 220px !important;
+  }
+
+  .inner-banner .banner-content.banner-content {
+    padding-bottom: 32px;
+  }
+
+  .inner-banner .ib-eyebrow {
+    margin-bottom: 8px;
+    font-size: 0.62rem;
+  }
+
+  .inner-banner .ib-crumbs {
+    margin-top: 8px;
+    font-size: 0.74rem;
+  }
+}
+
+/* ---- section headings: a short gold line under each (the empty span) ------- */
+.inner-room .inner-heading h2 > span:empty {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #c9a45c, rgba(201, 164, 92, 0));
+  transform-origin: left;
+}
+
+/* ---- scroll reveals (js/inner.js adds .ir-r, then .is-in when in view) ------ */
+.ir-r {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.ir-r.ir-zoom {
+  transform: translate3d(0, 16px, 0) scale(0.95);
+}
+
+.ir-r.ir-side {
+  transform: translate3d(-34px, 0, 0);
+}
+
+.ir-r.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.ir-r.ir-head > span:empty {
+  transform: scaleX(0);
+  transition: transform 1s 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.ir-r.ir-head.is-in > span:empty {
+  transform: scaleX(1);
+}
+
+/* ---- reduced motion: everything shown at once, no drift ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .inner-banner .ib-photo,
+  .inner-banner .ib-eyebrow,
+  .inner-banner .ib-eyebrow::before,
+  .inner-banner .banner-content h1,
+  .inner-banner .ib-crumbs {
+    animation: none;
+  }
+
+  .ir-r,
+  .ir-r.ir-head > span:empty {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   Rooms page (rooms.php): the room cards as large editorial panels
+   - the photo slider takes the larger half, the cards alternate sides
+   - thumbnails float on the photo in a frosted strip, with arrows and a count
+   - the room name in Cormorant, a big outlined number, the price in gold,
+     amenities as chips, a gold "Details & Book" button
+   Markup unchanged; js/inner.js adds the number, arrows and count.
+   ========================================================================= */
+.inner-room .rom_dtls {
+  margin-top: clamp(26px, 3vw, 44px);
+}
+
+.inner-room .rom_dtls .room_row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(201, 164, 92, 0.12), rgba(201, 164, 92, 0) 55%),
+    #fbf8ef;
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  box-shadow: 0 30px 60px -38px rgba(31, 58, 46, 0.45);
+  transition: box-shadow 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room .rom_dtls .room_row:hover {
+  box-shadow: 0 40px 70px -36px rgba(31, 58, 46, 0.55);
+}
+
+.inner-room .rom_dtls .room_row > [class*="col-"] {
+  width: auto;
+  max-width: none;
+  flex: none;
+  padding: 0;
+}
+
+/* every second room: photo on the right */
+.inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+}
+
+.inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row > :first-child {
+  order: 2;
+}
+
+/* ---- the photo -------------------------------------------------------------- */
+.inner-room .rom_dtls .syning-slick {
+  height: 100%;
+  overflow: hidden;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+  width: 100%;
+  height: clamp(320px, 30vw, 460px) !important;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room .rom_dtls .room_row:hover .slider-for .room_img img {
+  transform: scale(1.04);
+}
+
+/* a soft shade at the bottom, under the thumbnails */
+.inner-room .rom_dtls .syning-slick::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(14, 30, 24, 0.55), rgba(14, 30, 24, 0));
+  pointer-events: none;
+}
+
+/* the thumbnails float on the photo */
+.inner-room .rom_dtls .syning-slick .slider-nav {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+  width: 262px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(14, 30, 24, 0.42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.inner-room .rom_dtls .syning-slick .slider-nav .slick-list {
+  padding: 0 !important;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-nav .room_img img {
+  width: 74px;
+  height: 50px !important;
+  border-radius: 9px;
+  opacity: 0.7;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: opacity 0.3s, outline-color 0.3s;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-nav .slick-current .room_img img,
+.inner-room .rom_dtls .syning-slick .slider-nav .room_img img:hover {
+  opacity: 1;
+  outline-color: #e3c27e;
+}
+
+/* arrows and count (js/inner.js) */
+.inner-room .rm-ctrl {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f7f3ea;
+  font: 500 0.78rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.inner-room .rm-ctrl button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(247, 243, 234, 0.55);
+  border-radius: 50%;
+  background: rgba(14, 30, 24, 0.25);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.inner-room .rm-ctrl button:hover {
+  background: #c9a45c;
+  border-color: #c9a45c;
+  color: #1f3a2e;
+}
+
+.inner-room .rm-ctrl svg {
+  width: 16px;
+  height: 10px;
+}
+
+/* ---- the words ---------------------------------------------------------------- */
+.inner-room .rom_dtls .room_info {
+  position: relative;
+  display: grid;
+  align-content: center;
+  grid-template-areas: "title" "price" "note" "amen" "cta";
+  height: 100%;
+  padding: clamp(28px, 3.6vw, 60px) clamp(24px, 3.6vw, 60px);
+}
+
+/* the title row's two pieces join the grid */
+.inner-room .rom_dtls .room_txt {
+  display: contents;
+}
+
+.inner-room .rm-num {
+  position: absolute;
+  top: clamp(14px, 2vw, 30px);
+  right: clamp(18px, 2.6vw, 40px);
+  font: 500 clamp(3.4rem, 2.4rem + 3vw, 6rem)/1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201, 164, 92, 0.55);
+  pointer-events: none;
+}
+
+.inner-room .rom_dtls .room_info .room_txt h3 {
+  grid-area: title;
+  margin: 0;
+  font: 500 clamp(2.1rem, 1.5rem + 1.6vw, 3.2rem)/1.05 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  color: #1f3a2e;
+}
+
+.inner-room .rom_dtls .room_info .room_txt h3::before {
+  content: "Ghore Baire";
+  display: block;
+  margin-bottom: 10px;
+  font: 600 0.68rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b38a44;
+}
+
+.inner-room .rom_dtls .room-price {
+  grid-area: price;
+  margin: 18px 0 2px;
+  font: 500 clamp(1.7rem, 1.3rem + 0.9vw, 2.3rem)/1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  color: #b38a44;
+}
+
+.inner-room .rom_dtls .gry_txt {
+  grid-area: note;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: #8b938f;
+}
+
+.inner-room .rom_dtls .room_aminities {
+  grid-area: amen;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 164, 92, 0.3);
+}
+
+.inner-room .rom_dtls .room_aminities h4 {
+  margin-bottom: 14px;
+  font: 600 0.7rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #1f3a2e;
+}
+
+.inner-room .rom_dtls .ami_list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.inner-room .rom_dtls .ami_list li {
+  width: auto;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(31, 58, 46, 0.08);
+  font-size: 0.86rem;
+  color: #3e4a45;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.inner-room .rom_dtls .ami_list li:hover {
+  border-color: rgba(201, 164, 92, 0.6);
+  transform: translateY(-2px);
+}
+
+.inner-room .rom_dtls .ami_icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-radius: 50%;
+  background: #fbf3df;
+}
+
+.inner-room .rom_dtls .ami_icon img {
+  width: 18px;
+  height: 18px;
+}
+
+.inner-room .rom_dtls .room_info .room_txt .book_btn {
+  grid-area: cta;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  margin-top: 26px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c47c 0%, #c9a45c 55%, #a8813d 100%);
+  color: #1f3a2e;
+  font: 600 0.78rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 24px -14px rgba(168, 129, 61, 0.9);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.inner-room .rom_dtls .room_info .room_txt .book_btn::after {
+  content: "\2192";
+  font-size: 1rem;
+  transition: transform 0.3s;
+}
+
+.inner-room .rom_dtls .room_info .room_txt .book_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -14px rgba(168, 129, 61, 1);
+  color: #1f3a2e;
+}
+
+.inner-room .rom_dtls .room_info .room_txt .book_btn:hover::after {
+  transform: translateX(4px);
+}
+
+/* ---- entrance: the photo opens like a curtain from its outer edge -------------- */
+.inner-room .rom_dtls .room_row.ir-r .syning-slick {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.3s 0.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row.ir-r .syning-slick {
+  clip-path: inset(0 0 0 100%);
+}
+
+.inner-room .rom_dtls .room_row.ir-r.is-in .syning-slick,
+.inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row.ir-r.is-in .syning-slick {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---- tablets and phones: photo on top --------------------------------------- */
+@media (max-width: 991px) {
+  .inner-room .rom_dtls .room_row,
+  .inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row > :first-child {
+    order: 0;
+  }
+
+  .inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+    height: clamp(240px, 52vw, 380px) !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .inner-room .rom_dtls .room_row {
+    border-radius: 20px;
+  }
+
+  .inner-room .rom_dtls .syning-slick .slider-nav {
+    left: 12px;
+    bottom: 12px;
+    width: 196px;
+  }
+
+  .inner-room .rom_dtls .syning-slick .slider-nav .room_img img {
+    width: 54px;
+    height: 38px !important;
+  }
+
+  .inner-room .rm-ctrl {
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .inner-room .rm-ctrl .rm-count {
+    display: none;
+  }
+
+  .inner-room .rm-ctrl button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .inner-room .rom_dtls .ami_list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-room .rom_dtls .room_row.ir-r .syning-slick {
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* rooms: the photo fills the whole height of its card (the words decide the height),
+   and the three thumbnails always stay in view */
+.inner-room .rom_dtls .syning-slick .slider-for,
+.inner-room .rom_dtls .syning-slick .slider-for .slick-list,
+.inner-room .rom_dtls .syning-slick .slider-for .slick-track,
+.inner-room .rom_dtls .syning-slick .slider-for .slick-slide,
+.inner-room .rom_dtls .syning-slick .slider-for .slick-slide > div,
+.inner-room .rom_dtls .syning-slick .slider-for .room_img {
+  height: 100% !important;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+  height: 100% !important;
+  min-height: clamp(320px, 30vw, 460px);
+}
+
+.inner-room .rom_dtls .syning-slick .slider-nav .slick-track {
+  transform: none !important;
+  width: auto !important;
+  display: flex !important;
+  gap: 6px;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-nav .slick-slide {
+  margin: 0 !important;
+}
+
+@media (max-width: 991px) {
+  .inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+    min-height: clamp(240px, 52vw, 380px);
+  }
+}
+
+/* tablets and phones: one column, so the photo has its own height */
+@media (max-width: 991px) {
+  .inner-room .rom_dtls .syning-slick,
+  .inner-room .rom_dtls .syning-slick .slider-for,
+  .inner-room .rom_dtls .syning-slick .slider-for .slick-list,
+  .inner-room .rom_dtls .syning-slick .slider-for .slick-track,
+  .inner-room .rom_dtls .syning-slick .slider-for .slick-slide,
+  .inner-room .rom_dtls .syning-slick .slider-for .slick-slide > div,
+  .inner-room .rom_dtls .syning-slick .slider-for .room_img {
+    height: auto !important;
+  }
+
+  .inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+    height: clamp(240px, 52vw, 380px) !important;
+    min-height: 0;
+  }
+}
+
+/* =========================================================================
+   v2 (2026-12-10): banner as an illustrated golden-hour river scene, section
+   headings in the homepage style, compact room cards
+   ========================================================================= */
+
+/* ---- banner: sky to river, the sun on the horizon (72%), the far forest --------- */
+.inner-banner .banner-slider .item {
+  background:
+    radial-gradient(34% 60% at 64% 72%, rgba(255, 210, 132, 0.55), rgba(255, 210, 132, 0) 70%),
+    linear-gradient(180deg, #0d201a 0%, #1a3329 20%, #3e4a32 42%, #8c7444 60%, #d6b06a 71.6%,
+      #3d6a62 72%, #2a514a 82%, #18342d 100%) !important;
+}
+
+/* the sun, half behind the forest */
+.inner-banner .banner-slider .item::before {
+  content: "";
+  position: absolute;
+  left: 64%;
+  bottom: calc(28% - 6px);
+  z-index: -1;
+  width: clamp(50px, 4.6vw, 82px);
+  aspect-ratio: 1;
+  margin-left: calc(clamp(50px, 4.6vw, 82px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6da 0%, #ffdc92 48%, #f1b65c 100%);
+  box-shadow: 0 0 40px 16px rgba(255, 200, 110, 0.45), 0 0 120px 60px rgba(255, 190, 100, 0.2);
+  animation: ibSunUp 2.2s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* the far forest along the horizon (was the photo's dark overlay) */
+.inner-banner .banner-slider .item::after {
+  top: auto !important;
+  bottom: 28% !important;
+  z-index: -1 !important;
+  height: clamp(40px, 5.4vw, 86px) !important;
+  background: url(../images/hero/treeline-mid.svg) left bottom / auto 100% repeat-x !important;
+  filter: brightness(0.7) saturate(0.75);
+  opacity: 0.95;
+}
+
+/* shimmer on the water under the sun */
+.inner-banner .ib-glitter {
+  position: absolute;
+  left: 48%;
+  width: 32%;
+  top: 73%;
+  bottom: 6%;
+  z-index: -1;
+  background: repeating-linear-gradient(180deg, rgba(255, 224, 160, 0.55) 0 1px, rgba(255, 224, 160, 0) 1px 7px);
+  -webkit-mask: radial-gradient(50% 100% at 50% 0%, #000 0%, transparent 75%);
+  mask: radial-gradient(50% 100% at 50% 0%, #000 0%, transparent 75%);
+  animation: ibGlint 3.4s ease-in-out infinite alternate;
+}
+
+/* a few birds crossing slowly */
+.inner-banner .ib-birds {
+  position: absolute;
+  left: 0;
+  top: 30%;
+  z-index: -1;
+  width: 80px;
+  height: 30px;
+  animation: ibBirds 46s linear infinite;
+}
+
+.inner-banner .ib-birds i {
+  position: absolute;
+  width: 12px;
+  height: 5px;
+  border-top: 1.5px solid rgba(20, 30, 24, 0.75);
+  border-radius: 50% 50% 0 0;
+  animation: ibFlap 0.9s ease-in-out infinite alternate;
+}
+
+.inner-banner .ib-birds i:nth-child(1) { left: 0; top: 10px; }
+.inner-banner .ib-birds i:nth-child(2) { left: 18px; top: 2px; animation-delay: -0.3s; }
+.inner-banner .ib-birds i:nth-child(3) { left: 34px; top: 14px; animation-delay: -0.6s; }
+
+/* the page's photo in an arched frame on the right */
+.inner-banner .ib-frame {
+  position: absolute;
+  right: clamp(24px, 8vw, 150px);
+  bottom: 11%;
+  z-index: 1;
+  width: clamp(130px, 11vw, 176px);
+  aspect-ratio: 4 / 5;
+  border: 5px solid rgba(247, 243, 234, 0.95);
+  border-radius: 999px 999px 14px 14px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 26px 44px -18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 164, 92, 0.5);
+  rotate: 3deg;
+  animation: ibFrameIn 1.2s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both, ibFloat 7s 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes ibSunUp {
+  from { transform: translateY(26px); opacity: 0.4; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes ibGlint {
+  from { opacity: 0.55; transform: scaleX(0.96); }
+  to   { opacity: 1; transform: scaleX(1.04); }
+}
+
+@keyframes ibBirds {
+  from { transform: translateX(-10vw); }
+  to   { transform: translateX(110vw); }
+}
+
+@keyframes ibFlap {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(-0.4) translateY(2px); }
+}
+
+@keyframes ibFrameIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ibFloat {
+  from { translate: 0 0; }
+  to   { translate: 0 -8px; }
+}
+
+@media (max-width: 767px) {
+  .inner-banner .ib-frame {
+    display: none;
+  }
+
+  .inner-banner .banner-slider .item::before {
+    left: 78%;
+  }
+
+  .inner-banner .ib-glitter {
+    left: 60%;
+  }
+}
+
+/* ---- section headings like the homepage's -------------------------------------- */
+.inner-room .inner-heading > h2.ih-title {
+  margin-bottom: 0;
+  font: 500 clamp(2.2rem, 1.6rem + 1.7vw, 3.3rem)/1.08 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  color: #1f3a2e;
+  letter-spacing: 0.005em;
+}
+
+.inner-room .inner-heading > h2.ih-title em {
+  font-style: italic;
+  color: #b38a44;
+}
+
+.inner-room .ih-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font: 600 0.7rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b38a44;
+}
+
+.inner-room .ih-label::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* the old underline goes; a short gold rule under titles without a label */
+.inner-room .inner-heading > h2.ih-title > span:empty {
+  width: 46px;
+  margin-top: 16px;
+}
+
+.inner-room .inner-heading > h2.ih-title .ih-label ~ span:empty {
+  display: none;
+}
+
+/* ---- compact room cards ------------------------------------------------------------ */
+.inner-room .rom_dtls {
+  margin-top: 22px;
+}
+
+.inner-room .rom_dtls .room_row,
+.inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: 20px;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+  min-height: clamp(240px, 20vw, 300px);
+}
+
+.inner-room .rom_dtls .room_info {
+  padding: clamp(20px, 2.2vw, 34px) clamp(20px, 2.6vw, 40px);
+}
+
+.inner-room .rm-num {
+  top: clamp(12px, 1.4vw, 22px);
+  right: clamp(16px, 2vw, 30px);
+  font-size: clamp(2.4rem, 1.8rem + 1.6vw, 3.8rem);
+}
+
+.inner-room .rom_dtls .room_info .room_txt h3 {
+  font-size: clamp(1.7rem, 1.25rem + 1.1vw, 2.4rem);
+}
+
+.inner-room .rom_dtls .room_info .room_txt h3::before {
+  margin-bottom: 8px;
+  font-size: 0.62rem;
+}
+
+.inner-room .rom_dtls .room-price {
+  margin-top: 10px;
+  font-size: clamp(1.4rem, 1.15rem + 0.6vw, 1.8rem);
+}
+
+.inner-room .rom_dtls .gry_txt {
+  font-size: 0.76rem;
+}
+
+.inner-room .rom_dtls .room_aminities {
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.inner-room .rom_dtls .room_aminities h4 {
+  margin-bottom: 10px;
+  font-size: 0.64rem;
+}
+
+/* amenities in one light row of small icons instead of chips */
+.inner-room .rom_dtls .ami_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.inner-room .rom_dtls .ami_list li {
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.inner-room .rom_dtls .ami_list li:hover {
+  transform: none;
+}
+
+.inner-room .rom_dtls .ami_icon {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.inner-room .rom_dtls .ami_icon img {
+  width: 15px;
+  height: 15px;
+}
+
+.inner-room .rom_dtls .room_info .room_txt .book_btn {
+  margin-top: 18px;
+  padding: 12px 22px;
+  font-size: 0.72rem;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-nav {
+  left: 14px;
+  bottom: 14px;
+  width: 214px;
+  padding: 5px;
+}
+
+.inner-room .rom_dtls .syning-slick .slider-nav .room_img img {
+  width: 60px;
+  height: 40px !important;
+}
+
+.inner-room .rm-ctrl {
+  right: 14px;
+  bottom: 16px;
+}
+
+.inner-room .rm-ctrl button {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 991px) {
+  .inner-room .rom_dtls .room_row,
+  .inner-room .row > .col-12:nth-child(2n + 3) .rom_dtls .room_row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+    height: clamp(220px, 46vw, 320px) !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .inner-room .rom_dtls .syning-slick .slider-nav {
+    width: 178px;
+  }
+
+  .inner-room .rom_dtls .syning-slick .slider-nav .room_img img {
+    width: 50px;
+    height: 34px !important;
+  }
+
+  .inner-room .rom_dtls .ami_list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-banner .banner-slider .item::before,
+  .inner-banner .ib-glitter,
+  .inner-banner .ib-birds,
+  .inner-banner .ib-birds i,
+  .inner-banner .ib-frame {
+    animation: none;
+  }
+}
+
+/* the label is a span inside the h2: undo the old underline rules (custom.css,
+   style.css) that size and colour every span there */
+.inner-room .inner-heading h2 .ih-label {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+}
+
+/* ---- banner: the scene (forest, sun, shimmer) on the right half, behind the
+        arched photo; the left stays open sky and water under the words ---------- */
+.inner-banner .banner-slider .item::after {
+  left: 34% !important;
+  right: 0 !important;
+  width: auto !important;
+  background-size: max(100%, 1100px) 100% !important;
+  background-position: right bottom !important;
+  background-repeat: no-repeat !important;
+  -webkit-mask: linear-gradient(90deg, transparent 0%, #000 22%);
+  mask: linear-gradient(90deg, transparent 0%, #000 22%);
+}
+
+/* the words sit on a soft shade so nothing behind them competes */
+.inner-banner .banner-content.banner-content {
+  position: relative;
+}
+
+.inner-banner .banner-content.banner-content::before {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -20%;
+  top: -30%;
+  bottom: 0;
+  z-index: -1;
+  background: radial-gradient(60% 70% at 30% 55%, rgba(13, 32, 26, 0.55), rgba(13, 32, 26, 0) 75%);
+  pointer-events: none;
+}
+
+/* ---- compact room cards: the words decide the height, the photo fills it ------- */
+@media (min-width: 992px) {
+  .inner-room .rom_dtls .room_row {
+    min-height: clamp(270px, 22vw, 330px);
+  }
+
+  .inner-room .rom_dtls .room_row > :first-child {
+    position: relative;
+    min-height: 100%;
+  }
+
+  .inner-room .rom_dtls .room_row > :first-child > .syning-slick {
+    position: absolute;
+    inset: 0;
+  }
+
+  .inner-room .rom_dtls .syning-slick .slider-for .room_img img {
+    min-height: 0;
+  }
+}
+
+/* the scene starts further right, clear of long titles; no shade box behind the words */
+.inner-banner .banner-slider .item::after {
+  left: 46% !important;
+  -webkit-mask: linear-gradient(90deg, transparent 0%, #000 30%);
+  mask: linear-gradient(90deg, transparent 0%, #000 30%);
+}
+
+.inner-banner .banner-content.banner-content::before {
+  content: none;
+}
+
+@media (max-width: 767px) {
+  .inner-banner .banner-slider .item::after {
+    left: 40% !important;
+  }
+}
+
+/* =========================================================================
+   Cuisine page (cuisine-of-forrest.php, food-beverage.php): below the banner
+   - the four signature dishes as menu cards: a large photo with the second
+     photo pinned on it like a print, a number, the dish name in Cormorant
+   - "More Food" as a mosaic of photos
+   - beverages as a strip that scrolls sideways, with arrows (js/inner.js)
+   Scoped with :has(.food-service), so only these pages change.
+   ========================================================================= */
+.inner-room:has(.food-service) {
+  counter-reset: dish;
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(201, 164, 92, 0.1), transparent 70%),
+    #fffff2;
+}
+
+/* ---- signature dish cards ---------------------------------------------------- */
+.inner-room:has(.food-service) .col-md-6 > .food-service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0 34px;
+  padding: 14px 14px 24px;
+  border-radius: 22px;
+  background: #fffdf6;
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  box-shadow: 0 26px 50px -36px rgba(31, 58, 46, 0.45);
+  counter-increment: dish;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s;
+}
+
+.inner-room:has(.food-service) .col-md-6 > .food-service:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 34px 60px -34px rgba(31, 58, 46, 0.55);
+}
+
+/* the number on the photo */
+.inner-room:has(.food-service) .col-md-6 > .food-service::before {
+  content: "No. " counter(dish, decimal-leading-zero);
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  z-index: 3;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(14, 30, 24, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #f2d48b;
+  font: 600 0.66rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.inner-room:has(.food-service) .col-md-6 > .food-service .guest-info {
+  order: 1;
+}
+
+.inner-room:has(.food-service) .col-md-6 .rooms-lists.width-50 {
+  position: relative;
+  display: block;
+  height: clamp(240px, 24vw, 330px);
+  margin: 0;
+  padding: 0;
+}
+
+.inner-room:has(.food-service) .col-md-6 .rooms-lists.width-50 li {
+  width: 100% !important;
+  height: 100%;
+}
+
+.inner-room:has(.food-service) .rooms-lists a {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.inner-room:has(.food-service) .rooms-lists a img {
+  border-radius: 0;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s;
+}
+
+.inner-room:has(.food-service) .rooms-lists li a img:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.inner-room:has(.food-service) .col-md-6 > .food-service:hover li:first-child img {
+  transform: scale(1.06);
+}
+
+/* the second photo pinned on the first, like a print */
+.inner-room:has(.food-service) .col-md-6 .rooms-lists.width-50 li:nth-child(2) {
+  position: absolute;
+  right: 18px;
+  bottom: -26px;
+  z-index: 2;
+  width: 34% !important;
+  height: 46%;
+}
+
+.inner-room:has(.food-service) .col-md-6 .rooms-lists.width-50 li:nth-child(2) a {
+  border: 5px solid #fffdf6;
+  border-radius: 14px;
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.45);
+  transform: rotate(4deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room:has(.food-service) .col-md-6 > .food-service:hover li:nth-child(2) a {
+  transform: rotate(0deg) translateY(-8px) scale(1.04);
+}
+
+/* the dish name under the photos, its icon in a gold ring */
+.inner-room:has(.food-service) h4.food-with-icon {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: none;
+  margin: 30px 8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #1f3a2e;
+  font: 500 clamp(1.6rem, 1.2rem + 1vw, 2.2rem)/1.1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+/* black in the icon's own colours, so the filter turns icon and ring both gold */
+.inner-room:has(.food-service) .food-with-icon img {
+  flex: 0 0 46px;
+  width: 46px;
+  max-width: none;
+  height: 46px;
+  padding: 11px;
+  margin: 0;
+  bottom: 0;
+  border: 1.5px solid #000;
+  border-radius: 50%;
+  filter: invert(62%) sepia(38%) saturate(620%) hue-rotate(3deg) brightness(92%);
+}
+
+/* ---- "More Food": a mosaic --------------------------------------------------------- */
+.inner-room:has(.food-service) .col-md-12 > .food-service {
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+}
+
+.inner-room:has(.food-service) .col-md-12 > .food-service h4.food-with-icon {
+  order: 0;
+  margin: 0 0 22px;
+  font-size: clamp(2rem, 1.5rem + 1.4vw, 3rem);
+}
+
+.inner-room:has(.food-service) .col-md-12 > .food-service .guest-info {
+  order: 1;
+}
+
+.inner-room:has(.food-service) .rooms-lists.width-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: clamp(110px, 10vw, 160px);
+  grid-auto-flow: dense;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.inner-room:has(.food-service) .rooms-lists.width-6 li {
+  width: auto !important;
+  height: auto !important;
+}
+
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 1),
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 8) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 5) {
+  grid-column: span 2;
+}
+
+.inner-room:has(.food-service) .rooms-lists a {
+  position: relative;
+  height: 100%;
+}
+
+/* hover: a warm veil and a gold "+" to say it opens */
+.inner-room:has(.food-service) .rooms-lists a::after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(14, 30, 24, 0.15), rgba(14, 30, 24, 0.55));
+  color: #f2d48b;
+  font: 300 2.4rem/1 "Poppins", sans-serif;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.inner-room:has(.food-service) .rooms-lists a:hover::after {
+  opacity: 1;
+}
+
+.inner-room:has(.food-service) .rooms-lists a:hover img {
+  transform: scale(1.07);
+}
+
+/* ---- beverages: a strip that scrolls sideways --------------------------------------- */
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) {
+  position: relative;
+  margin-top: 40px;
+}
+
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .rooms-lists {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin: 0;
+  padding: 4px 2px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-mask: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  mask: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+}
+
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .rooms-lists::-webkit-scrollbar {
+  display: none;
+}
+
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .rooms-lists li {
+  flex: 0 0 clamp(200px, 21vw, 280px);
+  width: auto !important;
+  height: clamp(260px, 26vw, 360px) !important;
+  scroll-snap-align: start;
+}
+
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .rooms-lists a {
+  border-radius: 18px;
+}
+
+/* the arrows beside the heading (js/inner.js) */
+.inner-room .cu-arrows {
+  position: absolute;
+  right: 12px;
+  top: 6px;
+  display: flex;
+  gap: 10px;
+}
+
+.inner-room .cu-arrows button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(31, 58, 46, 0.25);
+  border-radius: 50%;
+  background: #fffdf6;
+  color: #1f3a2e;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.inner-room .cu-arrows button:hover {
+  background: #1f3a2e;
+  border-color: #1f3a2e;
+  color: #f2d48b;
+}
+
+.inner-room .cu-arrows svg {
+  width: 18px;
+  height: 10px;
+}
+
+@media (max-width: 991px) {
+  .inner-room:has(.food-service) .rooms-lists.width-6 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .inner-room:has(.food-service) .col-md-6 > .food-service {
+    margin-bottom: 26px;
+  }
+
+  .inner-room:has(.food-service) .rooms-lists.width-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+    gap: 8px;
+  }
+
+  .inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .rooms-lists li {
+    flex-basis: 64vw;
+    height: 300px !important;
+  }
+
+  .inner-room .cu-arrows {
+    display: none;
+  }
+}
+
+/* the mosaic fills its last row: 20 photos = 36 cells = six full rows */
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n) {
+  grid-column: span 2;
+}
+
+@media (max-width: 767px) {
+  .inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n),
+  .inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 5) {
+    grid-column: auto;
+  }
+}
+
+/* the mosaic, in blocks of ten photos that exactly fill three rows of six:
+     row 1: big(2x2) . . wide(2x1)
+     row 2: big      . . big(2x2)
+     row 3: wide . .     big
+   placed in order (no dense packing), so there is never a hole */
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 {
+  grid-auto-flow: row;
+}
+
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 1),
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 7) {
+  grid-column: span 2 !important;
+  grid-row: span 2 !important;
+}
+
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 4),
+.inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(10n + 8) {
+  grid-column: span 2 !important;
+}
+
+/* tablets (4 columns): a big one and singles, every five photos fill two rows */
+@media (max-width: 991px) {
+  .inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(n) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(5n + 1) {
+    grid-column: span 2 !important;
+    grid-row: span 2 !important;
+  }
+}
+
+/* phones (2 columns): a big one, then four singles */
+@media (max-width: 767px) {
+  .inner-room:has(.food-service) .col-md-12 > .food-service .rooms-lists.width-6 li:nth-child(5n + 1) {
+    grid-column: span 2 !important;
+    grid-row: span 2 !important;
+  }
+}
+
+/* headings: the label sits closer to its title (all inner pages) */
+.inner-room .ih-label {
+  margin-bottom: 4px;
+}
+
+/* cuisine page: more room between the page heading and the dish cards */
+.inner-room:has(.food-service) > .container > .row > .col-12:first-child .inner-heading {
+  margin-bottom: 26px;
+}
+
+/* beverages: the heading, its gold rule and the strip, spaced like "More Food" */
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .inner-heading {
+  margin-bottom: 26px;
+}
+
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .inner-heading h2.ih-title {
+  font-size: clamp(2rem, 1.5rem + 1.4vw, 3rem);
+}
+
+.inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .cu-arrows {
+  top: 10px;
+}
+
+/* =========================================================================
+   1100–1500px: inner pages a size more compact, the same steps as the
+   homepage there (css/home.css): 15px text, 39px section headings, less
+   padding and gaps. The banner is left as it is.
+   ========================================================================= */
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .inner-room {
+    padding: 50px 0 60px;
+  }
+
+  .inner-room p,
+  .inner-room li {
+    font-size: 15px;
+  }
+
+  .inner-room .inner-heading > h2.ih-title {
+    font-size: 39px;
+  }
+
+  .inner-room .ih-label {
+    font-size: 0.64rem;
+  }
+
+  /* rooms */
+  .inner-room .rom_dtls {
+    margin-top: 18px;
+  }
+
+  .inner-room .rom_dtls .room_row {
+    min-height: 260px;
+  }
+
+  .inner-room .rom_dtls .room_info {
+    padding: 22px 28px;
+  }
+
+  .inner-room .rm-num {
+    font-size: 2.6rem;
+  }
+
+  .inner-room .rom_dtls .room_info .room_txt h3 {
+    font-size: 1.75rem;
+  }
+
+  .inner-room .rom_dtls .room-price {
+    font-size: 1.45rem;
+  }
+
+  .inner-room .rom_dtls .ami_list li {
+    font-size: 0.76rem;
+  }
+
+  .inner-room .rom_dtls .room_info .room_txt .book_btn {
+    margin-top: 14px;
+    padding: 11px 20px;
+    font-size: 0.68rem;
+  }
+
+  /* cuisine */
+  .inner-room:has(.food-service) > .container > .row > .col-12:first-child .inner-heading {
+    margin-bottom: 20px;
+  }
+
+  .inner-room:has(.food-service) .col-md-6 > .food-service {
+    margin-bottom: 26px;
+    padding: 12px 12px 20px;
+  }
+
+  .inner-room:has(.food-service) .col-md-6 .rooms-lists.width-50 {
+    height: 250px;
+  }
+
+  .inner-room:has(.food-service) h4.food-with-icon {
+    margin-top: 26px;
+    font-size: 1.6rem;
+  }
+
+  .inner-room:has(.food-service) .food-with-icon img {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+  }
+
+  .inner-room:has(.food-service) .col-md-12 > .food-service h4.food-with-icon,
+  .inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .inner-heading h2.ih-title {
+    font-size: 2.2rem;
+  }
+
+  .inner-room:has(.food-service) .col-md-12 > .food-service h4.food-with-icon {
+    margin-bottom: 18px;
+  }
+
+  .inner-room:has(.food-service) .rooms-lists.width-6 {
+    grid-auto-rows: 120px;
+    gap: 10px;
+  }
+
+  .inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) {
+    margin-top: 30px;
+  }
+
+  .inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .inner-heading {
+    margin-bottom: 20px;
+  }
+
+  .inner-room:has(.food-service) .col-md-12:not(:has(.food-service)) .rooms-lists li {
+    flex-basis: 230px;
+    height: 300px !important;
+  }
+
+  .inner-room .cu-arrows button {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* gallery, activity and other photo lists */
+  .inner-room .rooms-lists li {
+    height: 150px;
+  }
+}
+
+/* =========================================================================
+   Activity page (activity.php): the twelve photos as a mosaic that exactly
+   fills four rows of six (3 big, 3 wide, 6 small), hover zoom with a warm
+   veil and a gold "+". Scoped to the page by its photos (images/act-...).
+     row 1: big  .  .  big
+     row 2: big wide   big
+     row 3: .  .  big  wide
+     row 4: wide   big  .  .
+   ========================================================================= */
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: clamp(120px, 11vw, 180px);
+  grid-auto-flow: row;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li {
+  width: auto !important;
+  height: auto !important;
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 1),
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 4),
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 8) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 5),
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 9),
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 10) {
+  grid-column: span 2;
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists a {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 36px -26px rgba(31, 58, 46, 0.6);
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists a img {
+  border-radius: 0;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists li a img:hover {
+  box-shadow: none;
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists a::after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(14, 30, 24, 0.12), rgba(14, 30, 24, 0.55));
+  color: #f2d48b;
+  font: 300 2.4rem/1 "Poppins", sans-serif;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists a:hover::after {
+  opacity: 1;
+}
+
+.inner-room:has(a[href*="images/act-"]) .rooms-lists a:hover img {
+  transform: scale(1.07);
+}
+
+/* a thin gold frame line inside the big photos */
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 1) a::before,
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 4) a::before,
+.inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 8) a::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  border: 1px solid rgba(242, 212, 139, 0.55);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 {
+    grid-auto-rows: 130px;
+    gap: 10px;
+  }
+}
+
+/* tablets (4 columns): 2 big, 2 wide, 8 small = five full rows */
+@media (max-width: 991px) {
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 1),
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 8) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 6),
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 7) {
+    grid-column: span 2;
+  }
+}
+
+/* phones (2 columns): 2 big, 10 small */
+@media (max-width: 767px) {
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+    gap: 8px;
+  }
+
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 1),
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li:nth-child(12n + 6) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+/* the gold frame line only on the big photos of the six-column layout */
+@media (max-width: 991px) {
+  .inner-room:has(a[href*="images/act-"]) .rooms-lists.width-6 li a::before {
+    content: none !important;
+  }
+}
+
+/* no decorative line under the section titles any more (the empty <span> was
+   removed from the pages; hide it too should one remain) */
+.inner-room .inner-heading h2 > span:empty,
+.inner-room .inner-heading h3 > span:empty {
+  display: none !important;
+}
+
+/* safari: the route titles were white on the cream page (invisible) */
+.inner-room .safari-service > h4 {
+  margin: 22px 0 10px;
+  color: #b38a44;
+  font: 600 0.78rem/1.2 "Poppins", sans-serif;
+  letter-spacing: 0.22em;
+}
+
+/* =========================================================================
+   Safari page (safari.php)
+   1. The four trips as stops on a jungle road: the cards zig-zag either side
+      of a winding road; scrolling drives a jeep down it (like the homepage's
+      safari section), drawing a gold trail; each card lights up as the jeep
+      reaches its stop. Built by js/inner.js.
+   2. Key points as a dark panel of cards, each with its own icon.
+   3. The photos as a mosaic (ten-photo blocks, as on the cuisine page).
+   ========================================================================= */
+
+/* ---- 1. the road and the stops ------------------------------------------------ */
+.inner-room .sf-route {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px minmax(0, 1fr);
+  grid-template-rows: repeat(5, auto);
+  row-gap: 26px;
+  counter-reset: stop;
+}
+
+.inner-room .sf-route > .sf-card:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+.inner-room .sf-route > .sf-card:nth-child(2) { grid-column: 3; grid-row: 2 / span 2; }
+.inner-room .sf-route > .sf-card:nth-child(3) { grid-column: 1; grid-row: 3 / span 2; }
+.inner-room .sf-route > .sf-card:nth-child(4) { grid-column: 3; grid-row: 4 / span 2; }
+
+.inner-room .sf-road {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.inner-room .sf-road svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.inner-room .sf-road__base {
+  fill: none;
+  stroke: #2a3d34;
+  stroke-width: 18;
+  stroke-linecap: round;
+  opacity: 0.92;
+}
+
+.inner-room .sf-road__edge {
+  fill: none;
+  stroke: rgba(201, 164, 92, 0.35);
+  stroke-width: 24;
+  stroke-linecap: round;
+}
+
+.inner-room .sf-road__dash {
+  fill: none;
+  stroke: rgba(242, 212, 139, 0.7);
+  stroke-width: 1.6;
+  stroke-dasharray: 10 12;
+}
+
+.inner-room .sf-road__trail {
+  fill: none;
+  stroke: #e3c27e;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(242, 212, 139, 0.7));
+}
+
+.inner-room .sf-pin {
+  fill: #fffdf6;
+  stroke: #c9a45c;
+  stroke-width: 3;
+  transition: fill 0.4s;
+}
+
+.inner-room .sf-pin.is-on {
+  fill: #c9a45c;
+}
+
+.inner-room .sf-pulse {
+  fill: none;
+  stroke: #e3c27e;
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.inner-room .sf-pulse.is-on {
+  animation: sfPulse 1.8s ease-out infinite;
+}
+
+@keyframes sfPulse {
+  0%   { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+.inner-room .sf-jeep {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 46px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.inner-room .sf-jeep svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* ---- the trip cards -------------------------------------------------------------- */
+.inner-room .sf-route > .sf-card {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin: 0;
+  padding: clamp(22px, 2.3vw, 34px);
+  border-radius: 22px;
+  background: #fffdf6;
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  box-shadow: 0 26px 50px -38px rgba(31, 58, 46, 0.5);
+  counter-increment: stop;
+  transition: border-color 0.5s, box-shadow 0.5s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room .sf-route > .sf-card::before {
+  content: "Stop " counter(stop, decimal-leading-zero);
+  position: absolute;
+  top: clamp(18px, 2vw, 28px);
+  right: clamp(18px, 2vw, 28px);
+  font: 600 0.64rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b38a44;
+}
+
+.inner-room .sf-route > .sf-card.is-reached {
+  border-color: rgba(201, 164, 92, 0.7);
+}
+
+.inner-room .sf-route > .sf-card.is-here {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 2px #c9a45c, 0 34px 60px -30px rgba(168, 129, 61, 0.6);
+}
+
+/* the trip's name, its icon in a ring */
+.inner-room .sf-card .activity-wrapper.safari-activity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: none;
+  margin: 0 0 18px;
+  padding: 0 60px 0 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #1f3a2e;
+  font: 500 clamp(1.6rem, 1.2rem + 1vw, 2.1rem)/1.1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+.inner-room .sf-card .activity-wrapper i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #1f3a2e;
+  color: #f2d48b;
+  font-size: 17px;
+  margin: 0;
+}
+
+/* a fitting icon for each trip: the day, half a day, an hourglass, the evening */
+.inner-room .sf-route > .sf-card:nth-child(1) .activity-wrapper i::before { content: "\f185"; }
+.inner-room .sf-route > .sf-card:nth-child(2) .activity-wrapper i::before { content: "\f017"; }
+.inner-room .sf-route > .sf-card:nth-child(3) .activity-wrapper i::before { content: "\f252"; }
+.inner-room .sf-route > .sf-card:nth-child(4) .activity-wrapper i::before { content: "\f186"; }
+
+.inner-room .sf-card > h4 {
+  margin: 18px 0 10px;
+}
+
+.inner-room .sf-card .activity-wrapper + h4 {
+  margin-top: 4px;
+}
+
+/* the places as a little route: a ring for each, a dashed line between */
+.inner-room .sf-card .check-in {
+  margin: 0;
+  padding: 0;
+}
+
+.inner-room .sf-card .check-in li {
+  position: relative;
+  margin: 0 0 10px;
+  padding-left: 28px;
+  color: #3e4a45;
+  font: 500 15px/1.55 "Poppins", sans-serif;
+}
+
+.inner-room .sf-card .check-in li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.45em;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #c9a45c;
+  border-radius: 50%;
+  background: #fffdf6;
+}
+
+.inner-room .sf-card .check-in li::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: calc(0.45em + 13px);
+  bottom: -10px;
+  border-left: 1px dashed rgba(201, 164, 92, 0.7);
+}
+
+.inner-room .sf-card .check-in li:last-child::after {
+  content: none;
+}
+
+/* the full-day trip, the longest, as the dark featured card */
+.inner-room .sf-route > .sf-card:nth-child(1) {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(201, 164, 92, 0.22), transparent 60%),
+    linear-gradient(160deg, #1f3a2e 0%, #142a21 100%);
+  border-color: rgba(242, 212, 139, 0.3);
+}
+
+.inner-room .sf-route > .sf-card:nth-child(1) .activity-wrapper {
+  color: #f7f3ea;
+}
+
+.inner-room .sf-route > .sf-card:nth-child(1) .activity-wrapper i {
+  background: #c9a45c;
+  color: #1f3a2e;
+}
+
+.inner-room .sf-route > .sf-card:nth-child(1) > h4,
+.inner-room .sf-route > .sf-card:nth-child(1)::before {
+  color: #e3c27e;
+}
+
+.inner-room .sf-route > .sf-card:nth-child(1) .check-in li {
+  color: rgba(247, 243, 234, 0.85);
+}
+
+.inner-room .sf-route > .sf-card:nth-child(1) .check-in li::before {
+  background: #1f3a2e;
+}
+
+/* ---- tablets: a narrower road ------------------------------------------------------ */
+@media (max-width: 991px) {
+  .inner-room .sf-route {
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+  }
+}
+
+/* ---- phones: the road runs down the left, the stops one under another -------------- */
+@media (max-width: 767px) {
+  .inner-room .sf-route {
+    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 18px;
+  }
+
+  .inner-room .sf-route > .sf-card:nth-child(n) {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .inner-room .sf-jeep {
+    width: 36px;
+  }
+
+  .inner-room .sf-card .activity-wrapper.safari-activity {
+    padding-right: 0;
+    padding-top: 18px;
+  }
+}
+
+/* ---- 2. key points: a dark panel of cards ------------------------------------------ */
+.inner-room .key-points.key-points {
+  position: relative;
+  margin-top: clamp(50px, 6vw, 90px);
+  padding: clamp(30px, 4vw, 64px);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(201, 164, 92, 0.2), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(47, 111, 106, 0.35), transparent 60%),
+    linear-gradient(160deg, #1f3a2e 0%, #10241c 100%);
+  overflow: hidden;
+}
+
+.inner-room .key-points .inner-heading > h2.ih-title {
+  color: #f7f3ea;
+}
+
+.inner-room .key-points .inner-heading > h2.ih-title em {
+  color: #e3c27e;
+}
+
+.inner-room .key-points .safari-inner-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.inner-room .key-points .safari-inner-lists li,
+.inner-room .key-points .safari-inner-lists li + li {
+  position: relative;
+  margin: 0;
+  padding: 72px 24px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(242, 212, 139, 0.18);
+  color: rgba(247, 243, 234, 0.74);
+  font: 400 14.5px/1.65 "Poppins", sans-serif;
+  transition: border-color 0.4s, background 0.4s, transform 0.4s;
+}
+
+.inner-room .key-points .safari-inner-lists li:hover {
+  border-color: rgba(242, 212, 139, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-4px);
+}
+
+/* the icon in a gold ring (Font Awesome glyphs): tiger rescue, deer park,
+   mangroves, birds, the watchtower, guides, safety */
+.inner-room .key-points .safari-inner-lists li::before {
+  content: "\f1b0";
+  position: absolute;
+  left: 24px;
+  top: 22px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(242, 212, 139, 0.6);
+  border-radius: 50%;
+  background: none;
+  color: #e3c27e;
+  font: 900 15px/1 "Font Awesome 6 Free";
+}
+
+.inner-room .key-points .safari-inner-lists li:nth-child(2)::before { content: "\f1bb"; }
+.inner-room .key-points .safari-inner-lists li:nth-child(3)::before { content: "\f4d8"; }
+.inner-room .key-points .safari-inner-lists li:nth-child(4)::before { content: "\f4ba"; }
+.inner-room .key-points .safari-inner-lists li:nth-child(5)::before { content: "\f1e5"; }
+.inner-room .key-points .safari-inner-lists li:nth-child(6)::before { content: "\f14e"; }
+.inner-room .key-points .safari-inner-lists li:nth-child(7)::before { content: "\f3ed"; }
+
+.inner-room .key-points .safari-inner-lists li b {
+  display: block;
+  margin-bottom: 8px;
+  color: #f7f3ea;
+  font: 500 1.45rem/1.15 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+/* ---- 3. the photos: a mosaic ----------------------------------------------------- */
+.inner-room:has(.safari-service) .rooms-lists.width-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: clamp(110px, 10vw, 160px);
+  grid-auto-flow: row;
+  gap: 12px;
+  margin: clamp(40px, 5vw, 70px) 0 0;
+  padding: 0;
+}
+
+.inner-room:has(.safari-service) .rooms-lists.width-6 li {
+  width: auto !important;
+  height: auto !important;
+}
+
+.inner-room:has(.safari-service) .rooms-lists.width-6 li:nth-child(10n + 1),
+.inner-room:has(.safari-service) .rooms-lists.width-6 li:nth-child(10n + 7) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.inner-room:has(.safari-service) .rooms-lists.width-6 li:nth-child(10n + 4),
+.inner-room:has(.safari-service) .rooms-lists.width-6 li:nth-child(10n + 8) {
+  grid-column: span 2;
+}
+
+.inner-room:has(.safari-service) .rooms-lists a {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.inner-room:has(.safari-service) .rooms-lists a img {
+  border-radius: 0;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room:has(.safari-service) .rooms-lists li a img:hover {
+  box-shadow: none;
+}
+
+.inner-room:has(.safari-service) .rooms-lists a::after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(14, 30, 24, 0.12), rgba(14, 30, 24, 0.55));
+  color: #f2d48b;
+  font: 300 2.4rem/1 "Poppins", sans-serif;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.inner-room:has(.safari-service) .rooms-lists a:hover::after {
+  opacity: 1;
+}
+
+.inner-room:has(.safari-service) .rooms-lists a:hover img {
+  transform: scale(1.07);
+}
+
+@media (max-width: 991px) {
+  .inner-room:has(.safari-service) .rooms-lists.width-6 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .inner-room:has(.safari-service) .rooms-lists.width-6 li:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .inner-room:has(.safari-service) .rooms-lists.width-6 li:nth-child(5n + 1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner-room:has(.safari-service) .rooms-lists.width-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .inner-room .sf-route > .sf-card {
+    padding: 24px;
+  }
+
+  .inner-room .sf-card .activity-wrapper.safari-activity {
+    font-size: 1.7rem;
+  }
+
+  .inner-room .sf-card .check-in li {
+    font-size: 14.5px;
+  }
+
+  .inner-room .key-points .safari-inner-lists li {
+    font-size: 14px;
+  }
+
+  .inner-room:has(.safari-service) .rooms-lists.width-6 {
+    grid-auto-rows: 120px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-room .sf-pulse.is-on {
+    animation: none;
+  }
+}
+
+/* ---- the JJJ flag on the safari jeep ---------------------------------------------
+   A gold pole from the jeep's middle and a deep-green pennant with the logo; the
+   cloth is six strips, each showing its slice of the flag and rippling a moment
+   after the one before (like the flag on the homepage's resort). */
+.inner-room .sf-flag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.inner-room .sf-flag__pole {
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 46px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f2d48b, #a8813d);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+}
+
+.inner-room .sf-flag__pole::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f2d48b;
+  box-shadow: 0 0 6px 1px rgba(242, 212, 139, 0.7);
+}
+
+.inner-room .sf-flag__cloth {
+  --fw: 46px;
+  --fh: 32px;
+  position: absolute;
+  left: 1px;
+  bottom: calc(46px - var(--fh) - 2px);
+  display: flex;
+  width: var(--fw);
+  height: var(--fh);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+}
+
+.inner-room .sf-flag__cloth i {
+  --i: 0;
+  flex: 1 1 0;
+  height: 100%;
+  background:
+    url(../images/foot-logo.png) calc(var(--i) * var(--fw) / -6) 50% / auto 78% no-repeat,
+    linear-gradient(180deg, #24443a, #16302a);
+  border-top: 1.5px solid #c9a45c;
+  border-bottom: 1.5px solid #c9a45c;
+  animation: sfWave 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.14s);
+}
+
+.inner-room .sf-flag__cloth i:nth-child(2) { --i: 1; }
+.inner-room .sf-flag__cloth i:nth-child(3) { --i: 2; }
+.inner-room .sf-flag__cloth i:nth-child(4) { --i: 3; }
+.inner-room .sf-flag__cloth i:nth-child(5) { --i: 4; }
+.inner-room .sf-flag__cloth i:nth-child(6) { --i: 5; border-right: 1.5px solid #c9a45c; }
+
+/* the free end moves more than the end at the pole */
+@keyframes sfWave {
+  0%, 100% { transform: translateY(0); filter: brightness(1); }
+  50%      { transform: translateY(calc(var(--i) * -0.7px - 1px)); filter: brightness(1.18); }
+}
+
+@media (max-width: 767px) {
+  .inner-room .sf-flag__pole { height: 38px; }
+  .inner-room .sf-flag__cloth { --fw: 38px; --fh: 26px; bottom: calc(38px - var(--fh) - 2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-room .sf-flag__cloth i { animation: none; }
+}
+
+/* ---- safari map v2: a parchment map strip, a sandy jungle track, and the JJJ flag
+        planted at every stop the jeep has passed ---------------------------------- */
+.inner-room .sf-map__paper {
+  filter: drop-shadow(0 18px 30px rgba(31, 58, 46, 0.18));
+}
+
+.inner-room .sf-map__frame {
+  fill: none;
+  stroke: #c9a45c;
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+/* the track: a sandy road with darker verges and dotted wheel ruts */
+.inner-room .sf-road__edge {
+  stroke: #8a7448;
+  stroke-opacity: 0.45;
+  stroke-width: 19;
+}
+
+.inner-room .sf-road__base {
+  stroke: #e7d6ae;
+  stroke-width: 13;
+  opacity: 1;
+}
+
+.inner-room .sf-road__dash {
+  stroke: #8a7448;
+  stroke-opacity: 0.7;
+  stroke-width: 1.4;
+  stroke-dasharray: 1.5 6;
+  stroke-linecap: round;
+}
+
+/* the way travelled: gold, glowing */
+.inner-room .sf-road__trail {
+  stroke: #c9a45c;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 3px rgba(242, 212, 139, 0.9));
+}
+
+.inner-room .sf-pin {
+  fill: #fbf5e4;
+  stroke: #1f3a2e;
+  stroke-width: 2.5;
+}
+
+.inner-room .sf-pin.is-on {
+  fill: #c9a45c;
+  stroke: #1f3a2e;
+}
+
+/* the planted flags: they spring up from the stop and wave */
+.inner-room .sf-stopflag__in {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+}
+
+.inner-room .sf-stopflag.is-planted .sf-stopflag__in {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.inner-room .sf-stopflag__cloth {
+  transform-box: fill-box;
+  animation: sfFlagWave 2.2s ease-in-out infinite;
+}
+
+@keyframes sfFlagWave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50%      { transform: skewY(-5deg) scaleX(0.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-room .sf-stopflag__cloth { animation: none; }
+  .inner-room .sf-stopflag__in { transition: none; }
+}
+
+/* ---- contact page: the map, framed -------------------------------------------------
+   As wide as the page's content, rounded, a gold hairline and a soft shadow, the map a
+   touch warmer; a "find us" card floats over its left side (js/inner.js). */
+.jjj-frame.jf-on {
+  position: relative;
+  width: min(1296px, calc(100% - 24px));
+  margin: 0 auto clamp(30px, 4vw, 60px);
+  padding: 10px;
+  border-radius: 28px;
+  background: #fffdf6;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  box-shadow: 0 36px 70px -44px rgba(31, 58, 46, 0.6);
+}
+
+.jjj-frame.jf-on iframe {
+  width: 100%;
+  height: clamp(320px, 34vw, 480px);
+  border: 0 !important;
+  border-radius: 20px;
+  filter: saturate(0.85) sepia(0.12) contrast(1.03);
+  transition: filter 0.6s;
+}
+
+.jjj-frame.jf-on:hover iframe {
+  filter: none;
+}
+
+.jjj-frame .jf-card {
+  position: absolute;
+  left: clamp(26px, 3vw, 46px);
+  top: 50%;
+  z-index: 2;
+  width: min(340px, calc(100% - 52px));
+  padding: 26px 26px 24px;
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(201, 164, 92, 0.22), transparent 60%),
+    linear-gradient(160deg, #1f3a2e 0%, #132820 100%);
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.55);
+  color: rgba(247, 243, 234, 0.8);
+  transform: translateY(-50%);
+}
+
+.jjj-frame .jf-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 0.66rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e3c27e;
+}
+
+.jjj-frame .jf-label::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+}
+
+.jjj-frame .jf-title {
+  display: block;
+  margin: 10px 0 8px;
+  color: #f7f3ea;
+  font: 500 1.9rem/1.1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+.jjj-frame .jf-addr {
+  margin: 0 0 18px;
+  color: rgba(247, 243, 234, 0.75);
+  font: 400 14px/1.6 "Poppins", sans-serif;
+}
+
+.jjj-frame .jf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c47c 0%, #c9a45c 55%, #a8813d 100%);
+  color: #1f3a2e;
+  font: 600 0.7rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.jjj-frame .jf-btn svg {
+  width: 16px;
+  height: 9px;
+  transition: transform 0.3s;
+}
+
+.jjj-frame .jf-btn:hover {
+  color: #1f3a2e;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgba(168, 129, 61, 0.9);
+}
+
+.jjj-frame .jf-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* phones: the card under the map instead of over it */
+@media (max-width: 767px) {
+  .jjj-frame.jf-on {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .jjj-frame.jf-on iframe {
+    height: 300px;
+    border-radius: 16px;
+  }
+
+  .jjj-frame .jf-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin-top: 8px;
+    transform: none;
+  }
+}
+
+/* the card on the right: Google's own place box sits at the map's top left */
+@media (min-width: 768px) {
+  .jjj-frame .jf-card {
+    left: auto;
+    right: clamp(26px, 3vw, 46px);
+  }
+}
+
+/* the map sits on the page colour, and the booking band under it matches */
+.jf-wrap {
+  background: #fffff2;
+  padding: 6px 0 clamp(20px, 3vw, 40px);
+}
+
+.jf-wrap .jjj-frame.jf-on {
+  margin-bottom: 0;
+}
+
+body:has(.jf-wrap) .bk-band {
+  background: #fffff2 !important;
+}
+
+/* no extra room under the map: the booking band's own small top space is enough */
+.jf-wrap {
+  padding-bottom: 0;
+}
+
+.jf-wrap {
+  padding-bottom: 16px;
+}
+
+@media (max-width: 767px) {
+  .jf-wrap {
+    padding-bottom: 12px;
+  }
+}
+
+/* gallery videos: in line with the photos above (the old list ran 5px wider) */
+.inner-room:has(#honey-img) .service-info .rooms-lists {
+  margin: 0;
+  gap: 10px;
+}
+
+.inner-room:has(#honey-img) .service-info .rooms-lists li {
+  width: calc((100% - 20px) / 3);
+}
+
+.inner-room:has(#honey-img) .service-info .rooms-lists a {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+@media (max-width: 767px) {
+  .inner-room:has(#honey-img) .service-info .rooms-lists li {
+    width: 100%;
+  }
+}
+
+/* =========================================================================
+   Gallery page: each group a compact mosaic (js/inner.js packs the tiles so
+   every row is full). The group title: the name, the number of photos and a
+   gold hairline to the right; less room between the groups.
+   ========================================================================= */
+.inner-room:has(#honey-img) .col-md-12 > .food-service {
+  margin: 0 0 clamp(30px, 3.4vw, 46px);
+}
+
+.inner-room:has(#honey-img) .col-md-12 > .food-service h4.food-with-icon {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+}
+
+.inner-room:has(#honey-img) .col-md-12 > .food-service h4.food-with-icon::after {
+  content: "";
+  flex: 1 1 auto;
+  align-self: center;
+  height: 1px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, rgba(201, 164, 92, 0.6), rgba(201, 164, 92, 0));
+}
+
+.inner-room:has(#honey-img) .gm-count {
+  flex: 0 0 auto;
+  font: 600 0.66rem/1 "Poppins", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b38a44;
+}
+
+.inner-room:has(#honey-img) .rooms-lists.gm-grid {
+  grid-template-columns: repeat(var(--gm-cols, 6), minmax(0, 1fr));
+  grid-auto-rows: clamp(100px, 8.6vw, 140px);
+  gap: 10px;
+}
+
+.inner-room:has(#honey-img) .rooms-lists.gm-grid a {
+  border-radius: 14px;
+}
+
+@media (max-width: 767px) {
+  .inner-room:has(#honey-img) .rooms-lists.gm-grid {
+    grid-auto-rows: 110px;
+    gap: 8px;
+  }
+}
+
+/* the activity page's gold frame line is not for the gallery (it holds activity photos too) */
+.inner-room:has(#honey-img) .rooms-lists a::before {
+  content: none !important;
+}
+
+/* =========================================================================
+   Contact page (contact.php): the enquiry form as a card with fields in two
+   columns, gold focus rings and a gold send button; the contact details in a
+   dark panel beside it that stays in view while the form scrolls. The form's
+   fields, names and action are unchanged.
+   ========================================================================= */
+.contact-sec .inner-heading > span {
+  display: block;
+  max-width: 640px;
+  padding: 0 !important;
+  color: #4b5a54;
+  font: 400 16px/1.6 "Poppins", sans-serif;
+}
+
+.contact-sec .alert {
+  flex: 0 0 100%;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  font: 500 15px/1.5 "Poppins", sans-serif;
+}
+
+@media (min-width: 992px) {
+  .contact-sec .row > .col-lg-6 {
+    flex: 0 0 58%;
+    max-width: 58%;
+  }
+
+  .contact-sec .row > .col-md-6 {
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+}
+
+/* ---- the form card -------------------------------------------------------------- */
+.contact-sec .enq_form {
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 24px;
+  background: #fffdf6;
+  border: 1px solid rgba(201, 164, 92, 0.3);
+  box-shadow: 0 30px 60px -44px rgba(31, 58, 46, 0.5);
+}
+
+.contact-sec .enq_form::before {
+  content: "Send us an enquiry";
+  display: block;
+  margin-bottom: 20px;
+  color: #1f3a2e;
+  font: 500 clamp(1.6rem, 1.2rem + 0.9vw, 2.1rem)/1.1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+.contact-sec .enq_form form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.contact-sec .enq_form form > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.contact-sec .enq_form form > .contact_form:nth-child(-n + 4) {
+  grid-column: auto;
+}
+
+.contact-sec .enq_form .contact_form input,
+.contact-sec .enq_form .contact_form select,
+.contact-sec .enq_form .contact_form textarea {
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid rgba(31, 58, 46, 0.18);
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: none;
+  color: #1f3a2e;
+  font: 400 15px/1.4 "Poppins", sans-serif;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-sec .enq_form .contact_form select {
+  padding-right: 40px;
+}
+
+.contact-sec .enq_form .contact_form textarea {
+  height: 110px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.contact-sec .enq_form .contact_form input::placeholder,
+.contact-sec .enq_form .contact_form textarea::placeholder {
+  color: #7c8a84;
+}
+
+.contact-sec .enq_form .contact_form input:focus,
+.contact-sec .enq_form .contact_form select:focus,
+.contact-sec .enq_form .contact_form textarea:focus {
+  outline: none;
+  border-color: #c9a45c;
+  box-shadow: 0 0 0 4px rgba(201, 164, 92, 0.18);
+}
+
+/* travel dates */
+.contact-sec .enq_form .form-date > .form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #1f3a2e;
+  font: 600 0.7rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.contact-sec .enq_form .imp_text {
+  color: #b38a44;
+}
+
+.contact-sec .enq_form .date-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-sec .enq_form .date_dtls .form-label {
+  margin-bottom: 6px;
+  color: #6b7a74;
+  font: 500 0.78rem/1 "Poppins", sans-serif;
+}
+
+.contact-sec .enq_form .captcha {
+  margin: 4px 0 0;
+}
+
+/* the send button */
+.contact-sec .contact-bttn {
+  display: block;
+  margin: 6px 0 0;
+}
+
+.contact-sec .contact-bttn input.book_btn {
+  width: auto;
+  height: auto;
+  padding: 16px 38px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c47c 0%, #c9a45c 55%, #a8813d 100%);
+  color: #1f3a2e;
+  font: 600 0.78rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 26px -14px rgba(168, 129, 61, 0.9);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-sec .contact-bttn input.book_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -14px rgba(168, 129, 61, 1);
+}
+
+/* ---- the contact details panel ----------------------------------------------------- */
+.contact-sec .contact-info-dtlls {
+  position: sticky;
+  top: 110px;
+  max-width: none;
+  margin: 0;
+  padding: clamp(26px, 3vw, 42px);
+  border-radius: 24px;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(201, 164, 92, 0.22), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(47, 111, 106, 0.35), transparent 60%),
+    linear-gradient(160deg, #1f3a2e 0%, #10241c 100%);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.6);
+}
+
+.contact-sec .contact-info-dtlls::before {
+  content: "Reach us directly";
+  display: block;
+  margin-bottom: 26px;
+  color: #f7f3ea;
+  font: 500 clamp(1.6rem, 1.2rem + 0.9vw, 2.1rem)/1.1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+.contact-sec .contact-about {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 0 0 22px 64px;
+  border-bottom: 1px solid rgba(242, 212, 139, 0.15);
+}
+
+.contact-sec .contact-about:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.contact-sec .contact-about > i,
+.contact-sec .contact-about > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(242, 212, 139, 0.55);
+  border-radius: 50%;
+  background: none;
+  color: #e3c27e;
+  font-size: 17px;
+}
+
+.contact-sec .contact-about h3 {
+  margin: 4px 0 8px;
+  color: #e3c27e;
+  font: 600 0.68rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.contact-sec .contact-about.contact-about a,
+.contact-sec .contact-about.contact-about p {
+  margin: 0;
+  color: #f7f3ea;
+  font: 500 1.5rem/1.25 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 0.3s;
+}
+
+.contact-sec .contact-about.contact-about p {
+  font: 400 15px/1.6 "Poppins", sans-serif;
+  color: rgba(247, 243, 234, 0.85);
+}
+
+.contact-sec .contact-about.contact-about a:hover {
+  color: #e3c27e;
+}
+
+/* ---- tablets and phones: the form, then the details ------------------------------ */
+@media (max-width: 991px) {
+  .contact-sec .contact-info-dtlls {
+    position: static;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 575px) {
+  .contact-sec .enq_form form,
+  .contact-sec .enq_form .date-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-sec .enq_form form > .contact_form:nth-child(-n + 4) {
+    grid-column: 1 / -1;
+  }
+
+  .contact-sec .g-recaptcha {
+    transform: scale(0.9);
+    transform-origin: left top;
+  }
+}
+
+/* room between the short welcome line and the form */
+.contact-sec .inner-heading > span {
+  margin-bottom: clamp(24px, 2.6vw, 34px);
+}
+
+/* contact, 1100–1500px: lower fields, shorter text boxes, a smaller email/phone line */
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .contact-sec .enq_form .contact_form input,
+  .contact-sec .enq_form .contact_form select {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .contact-sec .enq_form .contact_form textarea {
+    height: 86px;
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+
+  .contact-sec .contact-about.contact-about a {
+    font-size: 1.25rem;
+  }
+}
+
+
+/* =========================================================================
+   Room details pages (room-details-1…4.php), v2: a hotel-style room page
+   (js/inner.js builds it from the page's own content)
+   ========================================================================= */
+body:has(.book_info, .rdx) .book_now:not(.back_now) {
+  display: none;                 /* the old fixed side tab: the booking card does this now */
+}
+
+/* ---- the gallery across the top ----------------------------------------------------- */
+.inner-room .rdx-gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  height: clamp(320px, 36vw, 540px);
+  margin-bottom: clamp(30px, 3.6vw, 50px);
+}
+
+.inner-room .rdx-gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.inner-room .rdx-gallery a:first-child {
+  grid-row: 1 / span 2;
+  border-radius: 24px 18px 18px 24px;
+}
+
+.inner-room .rdx-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room .rdx-gallery a:hover img {
+  transform: scale(1.05);
+}
+
+.inner-room .rdx-gallery__all {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(14, 30, 24, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f7f3ea;
+  font: 600 0.72rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.inner-room .rdx-gallery__all em {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #c9a45c;
+  color: #1f3a2e;
+  font-style: normal;
+}
+
+.inner-room .rdx-gallery__all:hover {
+  background: rgba(14, 30, 24, 0.85);
+}
+
+/* ---- two columns: the room, and the booking card beside it -------------------------- */
+.inner-room .rdx-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+  gap: clamp(30px, 4vw, 64px);
+  align-items: start;
+}
+
+.inner-room .rdx-aside {
+  position: sticky;
+  top: 110px;
+}
+
+/* the name */
+.inner-room .rdx .room_txt {
+  margin: 0;
+  padding: 0;
+}
+
+.inner-room .rdx .room_txt h2 {
+  margin: 0;
+  color: #1f3a2e;
+  font: 500 clamp(2.8rem, 1.9rem + 2.6vw, 4.6rem)/1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+.inner-room .rdx .room_txt h2::before {
+  content: "Ghore Baire \00B7\0020 Room";
+  display: block;
+  margin-bottom: 12px;
+  color: #b38a44;
+  font: 600 0.68rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* occupancy and the key facts: one row of quiet chips */
+.inner-room .rdx .booking_info {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.inner-room .rdx .occupancy_dtls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.inner-room .rdx .occupancy_dtls > .occu_info:first-child {
+  display: none;                 /* "Maximum Occupancy:" is said by the chips */
+}
+
+.inner-room .rdx .occu_info {
+  gap: 10px;
+}
+
+.inner-room .rdx .occ_num:nth-child(2) {
+  display: none;
+}
+
+.inner-room .rdx .occ_num,
+.inner-room .rdx-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 7px;
+  border: 1px solid rgba(31, 58, 46, 0.12);
+  border-radius: 999px;
+  background: #fffdf6;
+}
+
+.inner-room .rdx .occ_num p,
+.inner-room .rdx-fact b {
+  margin: 0;
+  color: #1f3a2e;
+  font: 500 14px/1 "Poppins", sans-serif;
+}
+
+.inner-room .rdx .occ_count {
+  color: #b38a44;
+  font-weight: 700;
+}
+
+.inner-room .rdx .occ-im,
+.inner-room .rdx-fact i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f4ead2;
+}
+
+.inner-room .rdx .occ-im img,
+.inner-room .rdx-fact img {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+
+.inner-room .rdx-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ---- amenities: a clean three-column list ------------------------------------------- */
+.inner-room .rdx .room_dtls_info .inner-heading {
+  padding-top: clamp(44px, 4.6vw, 70px);
+}
+
+.inner-room .rdx .room_dtls_list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.inner-room .rdx .room_dtls_list li {
+  width: auto;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.25);
+}
+
+.inner-room .rdx .room_ame_dtls {
+  justify-content: flex-start;
+  gap: 14px;
+  height: auto;
+  min-height: 0;
+  padding: 14px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.inner-room .rdx .ame-im {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201, 164, 92, 0.5);
+  border-radius: 50%;
+}
+
+.inner-room .rdx .ame-im img {
+  width: 18px;
+  height: 18px;
+}
+
+.inner-room .rdx .room_ame_dtls p {
+  margin: 0;
+  color: #3e4a45;
+  font: 400 14.5px/1.35 "Poppins", sans-serif;
+}
+
+/* facilities: two columns, each with a gold tick ring */
+.inner-room .rdx .room_dtls_list.room_list2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.inner-room .rdx .room_list2 .ame-im {
+  border-color: transparent;
+  background: #1f3a2e;
+}
+
+.inner-room .rdx .room_list2 .ame-im img {
+  filter: brightness(0) invert(0.85) sepia(0.6) saturate(2.4) hue-rotate(5deg);
+}
+
+/* ---- the booking card ------------------------------------------------------------- */
+.inner-room .rdx-card {
+  padding: clamp(24px, 2.4vw, 32px);
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(201, 164, 92, 0.26), transparent 60%),
+    linear-gradient(160deg, #1f3a2e 0%, #10241c 100%);
+  box-shadow: 0 34px 60px -36px rgba(0, 0, 0, 0.6);
+  color: rgba(247, 243, 234, 0.8);
+}
+
+.inner-room .rdx-card .room_price_dtls > span:first-child {
+  color: #e3c27e;
+  font: 600 0.68rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.inner-room .rdx-card .room_price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 10px 0 4px;
+  color: #f7f3ea;
+  font: 500 clamp(2.4rem, 1.9rem + 1.2vw, 3.2rem)/1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+.inner-room .rdx-card .rupee_icon {
+  top: 0;
+  left: 0;
+  color: #e3c27e;
+  font-size: 0.6em;
+}
+
+.inner-room .rdx-card .gry_txt {
+  display: block;
+  color: rgba(247, 243, 234, 0.6);
+  font: 400 0.82rem/1.5 "Poppins", sans-serif;
+}
+
+.inner-room .rdx-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 15px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c47c 0%, #c9a45c 55%, #a8813d 100%);
+  color: #1f3a2e;
+  font: 600 0.76rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 14px 26px -14px rgba(168, 129, 61, 0.9);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.inner-room .rdx-book svg {
+  width: 16px;
+  height: 9px;
+}
+
+.inner-room .rdx-book:hover {
+  color: #1f3a2e;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -14px rgba(168, 129, 61, 1);
+}
+
+.inner-room .rdx-call {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(242, 212, 139, 0.18);
+  color: #f7f3ea;
+  text-decoration: none;
+}
+
+.inner-room .rdx-call i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(242, 212, 139, 0.55);
+  border-radius: 50%;
+  color: #e3c27e;
+  font-size: 15px;
+}
+
+.inner-room .rdx-call small {
+  display: block;
+  margin-bottom: 4px;
+  color: rgba(247, 243, 234, 0.6);
+  font: 400 0.76rem/1 "Poppins", sans-serif;
+}
+
+.inner-room .rdx-call b {
+  font: 500 1.25rem/1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  transition: color 0.3s;
+}
+
+.inner-room .rdx-call:hover b {
+  color: #e3c27e;
+}
+
+/* ---- services: a check-in card and the charge meters ---------------------------- */
+.inner-room .rdx-svc {
+  display: grid;
+  gap: 16px;
+}
+
+.inner-room .rdx-time {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #1f3a2e 0%, #2a4a3c 100%);
+  color: #f7f3ea;
+}
+
+.inner-room .rdx-time i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #c9a45c;
+  color: #1f3a2e;
+  font-size: 22px;
+}
+
+.inner-room .rdx-time small {
+  display: block;
+  margin-bottom: 6px;
+  color: #e3c27e;
+  font: 600 0.68rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.inner-room .rdx-time b {
+  font: 500 2rem/1 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+}
+
+.inner-room .rdx-policies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.inner-room .rdx-policy {
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: 18px;
+  background: #fffdf6;
+  border: 1px solid rgba(201, 164, 92, 0.3);
+  box-shadow: 0 22px 44px -36px rgba(31, 58, 46, 0.5);
+}
+
+.inner-room .rdx-policy > small {
+  color: #b38a44;
+  font: 600 0.66rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.inner-room .rdx-policy h3 {
+  margin: 8px 0 4px;
+  color: #1f3a2e;
+  font: 500 1.6rem/1.15 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  text-transform: capitalize;
+}
+
+.inner-room .rdx-note {
+  margin: 0;
+  color: #7c8a84;
+  font: 400 0.8rem/1.5 "Poppins", sans-serif;
+}
+
+/* one rule per row: when · a bar · how much is charged */
+.inner-room .rdx-meter {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.inner-room .rdx-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "when pct" "bar bar";
+  gap: 6px 12px;
+  align-items: baseline;
+}
+
+.inner-room .rdx-when {
+  grid-area: when;
+  color: #3e4a45;
+  font: 400 13.5px/1.4 "Poppins", sans-serif;
+}
+
+.inner-room .rdx-pct {
+  grid-area: pct;
+  color: #a8813d;
+  font: 600 0.74rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.inner-room .rdx-rule.is-full .rdx-pct {
+  color: #a3432a;
+}
+
+.inner-room .rdx-bar {
+  grid-area: bar;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(31, 58, 46, 0.08);
+}
+
+.inner-room .rdx-bar i {
+  display: block;
+  width: calc(var(--p) * 1%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e9cf8d 0%, #c9a45c 55%, #b36a3a 100%);
+  background-size: calc(10000% / max(var(--p), 1)) 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room .rdx-rule.is-full .rdx-bar i {
+  background: linear-gradient(90deg, #e9cf8d 0%, #c9a45c 45%, #a3432a 100%);
+}
+
+.inner-room .rdx-meter.is-on .rdx-bar i {
+  transform: scaleX(1);
+}
+
+.inner-room .rdx-meter.is-on .rdx-rule:nth-child(2) .rdx-bar i { transition-delay: 0.12s; }
+.inner-room .rdx-meter.is-on .rdx-rule:nth-child(3) .rdx-bar i { transition-delay: 0.24s; }
+.inner-room .rdx-meter.is-on .rdx-rule:nth-child(4) .rdx-bar i { transition-delay: 0.36s; }
+.inner-room .rdx-meter.is-on .rdx-rule:nth-child(5) .rdx-bar i { transition-delay: 0.48s; }
+
+/* back */
+.inner-room .rdx .back_now .book_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 34px 0 0;
+  padding: 13px 26px;
+  border: 1px solid #c9a45c;
+  border-radius: 999px;
+  background: none;
+  color: #1f3a2e;
+  font: 600 0.74rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.inner-room .rdx .back_now .book_btn:hover {
+  background: #1f3a2e;
+  border-color: #1f3a2e;
+  color: #f2d48b;
+}
+
+/* ---- tablets and phones ------------------------------------------------------------ */
+@media (max-width: 1199px) {
+  .inner-room .rdx-policies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inner-room .rdx .room_dtls_list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .inner-room .rdx-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inner-room .rdx-aside {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 575px) {
+  .inner-room .rdx-gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 2fr 1fr;
+    height: 380px;
+  }
+
+  .inner-room .rdx-gallery a:first-child {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    border-radius: 18px;
+  }
+
+  .inner-room .rdx .room_dtls_list,
+  .inner-room .rdx .room_dtls_list.room_list2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .inner-room .rdx .room_txt h2 {
+    font-size: 3.4rem;
+  }
+
+  .inner-room .rdx-gallery {
+    height: 440px;
+  }
+
+  .inner-room .rdx .room_ame_dtls p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-room .rdx-bar i {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* tablets and phones: the name and its facts first, then the booking card, then the rest */
+@media (max-width: 991px) {
+  .inner-room .rdx-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .inner-room .rdx-main {
+    display: contents;
+  }
+
+  .inner-room .rdx .room_txt { order: 1; }
+  .inner-room .rdx .booking_info { order: 2; }
+  .inner-room .rdx-facts { order: 3; }
+  .inner-room .rdx-aside { order: 4; margin-top: 26px; }
+  .inner-room .rdx .room_dtls_info { order: 5; }
+}
+
+@media (max-width: 991px) {
+  .inner-room .rdx-layout {
+    align-items: stretch;
+  }
+}
+
+/* room details: the room's name styled like every other page's section title
+   (same size and colour, the gold label with its short line in front) */
+.inner-room .rdx .room_txt h2 {
+  font: 500 clamp(2.2rem, 1.6rem + 1.7vw, 3.3rem)/1.08 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  letter-spacing: 0.005em;
+}
+
+.inner-room .rdx .room_txt h2::before {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 4px;
+  font: 600 0.7rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.3em;
+}
+
+.inner-room .rdx .room_txt h2::after {
+  content: none;
+}
+
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .inner-room .rdx .room_txt h2 {
+    font-size: 39px;
+  }
+
+  .inner-room .rdx .room_txt h2::before {
+    font-size: 0.64rem;
+  }
+}
+
+/* the short gold line in front of the label (drawn as a background, the label being a pseudo-element) */
+.inner-room .rdx .room_txt h2::before {
+  padding-left: 54px;
+  background: linear-gradient(currentColor, currentColor) left center / 40px 1px no-repeat;
+}
+
+/* =========================================================================
+   Edutourism page: a field journal. The photos are prints with white borders,
+   each set at a slight angle, in the packed mosaic (js/inner.js, as on the
+   gallery page) on a faintly dotted page; on hover a print straightens and
+   lifts. Scoped by its photos (images/edu-…).
+   ========================================================================= */
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) {
+  background:
+    radial-gradient(rgba(179, 138, 68, 0.16) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    #fffff2;
+}
+
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gm-cols, 6), minmax(0, 1fr));
+  grid-auto-rows: clamp(110px, 9.4vw, 150px);
+  gap: 18px;
+  margin: 0;
+  padding: 8px 4px 4px;
+}
+
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid li {
+  width: auto !important;
+  height: auto !important;
+}
+
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid a {
+  --r: -1.6deg;
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 8px 8px 8px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(31, 58, 46, 0.08), 0 18px 30px -18px rgba(31, 58, 46, 0.45);
+  transform: rotate(var(--r));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s;
+}
+
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid li:nth-child(4n + 2) a { --r: 1.4deg; }
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid li:nth-child(4n + 3) a { --r: -0.8deg; }
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid li:nth-child(4n + 4) a { --r: 1.9deg; }
+
+/* a strip of gold tape on every other print */
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid li:nth-child(odd) a::before {
+  content: "" !important;
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  z-index: 2;
+  width: 64px;
+  height: 18px;
+  margin-left: -32px;
+  background: rgba(233, 207, 141, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: rotate(-3deg);
+}
+
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid a:hover {
+  z-index: 3;
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow: 0 4px 8px rgba(31, 58, 46, 0.1), 0 30px 46px -20px rgba(31, 58, 46, 0.55);
+}
+
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid a:hover img {
+  transform: none;
+}
+
+/* the "+" veil from the other galleries, inside the print's border */
+.inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid a::after {
+  inset: 8px;
+  border-radius: 3px;
+}
+
+@media (max-width: 767px) {
+  .inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid {
+    grid-auto-rows: 120px;
+    gap: 12px;
+  }
+
+  .inner-room:has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid a {
+    padding: 6px;
+  }
+}
+
+/* the tape strips: stronger than the gallery's "no ::before" rule (same page frame) */
+.inner-room:has(#honey-img):has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid a {
+  overflow: visible;
+}
+
+.inner-room:has(#honey-img):has(a[href*="images/edu-"]):not(:has(.food-service)) .rooms-lists.gm-grid li:nth-child(odd) a::before {
+  content: "" !important;
+}
+
+
+/* =========================================================================
+   Room details: amenities as tiles, facilities in a dark panel
+   ========================================================================= */
+/* amenities: even tiles, the icon in a cream disc above the name */
+.inner-room .rdx .room_dtls_list:not(.room_list2) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+}
+
+.inner-room .rdx .room_dtls_list:not(.room_list2) li {
+  border: 0;
+}
+
+.inner-room .rdx .room_dtls_list:not(.room_list2) .room_ame_dtls {
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 128px;
+  padding: 20px 14px;
+  border: 1px solid rgba(201, 164, 92, 0.25);
+  border-radius: 16px;
+  background: #fffdf6;
+  text-align: center;
+  transition: border-color 0.35s, transform 0.35s, box-shadow 0.35s;
+}
+
+.inner-room .rdx .room_dtls_list:not(.room_list2) .room_ame_dtls:hover {
+  border-color: rgba(201, 164, 92, 0.7);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 30px -22px rgba(31, 58, 46, 0.5);
+}
+
+.inner-room .rdx .room_dtls_list:not(.room_list2) .ame-im {
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  background: #f4ead2;
+}
+
+.inner-room .rdx .room_dtls_list:not(.room_list2) .ame-im img {
+  width: 24px;
+  height: 24px;
+}
+
+.inner-room .rdx .room_dtls_list:not(.room_list2) .room_ame_dtls p {
+  color: #1f3a2e;
+  font: 500 13.5px/1.35 "Poppins", sans-serif;
+}
+
+/* facilities: one dark panel, two columns, a gold ring for each icon */
+.inner-room .rdx .room_dtls_list.room_list2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 34px;
+  padding: clamp(18px, 2.4vw, 30px) clamp(22px, 3vw, 40px);
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(201, 164, 92, 0.2), transparent 60%),
+    linear-gradient(160deg, #1f3a2e 0%, #10241c 100%);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.6);
+}
+
+.inner-room .rdx .room_list2 li {
+  border-bottom: 1px solid rgba(242, 212, 139, 0.14);
+}
+
+.inner-room .rdx .room_list2 .room_ame_dtls {
+  gap: 16px;
+  padding: 16px 0;
+  background: none;
+  border: 0;
+}
+
+.inner-room .rdx .room_list2 .ame-im {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(242, 212, 139, 0.55);
+  background: none;
+}
+
+.inner-room .rdx .room_list2 .ame-im img {
+  width: 20px;
+  height: 20px;
+}
+
+.inner-room .rdx .room_list2 .room_ame_dtls p {
+  color: rgba(247, 243, 234, 0.9);
+  font: 400 14.5px/1.45 "Poppins", sans-serif;
+}
+
+@media (max-width: 767px) {
+  .inner-room .rdx .room_dtls_list:not(.room_list2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inner-room .rdx .room_dtls_list.room_list2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =========================================================================
+   Privacy policy and terms: a legal document (js/inner.js adds the index)
+   ========================================================================= */
+.inner-room .lg-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: clamp(30px, 4vw, 60px);
+  align-items: start;
+}
+
+/* the document */
+.inner-room .lg-col > .content_page {
+  margin: 0;
+  padding: clamp(28px, 4vw, 60px);
+  border-radius: 24px;
+  background: #fffdf6;
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  box-shadow: 0 30px 60px -46px rgba(31, 58, 46, 0.5);
+  counter-reset: lg;
+}
+
+.inner-room .lg-col > .content_page p,
+.inner-room .lg-col > .content_page li {
+  max-width: 76ch;
+  margin: 0 0 14px;
+  color: #3e4a45;
+  font: 400 15.5px/1.85 "Poppins", sans-serif;
+}
+
+.inner-room .lg-col > .content_page ul {
+  margin: 6px 0 18px;
+  padding: 0;
+}
+
+.inner-room .lg-col > .content_page ul li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.inner-room .lg-col > .content_page ul li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c9a45c;
+}
+
+.inner-room .lg-col > .content_page strong {
+  color: #a8813d !important;
+  font-weight: 600;
+}
+
+/* each section: a number, then its title */
+.inner-room .lg-col h4.lg-h {
+  margin: 38px 0 14px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(201, 164, 92, 0.25);
+  color: #1f3a2e;
+  font: 500 clamp(1.5rem, 1.2rem + 0.7vw, 1.9rem)/1.2 "Marcellus", "Cormorant Garamond", "Playfair Display", serif;
+  counter-increment: lg;
+  scroll-margin-top: 120px;
+}
+
+.inner-room .lg-col h4.lg-h::before {
+  content: counter(lg, decimal-leading-zero);
+  display: block;
+  margin-bottom: 8px;
+  color: #b38a44;
+  font: 600 0.7rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.26em;
+}
+
+/* the index beside the text */
+.inner-room .lg-toc {
+  position: sticky;
+  top: 110px;
+  padding: 24px 22px;
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(201, 164, 92, 0.2), transparent 60%),
+    linear-gradient(160deg, #1f3a2e 0%, #10241c 100%);
+  box-shadow: 0 26px 50px -36px rgba(0, 0, 0, 0.6);
+}
+
+.inner-room .lg-toc small {
+  display: block;
+  margin-bottom: 14px;
+  color: #e3c27e;
+  font: 600 0.68rem/1 "Poppins", sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.inner-room .lg-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inner-room .lg-toc li {
+  margin: 0;
+}
+
+.inner-room .lg-toc a {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: rgba(247, 243, 234, 0.72);
+  font: 400 13.5px/1.35 "Poppins", sans-serif;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.inner-room .lg-toc a em {
+  flex: 0 0 auto;
+  min-width: 18px;
+  color: #c9a45c;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.inner-room .lg-toc a:hover {
+  color: #f7f3ea;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.inner-room .lg-toc a.is-on {
+  color: #1f3a2e;
+  background: #e3c27e;
+}
+
+.inner-room .lg-toc a.is-on em {
+  color: #1f3a2e;
+}
+
+/* tablets and phones: the index as a row of chips above the text */
+@media (max-width: 991px) {
+  .inner-room .lg-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inner-room .lg-toc {
+    position: static;
+    order: -1;
+    padding: 16px;
+  }
+
+  .inner-room .lg-toc ol {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .inner-room .lg-toc ol::-webkit-scrollbar {
+    display: none;
+  }
+
+  .inner-room .lg-toc a {
+    white-space: nowrap;
+    border: 1px solid rgba(242, 212, 139, 0.25);
+    border-radius: 999px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1500px) {
+  .inner-room .lg-col > .content_page p,
+  .inner-room .lg-col > .content_page li {
+    font-size: 15px;
+  }
+}
+
+/* legal pages: the index on the left, the document on the right (computers) */
+@media (min-width: 992px) {
+  .inner-room .lg-col {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+
+  .inner-room .lg-toc {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .inner-room .lg-col > .content_page {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* =========================================================================
+   Misti Madhu (honey) page: the photos as cells of a honeycomb on a warm,
+   honey-lit page with a faint comb pattern; a cell glows gold on hover.
+   Scoped by its photos (images/honey-…).
+   ========================================================================= */
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) {
+  background:
+    radial-gradient(60% 50% at 50% 40%, rgba(233, 180, 70, 0.18), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64l28 16v33M28 64L0 80v33' fill='none' stroke='%23c9a45c' stroke-opacity='.16' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 56px 97px,
+    #fffaf0;
+}
+
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 {
+  --hw: clamp(96px, 9.6vw, 150px);                 /* half a cell's width */
+  --hh: calc(var(--hw) * 2.3094);                 /* a cell's height (pointy-top hexagon) */
+  display: grid;
+  grid-template-columns: repeat(6, var(--hw));
+  grid-auto-rows: var(--hh);
+  justify-content: center;
+  column-gap: 0;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li {
+  width: calc(var(--hw) * 2 - 12px) !important;
+  height: var(--hh) !important;
+  justify-self: center;
+}
+
+/* three on top, two nested between them below */
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(2) { grid-column: 3 / 5; grid-row: 1; }
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(3) { grid-column: 5 / 7; grid-row: 1; }
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(4) { grid-column: 2 / 4; grid-row: 2; margin-top: calc(var(--hh) * -0.25 + 10px); }
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(5) { grid-column: 4 / 6; grid-row: 2; margin-top: calc(var(--hh) * -0.25 + 10px); }
+
+/* the cell: a gold rim (the wrapper, a hexagon) round the photo (a smaller hexagon) */
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists a {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  background: linear-gradient(150deg, #f2d48b, #c9a45c 45%, #9a7230);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  filter: drop-shadow(0 14px 18px rgba(120, 80, 20, 0.28));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s;
+}
+
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists li a img:hover {
+  box-shadow: none;
+}
+
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists a:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 18px rgba(242, 196, 90, 0.75)) drop-shadow(0 18px 22px rgba(120, 80, 20, 0.3));
+}
+
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists a:hover img {
+  transform: scale(1.08);
+}
+
+/* phones: two cells a row, the middle one nested */
+@media (max-width: 767px) {
+  .inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 {
+    --hw: min(23vw, 92px);
+    grid-template-columns: repeat(4, var(--hw));
+  }
+
+  .inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(1) { grid-column: 1 / 3; grid-row: 1; margin-top: 0; }
+  .inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(2) { grid-column: 3 / 5; grid-row: 1; margin-top: 0; }
+  .inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(3) { grid-column: 2 / 4; grid-row: 2; margin-top: calc(var(--hh) * -0.25 + 8px); }
+  .inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(4) { grid-column: 1 / 3; grid-row: 3; margin-top: calc(var(--hh) * -0.5 + 16px); }
+  .inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 li:nth-child(5) { grid-column: 3 / 5; grid-row: 3; margin-top: calc(var(--hh) * -0.5 + 16px); }
+}
+
+/* =========================================================================
+   Floating social buttons (inner pages): one slim rail docked flush to the
+   right edge, centred on the screen, in the site's forest green with gold
+   icons; each button takes its brand colour on hover.
+   ========================================================================= */
+.social_on_banner {
+  top: 50% !important;
+  right: 0 !important;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 4px;
+  background: rgba(20, 44, 38, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  box-shadow: 0 12px 30px -10px rgba(10, 25, 20, 0.55);
+}
+
+.social_on_banner a,
+.social_on_banner.social_on_banner a:nth-child(2),
+.social_on_banner.social_on_banner a:nth-child(3) {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  border-radius: 10px !important;
+  background: transparent;
+  color: #e3c27a;
+  font-size: 16px;
+  box-shadow: none;
+  opacity: 1;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.social_on_banner a:hover { transform: none; color: #fff; opacity: 1; }
+.social_on_banner a:nth-child(1):hover { background: #1877f2; }
+.social_on_banner.social_on_banner a:nth-child(2):hover { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
+.social_on_banner.social_on_banner a:nth-child(3):hover { background: #e62117; }
+
+@media (max-width: 767px) {
+  .social_on_banner { padding: 4px; gap: 2px; border-radius: 12px 0 0 12px; }
+  .social_on_banner a,
+  .social_on_banner.social_on_banner a:nth-child(2),
+  .social_on_banner.social_on_banner a:nth-child(3) { width: 34px; height: 34px; font-size: 14px; }
+}
+
+/* =========================================================================
+   The page loader is on every page now (layouts/loader.php): the inner banner's
+   intro waits behind it and plays as the curtain lifts.
+   ========================================================================= */
+html.jl-on body > :not(.jl),
+html.jl-on body > :not(.jl) * {
+  animation-play-state: paused !important;
+}
+
+/* Misti Madhu: the lower cells sit up between the upper ones, so the grid ends that
+   much lower than its last cell: pull the space below it back */
+.inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 {
+  margin-bottom: calc(var(--hh) * -0.25 + 10px);
+}
+
+@media (max-width: 767px) {
+  .inner-room:has(a[href*="images/honey-"]):not(:has(#honey-img)) .rooms-lists.width-6 {
+    margin-bottom: calc(var(--hh) * -0.75 + 24px);
+  }
+}
+
+/* ---- phones (2026-12-10): the far forest drawn whole -----------------------------------
+   Phones squeezed the 1100px-wide forest strip into a 40px band, cutting the crowns
+   flat into a dark bar behind the title. Here the trees keep their own proportions,
+   repeat along the horizon at a small size, and sit softer behind the words. */
+@media (max-width: 767px) {
+  .inner-banner .banner-slider .item::after {
+    left: 30% !important;
+    height: 30px !important;
+    background-size: auto 100% !important;
+    background-repeat: repeat-x !important;
+    background-position: right bottom !important;
+    opacity: 0.7;
+    -webkit-mask: linear-gradient(90deg, transparent 0%, #000 35%);
+    mask: linear-gradient(90deg, transparent 0%, #000 35%);
+  }
+
+  .inner-banner .banner-content h1 {
+    text-shadow: 0 2px 14px rgba(8, 22, 18, 0.65);
+  }
+}
+
+/* =========================================================================
+   Phones (2026-12-10): a more compact page on every inner page: sub-headings
+   at 26px, less padding in cards and boxes, smaller gaps between blocks.
+   ========================================================================= */
+@media (max-width: 767px) {
+  .inner-room .col-md-12 > .food-service h4.food-with-icon,
+  .inner-room .food-service h4.food-with-icon {
+    font-size: 26px !important;
+  }
+
+  /* a group heading after other content: a little space above it (the first one
+     keeps the even gap under the page heading, set by js/inner.js) */
+  .inner-room .food-service ~ .food-service h4.food-with-icon {
+    margin-top: 18px !important;
+  }
+
+  .inner-room .check-service.food-service {
+    padding-bottom: 12px !important;
+  }
+
+  .inner-room .check-service.food-service + .check-service.food-service {
+    margin-top: 18px !important;
+  }
+
+  /* room details */
+  .inner-room .rdx-gallery { margin-bottom: 18px !important; }
+  .inner-room .rdx-card { padding: 18px !important; }
+  .inner-room .rdx-time { padding-left: 16px !important; }
+  .inner-room .rdx .book_btn,
+  .inner-room .book_info ~ * .book_btn { margin-top: 20px !important; }
+  .inner-room .rdx .inner-heading,
+  .inner-room:has(.book_info) .inner-heading { padding-top: 26px !important; }
+
+  /* safari */
+  .inner-room .key-points {
+    margin-top: 28px !important;
+    padding: 18px !important;
+  }
+
+  .inner-room .safari-service ~ * .rooms-lists.width-6,
+  .inner-room:has(.safari-service) .rooms-lists.width-6 {
+    margin-top: 20px !important;
+  }
+
+  /* contact */
+  .inner-room .enq_form { padding: 18px !important; }
+  .inner-room .contact-info-dtlls { padding: 18px !important; }
+  .inner-room .contact-about { padding-left: 52px !important; }
+}
+
+/* =========================================================================
+   Privacy / Terms on tablets and phones (2026-12-10): "On this page" stays held
+   under the header while the page scrolls, as a slim strip of chips; the part
+   being read lights up and slides into view (js/inner.js).
+   ========================================================================= */
+@media (max-width: 991px) {
+  .inner-room .lg-toc {
+    position: sticky !important;
+    top: 70px;
+    z-index: 20;
+    padding: 10px 12px 12px;
+    box-shadow: 0 14px 30px -14px rgba(8, 22, 18, 0.55);
+  }
+
+  .inner-room .lg-toc small {
+    margin-bottom: 8px;
+  }
+
+  .inner-room .lg-toc a {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .inner-room .lg-col > .content_page h2,
+  .inner-room .lg-col > .content_page h3,
+  .inner-room .lg-col > .content_page h4 {
+    scroll-margin-top: 170px;
+  }
+}
+
+/* Our Videos (gallery page): the links open YouTube, not the photo viewer, so no "+"
+   on hover; their own play icon says what they do */
+.inner-room .service-info .rooms-lists a::after,
+.inner-room .rooms-lists a[href*="youtube"]::after,
+.inner-room .rooms-lists a[href*="youtu.be"]::after {
+  content: none !important;
+  display: none !important;
+}

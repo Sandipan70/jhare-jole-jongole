@@ -1156,7 +1156,7 @@ html.hp-wait .hp-sec.hp-banquet.banquet-section {
 /* ---------------------------------------------------------------------
    Footer (homepage) — mangrove treeline rising out of its top edge
    --------------------------------------------------------------------- */
-body:has(.jjj-hero) .footer {
+body:not(.jj-nofx) .footer {
   position: relative;
   padding: clamp(64px, 6vw, 104px) 0 30px;
   background:
@@ -1164,7 +1164,7 @@ body:has(.jjj-hero) .footer {
     linear-gradient(180deg, #173430 0%, #0d2421 70%, #0a1d1a 100%);
 }
 
-body:has(.jjj-hero) .footer::before {
+body:not(.jj-nofx) .footer::before {
   content: "";
   position: absolute;
   left: 0;
@@ -1177,11 +1177,11 @@ body:has(.jjj-hero) .footer::before {
   pointer-events: none;
 }
 
-body:has(.jjj-hero) .footer .foot-logo {
+body:not(.jj-nofx) .footer .foot-logo {
   max-width: 200px;
 }
 
-body:has(.jjj-hero) .footer .foot-cont h4 {
+body:not(.jj-nofx) .footer .foot-cont h4 {
   margin-bottom: 22px;
   padding: 0;
   font: 600 0.74rem/1.4 var(--hp-sans);
@@ -1190,16 +1190,16 @@ body:has(.jjj-hero) .footer .foot-cont h4 {
   color: var(--hp-honey);
 }
 
-body:has(.jjj-hero) .footer .foot-contact h4 {
+body:not(.jj-nofx) .footer .foot-contact h4 {
   margin: -8px 0 14px;
   color: rgba(252, 205, 82, 0.65);
 }
 
-body:has(.jjj-hero) .footer .foot-list li {
+body:not(.jj-nofx) .footer .foot-list li {
   margin-bottom: 12px;
 }
 
-body:has(.jjj-hero) .footer .foot-list li a {
+body:not(.jj-nofx) .footer .foot-list li a {
   position: relative;
   display: inline-block;
   font: 400 0.98rem/1.5 var(--hp-sans);
@@ -1209,7 +1209,7 @@ body:has(.jjj-hero) .footer .foot-list li a {
   transition: color 0.35s;
 }
 
-body:has(.jjj-hero) .footer .foot-list li a::after {
+body:not(.jj-nofx) .footer .foot-list li a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1222,16 +1222,16 @@ body:has(.jjj-hero) .footer .foot-list li a::after {
   transition: transform 0.45s var(--hp-ease);
 }
 
-body:has(.jjj-hero) .footer .foot-list li a:hover {
+body:not(.jj-nofx) .footer .foot-list li a:hover {
   color: var(--hp-honey);
 }
 
-body:has(.jjj-hero) .footer .foot-list li a:hover::after {
+body:not(.jj-nofx) .footer .foot-list li a:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-body:has(.jjj-hero) .footer .foot-contact li {
+body:not(.jj-nofx) .footer .foot-contact li {
   align-items: flex-start;
   gap: 14px;
   padding-bottom: 16px;
@@ -1240,7 +1240,7 @@ body:has(.jjj-hero) .footer .foot-contact li {
   color: rgba(255, 255, 242, 0.78);
 }
 
-body:has(.jjj-hero) .footer .foot-contact li::before {
+body:not(.jj-nofx) .footer .foot-contact li::before {
   flex: 0 0 34px;
   width: 34px;
   height: 34px;
@@ -1251,22 +1251,22 @@ body:has(.jjj-hero) .footer .foot-contact li::before {
   color: var(--hp-honey);
 }
 
-body:has(.jjj-hero) .footer .foot-contact li.ph-no::before { content: "\f095"; }
-body:has(.jjj-hero) .footer .foot-contact li.address::before { content: "\f3c5"; }
-body:has(.jjj-hero) .footer .foot-contact li:last-child::before { content: "\f0e0"; }
+body:not(.jj-nofx) .footer .foot-contact li.ph-no::before { content: "\f095"; }
+body:not(.jj-nofx) .footer .foot-contact li.address::before { content: "\f3c5"; }
+body:not(.jj-nofx) .footer .foot-contact li:last-child::before { content: "\f0e0"; }
 
-body:has(.jjj-hero) .footer .foot-list li.ph-no a {
+body:not(.jj-nofx) .footer .foot-list li.ph-no a {
   font: 500 1.5rem/1.3 var(--hp-serif);
 }
 
-body:has(.jjj-hero) .footer .ph-no::after,
-body:has(.jjj-hero) .footer .address::after {
+body:not(.jj-nofx) .footer .ph-no::after,
+body:not(.jj-nofx) .footer .address::after {
   left: 48px;
   width: 60px;
   background: rgba(252, 205, 82, 0.35);
 }
 
-body:has(.jjj-hero) .footer .foot-bottom {
+body:not(.jj-nofx) .footer .foot-bottom {
   align-items: center;
   gap: 24px;
   margin-top: 30px;
@@ -1274,18 +1274,18 @@ body:has(.jjj-hero) .footer .foot-bottom {
   border-top: 1px solid rgba(255, 255, 242, 0.1);
 }
 
-body:has(.jjj-hero) .footer .foot-copyright p {
+body:not(.jj-nofx) .footer .foot-copyright p {
   max-width: 440px;
   font: italic 400 clamp(1.3rem, 1rem + 0.8vw, 1.75rem)/1.35 var(--hp-serif);
   color: var(--hp-cream);
 }
 
-body:has(.jjj-hero) .footer .social-lists {
+body:not(.jj-nofx) .footer .social-lists {
   gap: 12px;
   margin: 0;
 }
 
-body:has(.jjj-hero) .footer .social-lists li a {
+body:not(.jj-nofx) .footer .social-lists li a {
   width: 46px;
   height: 46px;
   border: 1px solid rgba(252, 205, 82, 0.45);
@@ -1295,22 +1295,22 @@ body:has(.jjj-hero) .footer .social-lists li a {
   transition: background 0.4s var(--hp-ease), color 0.4s, border-color 0.4s, transform 0.4s var(--hp-ease);
 }
 
-body:has(.jjj-hero) .footer .social-lists li a:hover {
+body:not(.jj-nofx) .footer .social-lists li a:hover {
   border-color: var(--hp-honey);
   background: var(--hp-honey);
   color: #0d2421;
   transform: translateY(-3px);
 }
 
-body:has(.jjj-hero) .footer .foot-bottom-para {
+body:not(.jj-nofx) .footer .foot-bottom-para {
   float: none;
   justify-content: flex-end;
   gap: 40px;
   padding-top: 22px;
 }
 
-body:has(.jjj-hero) .footer .foot-bottom-para p,
-body:has(.jjj-hero) .footer .foot-bottom-para p a {
+body:not(.jj-nofx) .footer .foot-bottom-para p,
+body:not(.jj-nofx) .footer .foot-bottom-para p a {
   font: 400 0.85rem/1.6 var(--hp-sans);
   color: rgba(255, 255, 242, 0.5);
   transition: color 0.3s;
@@ -1323,7 +1323,7 @@ body:has(.jjj-hero) .footer .foot-bottom-para p a {
   transform: translateY(-50%);
 }
 
-body:has(.jjj-hero) .footer .foot-bottom-para p a:hover {
+body:not(.jj-nofx) .footer .foot-bottom-para p a:hover {
   color: var(--hp-honey);
 }
 
@@ -1366,7 +1366,7 @@ body:has(.jjj-hero) .footer .foot-bottom-para p a:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  body:has(.jjj-hero) .footer .row > [class*="col-"] {
+  body:not(.jj-nofx) .footer .row > [class*="col-"] {
     margin-bottom: 32px;
   }
 }
@@ -1402,7 +1402,7 @@ body:has(.jjj-hero) .footer .foot-bottom-para p a:hover {
     text-align: center;
   }
 
-  body:has(.jjj-hero) .footer .foot-logo {
+  body:not(.jj-nofx) .footer .foot-logo {
     max-width: 160px;
   }
 
@@ -1467,12 +1467,12 @@ body:has(.jjj-hero) .footer .foot-bottom-para p a:hover {
     font-size: 18px;
   }
 
-  body:has(.jjj-hero) .footer .foot-bottom {
+  body:not(.jj-nofx) .footer .foot-bottom {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  body:has(.jjj-hero) .footer .foot-bottom-para {
+  body:not(.jj-nofx) .footer .foot-bottom-para {
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: 8px 40px;
@@ -1505,13 +1505,13 @@ body:has(.jjj-hero) .footer .foot-bottom-para p a:hover {
   .hp-sec *,
   .hp-sec *::before,
   .hp-sec *::after,
-  body:has(.jjj-hero) .footer * {
+  body:not(.jj-nofx) .footer * {
     transition-duration: 0.01ms !important;
   }
 }
 
 /* the logo carries width/height attributes: keep its proportions when it shrinks */
-body:has(.jjj-hero) .footer .foot-logo img {
+body:not(.jj-nofx) .footer .foot-logo img {
   height: auto;
 }
 
@@ -1590,7 +1590,7 @@ body:has(.jjj-hero) .footer .foot-logo img {
    smaller "We Are Here..." line (homepage and inner pages; the repeated
    .footer class outranks the homepage's body:has() rules) */
 @media (min-width: 1100px) and (max-width: 1500px) {
-  body:has(.jjj-hero) .footer.footer.footer {
+  body:not(.jj-nofx) .footer.footer.footer {
     padding-top: 52px;
   }
 
@@ -1663,15 +1663,15 @@ html.hp-wait .footer {
 /* phones: a tighter footer (less air between the blocks, links on one column of
    two short lines with no divider) */
 @media (max-width: 767.98px) {
-  body:has(.jjj-hero) .footer {
+  body:not(.jj-nofx) .footer {
     padding-top: 44px;
   }
 
-  body:has(.jjj-hero) .footer .row > [class*="col-"] {
+  body:not(.jj-nofx) .footer .row > [class*="col-"] {
     margin-bottom: 24px;
   }
 
-  body:has(.jjj-hero) .footer .row > [class*="col-"]:last-child {
+  body:not(.jj-nofx) .footer .row > [class*="col-"]:last-child {
     margin-bottom: 0;
   }
 
@@ -1679,12 +1679,12 @@ html.hp-wait .footer {
     margin-bottom: 14px;
   }
 
-  body:has(.jjj-hero) .footer .foot-list,
-  body:has(.jjj-hero) .footer .foot-contact ul {
+  body:not(.jj-nofx) .footer .foot-list,
+  body:not(.jj-nofx) .footer .foot-contact ul {
     margin-bottom: 0;
   }
 
-  body:has(.jjj-hero) .footer .foot-contact li:last-child {
+  body:not(.jj-nofx) .footer .foot-contact li:last-child {
     padding-bottom: 0;
     margin-bottom: 0;
   }
@@ -1695,13 +1695,13 @@ html.hp-wait .footer {
     gap: 16px;
   }
 
-  body:has(.jjj-hero) .footer .foot-bottom-para {
+  body:not(.jj-nofx) .footer .foot-bottom-para {
     flex-direction: column;
     gap: 4px;
     padding-top: 4px;
   }
 
-  body:has(.jjj-hero) .footer .foot-bottom-para p {
+  body:not(.jj-nofx) .footer .foot-bottom-para p {
     margin: 0;
   }
 
@@ -1709,7 +1709,7 @@ html.hp-wait .footer {
     display: none;
   }
 
-  body:has(.jjj-hero) .footer.hp-lane-on {
+  body:not(.jj-nofx) .footer.hp-lane-on {
     padding-bottom: calc(var(--hp-lane-h) + 6px);
   }
 }
