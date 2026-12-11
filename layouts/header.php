@@ -6,6 +6,12 @@
   ======================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- day or night by the visitor's own clock (6 pm to 6 am is night): at night the
+       banners show the moon in place of the sun (css/hero.css, css/inner.css).
+       ?night=1 or ?day=1 in the address forces one, for checking. -->
+  <script>(function () { var h = new Date().getHours(), n = h >= 18 || h < 6, q = location.search;
+    if (/[?&]night=1/.test(q)) n = true; if (/[?&]day=1/.test(q)) n = false;
+    if (n) document.documentElement.classList.add('jj-night'); })();</script>
 
   <title>Jhore Jole Jongole - Resort in Sundarban | Sundarban Resort | Jharkhali Resorts</title>
   <meta name="title" content="Resort in Sundarban | Sundarban Resort | Jharkhali Resorts - Jhore Jole Jongole" />
@@ -98,7 +104,7 @@
   <!-- the old homepage banner's styles; the homepage's new banner (css/hero.css) doesn't use them -->
   <link rel="stylesheet" href="css/redesign.css?v=7">
   <!-- inner pages: the shorter golden-hour banner and the scroll reveals (css/inner.css, js/inner.js) -->
-  <link rel="stylesheet" href="css/inner.css?v=68">
+  <link rel="stylesheet" href="css/inner.css?v=76">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap"></noscript>
   <!-- numbers only (digits): Marcellus, lining figures, in place of Cormorant's old-style ones -->
@@ -106,7 +112,7 @@
   <?php endif; ?>
   <?php if (basename($_SERVER["SCRIPT_NAME"]) === "index.php"): ?>
   <!-- homepage banner (css/hero.css): its title font, and the resort artwork it opens on -->
-  <link rel="stylesheet" href="css/hero.css?v=36">
+  <link rel="stylesheet" href="css/hero.css?v=52">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"></noscript>
   <link rel="preload" as="image" href="images/hero/resort.svg?v=4" fetchpriority="high">

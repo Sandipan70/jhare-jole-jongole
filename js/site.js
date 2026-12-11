@@ -64,6 +64,13 @@
     window.jQuery(document)
       .on('onInit.fb', function () { hold(true); })
       .on('afterClose.fb', function () { hold(false); });
+    /* phones: a tap outside the photo closes it, as on computers (fancyBox's phone
+       default only shows/hides the buttons, so the X was the only way out); a tap
+       on the photo itself still shows/hides the buttons */
+    var fb = window.jQuery.fancybox;
+    if (fb && fb.defaults) {
+      fb.defaults.mobile = window.jQuery.extend({}, fb.defaults.mobile, { clickSlide: 'close', clickOutside: 'close' });
+    }
   }
 
   /* ------------------------------------------------------------------

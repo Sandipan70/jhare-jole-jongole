@@ -4246,3 +4246,157 @@ html.jl-on body > :not(.jl) * {
   content: none !important;
   display: none !important;
 }
+
+/* ---- tablets and phones (2026-12-11): the inner banner's sun sits part-way in the river
+   It was drawn whole over the water; now its lower third is below the horizon and
+   cut off there (its glow above the water stays), so it reads as setting into it. */
+@media (max-width: 991px) {
+  .inner-banner .banner-slider .item::before {
+    bottom: calc(28% - 18px);
+    clip-path: inset(-200px -200px 18px -200px);
+  }
+}
+
+/* tablets too (768-991px): the far forest drawn whole, as on phones (it was still the
+   squeezed dark bar there) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .inner-banner .banner-slider .item::after {
+    left: 30% !important;
+    height: 36px !important;
+    background-size: auto 100% !important;
+    background-repeat: repeat-x !important;
+    background-position: right bottom !important;
+    opacity: 0.7;
+    -webkit-mask: linear-gradient(90deg, transparent 0%, #000 35%);
+    mask: linear-gradient(90deg, transparent 0%, #000 35%);
+  }
+
+  .inner-banner .banner-content h1 {
+    text-shadow: 0 2px 14px rgba(8, 22, 18, 0.65);
+  }
+}
+
+/* landscape tablets (992-1199px, e.g. iPad across): the same sun in the river and the
+   whole-tree forest as on smaller tablets */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .inner-banner .banner-slider .item::before {
+    bottom: calc(28% - 20px);
+    clip-path: inset(-200px -200px 20px -200px);
+  }
+
+  .inner-banner .banner-slider .item::after {
+    height: 44px !important;
+    background-size: auto 100% !important;
+    background-repeat: repeat-x !important;
+    background-position: right bottom !important;
+    opacity: 0.75;
+  }
+}
+
+/* night (2026-12-11): the inner banner's sun becomes the moon (html.jj-night, set in
+   layouts/header.php from the visitor's clock); the shimmer under it turns silver */
+html.jj-night .inner-banner .banner-slider .item::before {
+  background:
+    radial-gradient(circle at 34% 38%, rgba(150, 152, 146, 0.38) 0 9%, rgba(150, 152, 146, 0) 10.5%),
+    radial-gradient(circle at 63% 57%, rgba(150, 152, 146, 0.32) 0 13%, rgba(150, 152, 146, 0) 14.5%),
+    radial-gradient(circle at 57% 27%, rgba(150, 152, 146, 0.26) 0 6%, rgba(150, 152, 146, 0) 7.5%),
+    radial-gradient(circle at 40% 38%, #fdfbf3 0%, #ecebe2 52%, #d2d2c8 100%);
+  box-shadow: 0 0 30px 10px rgba(225, 234, 240, 0.4), 0 0 90px 40px rgba(200, 216, 228, 0.16);
+}
+
+html.jj-night .inner-banner .ib-glitter {
+  filter: grayscale(1) brightness(1.2);
+}
+
+/* night view on the inner banners (2026-12-11): a deep blue sky with a few stars, a
+   small moon high on the right, a dark river with no shimmer, the far forest in shadow */
+html.jj-night .inner-banner .banner-slider .item {
+  background:
+    radial-gradient(1.2px 1.2px at 14% 22%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 31% 12%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.3px 1.3px at 47% 30%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 58% 10%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 69% 36%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 93% 46%, rgba(255, 255, 255, 0.6), transparent),
+    linear-gradient(180deg, #050c17 0%, #0b1828 30%, #12263c 55%, #1d3848 71.6%,
+      #17303a 72%, #102530 84%, #0a1a20 100%) !important;
+}
+
+html.jj-night .inner-banner .banner-slider .item::before {
+  left: 84%;
+  bottom: auto;
+  top: 18%;
+  width: clamp(26px, 2.6vw, 44px);
+  margin-left: calc(clamp(26px, 2.6vw, 44px) / -2);
+  clip-path: none;
+  box-shadow: 0 0 18px 6px rgba(225, 234, 240, 0.35), 0 0 50px 20px rgba(200, 216, 228, 0.12);
+}
+
+html.jj-night .inner-banner .ib-glitter {
+  display: none;
+}
+
+html.jj-night .inner-banner .banner-slider .item::after {
+  filter: brightness(0.4) saturate(0.6);
+}
+
+/* the inner banner's moon: between the words and the arched photo on computers, under
+   the header in the top right on tablets and phones */
+html.jj-night .inner-banner .banner-slider .item::before {
+  left: 68%;
+  top: 34%;
+}
+
+@media (max-width: 991px) {
+  html.jj-night .inner-banner .banner-slider .item::before {
+    left: 86%;
+    top: 37%;
+  }
+}
+
+/* night: a clearer starry sky on the inner banners (2026-12-11) */
+html.jj-night .inner-banner .banner-slider .item {
+  background:
+    radial-gradient(2.5px 2.5px at 28.9% 15.9%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.3px 1.3px at 75.2% 49.1%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 81.7% 17.9%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 5.4% 44.7%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.6px 1.6px at 12.3% 34.3%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 57.7% 58.6%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 83.7% 23.3%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2.1px 2.1px at 42.8% 21.1%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.3px 1.3px at 87.8% 6.7%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.3px 1.3px at 42.1% 14.9%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 34.4% 43.5%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.3px 1.3px at 40.6% 20.4%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.3px 1.3px at 53.2% 40.5%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 86.3% 41.7%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.3px 1.3px at 68.9% 60.3%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 58.7% 24.4%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 87.8% 9.9%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 15.4% 7.9%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.1px 1.1px at 14.4% 31%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.1px 1.1px at 88.5% 57.3%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 27.5% 3.7%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 61.7% 17.2%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.3px 1.3px at 23.8% 56.8%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.2px 1.2px at 11.8% 32.9%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2.4px 2.4px at 63.7% 59.2%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2.4px 2.4px at 18.8% 62.1%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.4px 1.4px at 22.3% 15.8%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 70.1% 46.6%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 91.9% 11.1%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 88.3% 55.5%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.6px 1.6px at 42% 18.3%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 23.5% 27.8%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.3px 1.3px at 62.2% 47.8%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 19.9% 22.1%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 87.2% 59%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 49.7% 37.1%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.6px 1.6px at 18.7% 30.3%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2.3px 2.3px at 52.2% 37.3%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 75.1% 4.7%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.3px 1.3px at 72.3% 20.8%, rgba(255, 255, 255, 0.6), transparent),
+    linear-gradient(180deg, #040a14 0%, #0a1726 30%, #11253a 55%, #1c3747 71.6%,
+      #17303a 72%, #102530 84%, #0a1a20 100%) !important;
+}

@@ -26,11 +26,20 @@
             <!-- the far tiger walks slowly along the forest edge (its stride is inside tiger-walk.svg;
                  the walk across is css/hero.css). Reduced motion: the still picture -->
             <picture class="jb-tiger-wrap"><source media="(prefers-reduced-motion: reduce)" srcset="images/hero/tiger.svg"><img class="jb-tiger" src="images/hero/tiger-walk.svg" alt="" width="400" height="200" loading="lazy" decoding="async"></picture>
+            <!-- night only: fireflies over the far forest (css/hero.css) -->
+            <div class="jb-ff jb-ff--far"><i style="left:47.7%;top:calc(var(--hz) + -5.7%);--d:-3.9s;--t:4.7s;--b:1.9s"></i><i style="left:39.7%;top:calc(var(--hz) + -1.7%);--d:-4.6s;--t:6.9s;--b:3.6s"></i><i style="left:39.4%;top:calc(var(--hz) + -5.7%);--d:-3.4s;--t:4.8s;--b:2.8s"></i></div>
         </div>
         <div class="jb-layer jb-resort" data-px="9">
             <img class="jb-resort__refl" src="images/hero/resort.svg?v=4" alt="" width="1000" height="400" decoding="async">
+            <!-- night only: the resort's lights mirrored in the river (css/hero.css, html.jj-night) -->
+            <img class="jb-resort__lrefl" src="images/hero/resort-lights.svg?v=1" alt="" width="1000" height="400" loading="lazy" decoding="async">
             <div class="jb-shimmer"><i></i><i></i></div>
             <img class="jb-resort__img" src="images/hero/resort.svg?v=4" alt="Jhore Jole Jongole resort on the riverbank at golden hour" width="1000" height="400" fetchpriority="high" decoding="async">
+            <!-- night only: the resort's windows and lamps lit, with a soft bloom round them -->
+            <img class="jb-resort__lights jb-resort__bloom" src="images/hero/resort-lights.svg?v=1" alt="" width="1000" height="400" loading="lazy" decoding="async">
+            <img class="jb-resort__lights" src="images/hero/resort-lights.svg?v=1" alt="" width="1000" height="400" loading="lazy" decoding="async">
+            <!-- night only: fireflies in the island's trees -->
+            <div class="jb-ff jb-ff--island"><i style="left:80.2%;top:calc(var(--hz) + -6.9%);--d:-5.6s;--t:5.3s;--b:2.6s"></i><i style="left:59.1%;top:calc(var(--hz) + -12.4%);--d:-2.9s;--t:4.5s;--b:2s"></i><i style="left:85.9%;top:calc(var(--hz) + -3.2%);--d:-3.5s;--t:6.9s;--b:2.6s"></i></div>
             <!-- the resort flag with the logo, waving on the main roof -->
             <div class="jb-flag"><span class="jb-flag__pole"></span><div class="jb-flag__cloth"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div></div>
         </div>
@@ -42,6 +51,8 @@
             <div class="jb-boat">
                 <a class="jb-boat__book" href="https://reservations.hotel-spider.com/03m67c56482208c5" target="_blank" rel="noopener" data-bk="hero-boat"><span class="jb-boat__cloth"><span>Book Now</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M16 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
                 <img src="images/hero/boat-dinghy.svg" alt="" width="420" height="170" loading="lazy" decoding="async">
+                <!-- night only: a small lantern on the boat, and its glint on the water -->
+                <span class="jb-boat__lamp" aria-hidden="true"></span>
                 <!-- the water the boat cuts: ripples at the bow, a foam wake trailing behind -->
                 <span class="jb-boat__bow" aria-hidden="true"><i></i><i></i></span>
                 <svg class="jb-boat__wake" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11C50 10 130 6 240 1"/><path d="M0 13C50 14 130 18 240 23"/><path d="M2 11.6C70 11 150 9.5 230 8"/><path d="M2 12.4C70 13 150 14.5 230 16"/><path d="M0 12H160"/></svg>
@@ -50,6 +61,8 @@
         </div>
         <div class="jb-layer jb-bank" data-px="22">
             <img src="images/hero/bank-left.svg?v=2" alt="" width="1200" height="560" loading="lazy" decoding="async">
+            <!-- night only: fireflies in the near trees -->
+            <div class="jb-ff jb-ff--near"><i style="left:20.2%;top:71.6%;--d:-4.9s;--t:5.7s;--b:3.3s"></i><i style="left:16.4%;top:83%;--d:-2.6s;--t:3.1s;--b:4s"></i><i style="left:7.5%;top:68.2%;--d:-2.2s;--t:4.7s;--b:3.5s"></i><i style="left:21.9%;top:69.3%;--d:-1.4s;--t:5.7s;--b:2.4s"></i></div>
         </div>
         <span class="jb-veil"></span>
         <!-- darkens a little as the banner zooms away on scroll -->
